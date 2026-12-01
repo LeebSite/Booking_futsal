@@ -29,6 +29,8 @@ Route::middleware(['auth', CheckRole::class.':superadmin'])->prefix('superadmin'
 
     // User management
     Route::get('/users', [SuperadminController::class, 'index'])->name('superadmin.users');
+    Route::get('/users/create', [SuperadminController::class, 'create'])->name('superadmin.users.create');
+    Route::post('/users', [SuperadminController::class, 'store'])->name('superadmin.users.store');
     Route::get('/users/{id}/edit', [SuperadminController::class, 'edit'])->name('superadmin.users.edit');
     Route::put('/users/{id}', [SuperadminController::class, 'update'])->name('superadmin.users.update');
     Route::delete('/users/{id}', [SuperadminController::class, 'destroy'])->name('superadmin.users.destroy');

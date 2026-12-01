@@ -10,9 +10,9 @@
     <div class="p-4 border-b border-gray-200">
         <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <h3 class="text-lg font-semibold text-gray-800">All Users</h3>
-            <button class="w-full md:w-auto bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+            <a href="{{ route('superadmin.users.create') }}" class="w-full md:w-auto bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 inline-block text-center">
                 <i class="fas fa-plus mr-2"></i>Add New User
-            </button>
+            </a>
         </div>
     </div>
 
