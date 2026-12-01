@@ -57,7 +57,10 @@ class LapanganController extends Controller
 
         if ($request->hasFile('foto')) {
             if ($lapangan->foto) {
-                Storage::delete('public/' . $lapangan->foto);
+                // Foto disimpan di disk `public`; hapus di disk yang sama.
+                // `Storage::delete('public/...')` memakai disk default (`local`)
+                // dan tidak pernah menemukan file ini.
+                Storage::disk('public')->delete($lapangan->foto);
             }
             $validated['foto'] = $request->file('foto')->store('lapangan', 'public');
         }
@@ -79,7 +82,7 @@ class LapanganController extends Controller
         }
 
         if ($lapangan->foto) {
-            Storage::delete('public/' . $lapangan->foto);
+            Storage::disk('public')->delete($lapangan->foto);
         }
 
         $lapangan->delete();
