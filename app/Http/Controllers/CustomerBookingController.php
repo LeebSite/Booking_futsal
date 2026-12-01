@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Lapangan;
 use App\Models\Pesanan;
+use App\Services\BookingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -78,22 +79,6 @@ class CustomerBookingController extends Controller
             }
         }
 
-        // Cek ketersediaan jam
-        $pesananPadaTanggal = Pesanan::where('id_lapangan', $request->id_lapangan)
-            ->where('tanggal', $request->tanggal)
-            ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED])
-            ->pluck('jam');
-
-        $jamSudahDipesan = $pesananPadaTanggal->flatMap(function ($jam) {
-            return explode(', ', $jam);
-        })->toArray();
-
-        foreach ($jamDipilih as $jam) {
-            if (in_array($jam, $jamSudahDipesan)) {
-                return back()->withInput()->withErrors(['jam' => "Jam $jam sudah dipesan. Silakan pilih jam lain."]);
-            }
-        }
-
         // Validasi jam berurutan (opsional, untuk mencegah booking terputus-putus)
         sort($jamDipilih);
         for ($i = 1; $i < count($jamDipilih); $i++) {
@@ -105,38 +90,20 @@ class CustomerBookingController extends Controller
             }
         }
 
+        // Cek ketersediaan jam dan pembuatan pesanan didelegasikan ke
+        // BookingService: di dalam transaksi + row lock, jadi dua request
+        // bersamaan tidak bisa double booking (lihat BookingService).
+        // Validasi jam operasional & berurutan di atas tetap di sini.
         try {
-            $lapangan = Lapangan::findOrFail($request->id_lapangan);
-            $jumlahJam = count($jamDipilih);
-            $totalBiaya = $jumlahJam * $lapangan->harga_per_jam;
-
-            $pesanan = Pesanan::create([
-                'id_lapangan' => $lapangan->id,
+            $pesanan = (new BookingService)->createBooking([
+                'id_lapangan' => $request->id_lapangan,
                 'nama_lengkap' => $request->nama_lengkap,
                 'alamat' => $request->alamat,
                 'no_telepon' => $request->no_telepon,
                 'tanggal' => $request->tanggal,
-                'jam' => implode(', ', $jamDipilih),
-                'jumlah_jam' => $jumlahJam,
+                'jam' => $jamDipilih,
                 'catatan' => $request->catatan,
-            ]);
-
-            // `id_pengguna`, `total_biaya`, dan `status` tidak lagi fillable:
-            // dihitung / ditentukan server, isi eksplisit setelah create.
-            $pesanan->id_pengguna = Auth::id();
-            $pesanan->total_biaya = $totalBiaya;
-            $pesanan->status = Pesanan::STATUS_PENDING;
-            $pesanan->save();
-
-            // Log booking creation
-            \Log::info('New booking created', [
-                'pesanan_id' => $pesanan->id,
-                'user_id' => Auth::id(),
-                'lapangan_id' => $lapangan->id,
-                'tanggal' => $request->tanggal,
-                'jam' => implode(', ', $jamDipilih),
-                'total_biaya' => $totalBiaya
-            ]);
+            ], Auth::id());
 
             return redirect()->route('customer.detailbooking', $pesanan->id)
                 ->with('success', 'Pesanan berhasil dibuat! Silakan lakukan pembayaran dan upload bukti pembayaran.');
@@ -147,6 +114,11 @@ class CustomerBookingController extends Controller
                 'user_id' => Auth::id(),
                 'lapangan_id' => $request->id_lapangan
             ]);
+
+            // Pesan konflik jam / lapangan tidak tersedia ditampilkan apa adanya.
+            if (str_contains($e->getMessage(), 'sudah dipesan') || str_contains($e->getMessage(), 'tidak tersedia')) {
+                return back()->withInput()->withErrors(['jam' => $e->getMessage()]);
+            }
 
             return back()->withInput()->withErrors(['error' => 'Terjadi kesalahan saat membuat pesanan. Silakan coba lagi.']);
         }

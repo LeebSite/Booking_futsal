@@ -54,6 +54,23 @@ class AdminBookingController extends Controller
             return back()->withErrors(['error' => 'Pesanan belum memiliki bukti pembayaran.']);
         }
 
+        // Tolak jika jam ini sudah dipakai booking lain yang sudah diterima.
+        $jamDiminta = explode(', ', $pesanan->jam);
+        $jamBentrok = Pesanan::where('id_lapangan', $pesanan->id_lapangan)
+            ->where('tanggal', $pesanan->tanggal)
+            ->where('status', Pesanan::STATUS_ACCEPTED)
+            ->where('id', '!=', $pesanan->id)
+            ->pluck('jam')
+            ->flatMap(function ($jam) {
+                return explode(', ', $jam);
+            })->toArray();
+
+        foreach ($jamDiminta as $jam) {
+            if (in_array($jam, $jamBentrok)) {
+                return back()->withErrors(['error' => "Jam $jam sudah dipesan oleh booking lain yang sudah diterima."]);
+            }
+        }
+
         try {
             // `status` tidak lagi fillable: isi eksplisit.
             $pesanan->status = Pesanan::STATUS_ACCEPTED;

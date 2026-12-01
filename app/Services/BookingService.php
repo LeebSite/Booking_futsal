@@ -17,8 +17,12 @@ class BookingService
     public function createBooking(array $data, int $userId): Pesanan
     {
         return DB::transaction(function () use ($data, $userId) {
-            // Validasi ketersediaan lapangan
-            $lapangan = Lapangan::findOrFail($data['id_lapangan']);
+            // Kunci baris lapangan selama transaksi agar dua request bersamaan
+            // tidak bisa sama-sama lolos cek ketersediaan (hindari double booking).
+            // `jam` disimpan sebagai string gabungan ("08:00, 09:00"), jadi tidak
+            // ada unique constraint DB yang bisa mengekspresikan konflik per jam;
+            // transaksi + lock ini yang menjamin atomiknya.
+            $lapangan = Lapangan::where('id', $data['id_lapangan'])->lockForUpdate()->firstOrFail();
             
             if ($lapangan->status !== 'tersedia') {
                 throw new \Exception('Lapangan tidak tersedia untuk booking.');
@@ -70,6 +74,7 @@ class BookingService
         $pesananPadaTanggal = Pesanan::where('id_lapangan', $lapanganId)
             ->where('tanggal', $tanggal)
             ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED])
+            ->lockForUpdate()
             ->pluck('jam');
 
         $jamSudahDipesan = $pesananPadaTanggal->flatMap(function ($jam) {
@@ -153,6 +158,9 @@ class BookingService
                 throw new \Exception('Pesanan belum memiliki bukti pembayaran.');
             }
 
+            // Tolak jika jam ini sudah dipakai booking lain yang sudah diterima.
+            $this->assertNoAcceptedConflict($pesanan);
+
             // `status` tidak lagi fillable: isi eksplisit.
             $pesanan->status = Pesanan::STATUS_ACCEPTED;
             $pesanan->save();
@@ -195,6 +203,31 @@ class BookingService
 
             return true;
         });
+    }
+
+    /**
+     * Pastikan tidak ada booking lain yang sudah diterima (accepted) untuk
+     * lapangan + tanggal + jam yang sama dengan pesanan ini.
+     */
+    private function assertNoAcceptedConflict(Pesanan $pesanan): void
+    {
+        $jamDiminta = explode(', ', $pesanan->jam);
+
+        $jamBentrok = Pesanan::where('id_lapangan', $pesanan->id_lapangan)
+            ->where('tanggal', $pesanan->tanggal)
+            ->where('status', Pesanan::STATUS_ACCEPTED)
+            ->where('id', '!=', $pesanan->id)
+            ->lockForUpdate()
+            ->pluck('jam')
+            ->flatMap(function ($jam) {
+                return explode(', ', $jam);
+            })->toArray();
+
+        foreach ($jamDiminta as $jam) {
+            if (in_array($jam, $jamBentrok)) {
+                throw new \Exception("Jam $jam sudah dipesan oleh booking lain yang sudah diterima.");
+            }
+        }
     }
 
     /**
