@@ -23,9 +23,6 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
     
-        // Log kredensial yang diterima
-        \Log::info('Login attempt: ', $credentials);
-    
         // Periksa kredensial pengguna
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
