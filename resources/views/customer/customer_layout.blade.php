@@ -94,10 +94,10 @@
                     <a href="/customer/bookinglap" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/bookinglap*') ? 'active' : '' }}">
                         <i class="fas fa-calendar-plus mr-2"></i>Booking
                     </a>
-                    <a href="/riwayat" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('riwayat*') ? 'active' : '' }}">
+                    <a href="{{ route('customer.booking.history') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/riwayat*') ? 'active' : '' }}">
                         <i class="fas fa-history mr-2"></i>Riwayat
                     </a>
-                    <a href="/profil" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
+                    <a href="{{ route('profil') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
                         <i class="fas fa-user mr-2"></i>Profil
                     </a>
                     <div class="ml-4 flex items-center space-x-3">
@@ -132,10 +132,10 @@
                 <a href="/customer/bookinglap" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/bookinglap*') ? 'bg-primary-100' : '' }}">
                     <i class="fas fa-calendar-plus mr-3 w-4"></i>Booking
                 </a>
-                <a href="/riwayat" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('riwayat*') ? 'bg-primary-100' : '' }}">
+                <a href="{{ route('customer.booking.history') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/riwayat*') ? 'bg-primary-100' : '' }}">
                     <i class="fas fa-history mr-3 w-4"></i>Riwayat
                 </a>
-                <a href="/profil" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('profil*') ? 'bg-primary-100' : '' }}">
+                <a href="{{ route('profil') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('profil*') ? 'bg-primary-100' : '' }}">
                     <i class="fas fa-user mr-3 w-4"></i>Profil
                 </a>
                 <div class="border-t border-primary-200 pt-3 mt-3">

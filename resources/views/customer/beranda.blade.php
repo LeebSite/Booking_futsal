@@ -19,7 +19,7 @@
                     <i class="fas fa-calendar-plus mr-2"></i>
                     Booking Sekarang
                 </a>
-                <a href="/riwayat" class="inline-flex items-center px-6 py-3 bg-white text-primary-600 font-semibold rounded-lg border-2 border-primary-200 hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
+                <a href="{{ route('customer.booking.history') }}" class="inline-flex items-center px-6 py-3 bg-white text-primary-600 font-semibold rounded-lg border-2 border-primary-200 hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
                     <i class="fas fa-history mr-2"></i>
                     Lihat Riwayat
                 </a>
@@ -71,14 +71,14 @@
             <span class="font-semibold text-primary-800">Booking Baru</span>
         </a>
 
-        <a href="/riwayat" class="flex flex-col items-center p-6 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition-all duration-200 card-hover">
+        <a href="{{ route('customer.booking.history') }}" class="flex flex-col items-center p-6 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition-all duration-200 card-hover">
             <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-3">
                 <i class="fas fa-history text-white"></i>
             </div>
             <span class="font-semibold text-blue-800">Riwayat Booking</span>
         </a>
 
-        <a href="/profil" class="flex flex-col items-center p-6 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200 transition-all duration-200 card-hover">
+        <a href="{{ route('profil') }}" class="flex flex-col items-center p-6 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200 transition-all duration-200 card-hover">
             <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-3">
                 <i class="fas fa-user text-white"></i>
             </div>

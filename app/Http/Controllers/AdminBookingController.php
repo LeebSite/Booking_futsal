@@ -206,6 +206,30 @@ class AdminBookingController extends Controller
         return view('admin.booking.detail', compact('pesananDiterima', 'lapangan', 'tanggal'));
     }
 
+    // Laporan keuangan / booking (ringkasan + daftar pesanan).
+    public function laporan(Request $request)
+    {
+        $query = Pesanan::with(['lapangan', 'pengguna']);
+
+        if ($request->filled('bulan')) {
+            $query->whereYear('tanggal', substr($request->bulan, 0, 4))
+                ->whereMonth('tanggal', substr($request->bulan, 5, 2));
+        }
+
+        $pesanan = $query->orderBy('tanggal', 'desc')->paginate(15);
+
+        $ringkasan = [
+            'total' => Pesanan::count(),
+            'pending' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
+            'accepted' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->count(),
+            'rejected' => Pesanan::where('status', Pesanan::STATUS_REJECTED)->count(),
+            'cancelled' => Pesanan::where('status', Pesanan::STATUS_CANCELLED)->count(),
+            'total_revenue' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->sum('total_biaya'),
+        ];
+
+        return view('admin.laporan', compact('pesanan', 'ringkasan'));
+    }
+
     // Dashboard statistik
     public function dashboard()
     {
@@ -222,7 +246,7 @@ class AdminBookingController extends Controller
             'revenue_yesterday' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)
                 ->whereDate('tanggal', $yesterday)
                 ->sum('total_biaya'),
-            'active_courts' => \App\Models\Lapangan::where('status', 'aktif')->count(),
+            'active_courts' => \App\Models\Lapangan::where('status', 'tersedia')->count(),
             'total_courts' => \App\Models\Lapangan::count(),
             'pending_bookings' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
             'accepted_today' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)

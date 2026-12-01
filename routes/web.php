@@ -8,6 +8,7 @@ use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\CustomerBookingController;
 use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\SuperadminController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', [LandingController::class, 'index']);
 
@@ -19,6 +20,9 @@ Route::get('/register', function () {
     return view('register');
 })->name('register');
 Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+// Profil user yang sedang login (semua role yang sudah auth).
+Route::middleware('auth')->get('/profil', [ProfileController::class, 'show'])->name('profil');
 
 //------- Superadmin Routes
 Route::middleware(['auth', CheckRole::class.':superadmin'])->prefix('superadmin')->group(function () {
@@ -56,6 +60,9 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
 
     // Dashboard
     Route::get('dashboard', [AdminBookingController::class, 'dashboard'])->name('admin.dashboard');
+
+    // Laporan keuangan / booking (view-nya sudah ada, tapi belum ada route).
+    Route::get('laporan', [AdminBookingController::class, 'laporan'])->name('admin.laporan');
 
 
 });
