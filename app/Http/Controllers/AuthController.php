@@ -46,6 +46,9 @@ class AuthController extends Controller
         }
     
         // Jika kredensial salah
+        // Log hanya username + IP, tanpa password.
+        \Log::warning('Failed login attempt', ['username' => $credentials['username'] ?? null, 'ip' => $request->ip()]);
+
         return back()->withErrors(['loginError' => 'Username atau password salah.']);
     }
 

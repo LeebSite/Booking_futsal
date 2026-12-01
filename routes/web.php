@@ -12,7 +12,7 @@ use App\Http\Controllers\SuperadminController;
 Route::get('/', [LandingController::class, 'index']);
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/login', [AuthController::class, 'autentic'])->name('autentic');
+Route::post('/login', [AuthController::class, 'autentic'])->middleware('throttle:5,1')->name('autentic');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/register', function () {
