@@ -57,7 +57,10 @@ class LapanganController extends Controller
 
         if ($request->hasFile('foto')) {
             if ($lapangan->foto) {
-                Storage::delete('public/' . $lapangan->foto);
+                // Foto disimpan di disk `public`; hapus di disk yang sama.
+                // `Storage::delete('public/...')` memakai disk default (`local`)
+                // dan tidak pernah menemukan file ini.
+                Storage::disk('public')->delete($lapangan->foto);
             }
             $validated['foto'] = $request->file('foto')->store('lapangan', 'public');
         }
@@ -70,8 +73,16 @@ class LapanganController extends Controller
     {
         $lapangan = Lapangan::findOrFail($id);
 
+        // Jangan hapus lapangan yang masih punya booking aktif: FK
+        // pesanan.id_lapangan memakai onDelete('cascade'), jadi tanpa
+        // penjaga ini semua pesanan lapangan ikut terhapus diam-diam.
+        if ($lapangan->pesanan()->whereIn('status', [\App\Models\Pesanan::STATUS_PENDING, \App\Models\Pesanan::STATUS_ACCEPTED])->exists()) {
+            return redirect()->route('lapangan.index')
+                ->withErrors(['error' => 'Lapangan tidak bisa dihapus karena masih ada booking aktif (pending/diterima).']);
+        }
+
         if ($lapangan->foto) {
-            Storage::delete('public/' . $lapangan->foto);
+            Storage::disk('public')->delete($lapangan->foto);
         }
 
         $lapangan->delete();

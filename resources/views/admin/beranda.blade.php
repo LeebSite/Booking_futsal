@@ -24,6 +24,26 @@
     </div>
 </div>
 
+<!-- Stat Cards (data asli dari $stats, bukan hardcode) -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-lg card-shadow p-4">
+        <p class="text-sm text-gray-500">Booking Hari Ini</p>
+        <p class="text-2xl font-bold text-gray-900">{{ $stats['bookings_today'] }}</p>
+    </div>
+    <div class="bg-white rounded-lg card-shadow p-4">
+        <p class="text-sm text-gray-500">Menunggu Konfirmasi</p>
+        <p class="text-2xl font-bold text-yellow-600">{{ $stats['pending_bookings'] }}</p>
+    </div>
+    <div class="bg-white rounded-lg card-shadow p-4">
+        <p class="text-sm text-gray-500">Lapangan Tersedia</p>
+        <p class="text-2xl font-bold text-gray-900">{{ $stats['active_courts'] }} / {{ $stats['total_courts'] }}</p>
+    </div>
+    <div class="bg-white rounded-lg card-shadow p-4">
+        <p class="text-sm text-gray-500">Pendapatan Hari Ini</p>
+        <p class="text-2xl font-bold text-gray-900">Rp {{ number_format($stats['revenue_today'], 0, ',', '.') }}</p>
+    </div>
+</div>
+
 <!-- Main Content Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <!-- Left Column - Chart -->
@@ -57,25 +77,28 @@
             <div class="text-center">
                 <div class="text-3xl font-bold text-gray-900 mb-2">Rp {{ number_format($stats['total_revenue_month'], 0, ',', '.') }}</div>
                 <div class="flex items-center justify-center space-x-1 text-sm">
-                    <i class="fas fa-arrow-up text-green-500"></i>
-                    <span class="text-green-600 font-medium">+9% last year</span>
+                    <span class="text-gray-600 font-medium">Perubahan booking vs kemarin: {{ $stats['bookings_change'] }}%</span>
                 </div>
 
-                <!-- Progress Circle Placeholder -->
+                @php
+                    $courtPct = $stats['total_courts'] > 0
+                        ? round($stats['active_courts'] / $stats['total_courts'] * 100)
+                        : 0;
+                @endphp
                 <div class="mt-6 flex justify-center">
                     <div class="w-24 h-24 bg-primary-100 rounded-full flex items-center justify-center">
-                        <span class="text-primary-600 font-semibold">75%</span>
+                        <span class="text-primary-600 font-semibold">{{ $courtPct }}%</span>
                     </div>
                 </div>
 
                 <div class="mt-4 flex items-center justify-center space-x-4 text-sm">
                     <div class="flex items-center space-x-2">
                         <div class="w-3 h-3 bg-primary-500 rounded-full"></div>
-                        <span class="text-gray-600">2022</span>
+                        <span class="text-gray-600">Tersedia ({{ $stats['active_courts'] }})</span>
                     </div>
                     <div class="flex items-center space-x-2">
                         <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
-                        <span class="text-gray-600">2023</span>
+                        <span class="text-gray-600">Total ({{ $stats['total_courts'] }})</span>
                     </div>
                 </div>
             </div>
@@ -87,8 +110,7 @@
             <div class="text-center">
                 <div class="text-3xl font-bold text-gray-900 mb-2">Rp {{ number_format($stats['revenue_today'], 0, ',', '.') }}</div>
                 <div class="flex items-center justify-center space-x-1 text-sm">
-                    <i class="fas fa-arrow-down text-red-500"></i>
-                    <span class="text-red-600 font-medium">+9% last year</span>
+                    <span class="text-gray-600 font-medium">Perubahan pendapatan vs kemarin: {{ $stats['revenue_change'] }}%</span>
                 </div>
 
                 <!-- Mini Chart Placeholder -->
@@ -130,74 +152,26 @@
         </div>
     </div>
 
-    <!-- Product Performance -->
+    <!-- Ringkasan Status Booking -->
     <div class="bg-white rounded-lg card-shadow p-6">
-        <h3 class="text-lg font-semibold text-gray-900 mb-6">Product Performance</h3>
-        <div class="overflow-x-auto">
-            <table class="w-full">
-                <thead>
-                    <tr class="text-left text-sm text-gray-500">
-                        <th class="pb-3">Id</th>
-                        <th class="pb-3">Assigned</th>
-                        <th class="pb-3">Name</th>
-                        <th class="pb-3">Priority</th>
-                        <th class="pb-3">Budget</th>
-                    </tr>
-                </thead>
-                <tbody class="text-sm">
-                    <tr class="border-t border-gray-100">
-                        <td class="py-3">1</td>
-                        <td class="py-3">
-                            <div class="flex items-center space-x-2">
-                                <img src="https://ui-avatars.com/api/?name=Sunil+Joshi" class="w-8 h-8 rounded-full">
-                                <div>
-                                    <p class="font-medium">Sunil Joshi</p>
-                                    <p class="text-gray-500 text-xs">Web Designer</p>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-3">Elite Admin</td>
-                        <td class="py-3">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Low</span>
-                        </td>
-                        <td class="py-3 font-semibold">$3.9k</td>
-                    </tr>
-                    <tr class="border-t border-gray-100">
-                        <td class="py-3">2</td>
-                        <td class="py-3">
-                            <div class="flex items-center space-x-2">
-                                <img src="https://ui-avatars.com/api/?name=Andrew+McDownland" class="w-8 h-8 rounded-full">
-                                <div>
-                                    <p class="font-medium">Andrew McDownland</p>
-                                    <p class="text-gray-500 text-xs">Project Manager</p>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-3">Real Homes WP Theme</td>
-                        <td class="py-3">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Medium</span>
-                        </td>
-                        <td class="py-3 font-semibold">$24.5k</td>
-                    </tr>
-                    <tr class="border-t border-gray-100">
-                        <td class="py-3">3</td>
-                        <td class="py-3">
-                            <div class="flex items-center space-x-2">
-                                <img src="https://ui-avatars.com/api/?name=Christopher+Jamil" class="w-8 h-8 rounded-full">
-                                <div>
-                                    <p class="font-medium">Christopher Jamil</p>
-                                    <p class="text-gray-500 text-xs">Project Manager</p>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-3">MedicalPro WP Theme</td>
-                        <td class="py-3">
-                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">High</span>
-                        </td>
-                        <td class="py-3 font-semibold">$12.8k</td>
-                    </tr>
-                </tbody>
-            </table>
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Ringkasan Status Booking</h3>
+        <div class="space-y-4 text-sm">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-600">Menunggu konfirmasi</span>
+                <span class="font-semibold">{{ $stats['pending_bookings'] }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-gray-600">Diterima hari ini</span>
+                <span class="font-semibold">{{ $stats['accepted_today'] }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-gray-600">Ditolak hari ini</span>
+                <span class="font-semibold">{{ $stats['rejected_today'] }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-gray-600">Pendapatan bulan ini</span>
+                <span class="font-semibold">Rp {{ number_format($stats['total_revenue_month'], 0, ',', '.') }}</span>
+            </div>
         </div>
     </div>
 </div>

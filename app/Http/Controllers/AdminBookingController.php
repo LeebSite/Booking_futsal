@@ -54,6 +54,23 @@ class AdminBookingController extends Controller
             return back()->withErrors(['error' => 'Pesanan belum memiliki bukti pembayaran.']);
         }
 
+        // Tolak jika jam ini sudah dipakai booking lain yang sudah diterima.
+        $jamDiminta = explode(', ', $pesanan->jam);
+        $jamBentrok = Pesanan::where('id_lapangan', $pesanan->id_lapangan)
+            ->where('tanggal', $pesanan->tanggal)
+            ->where('status', Pesanan::STATUS_ACCEPTED)
+            ->where('id', '!=', $pesanan->id)
+            ->pluck('jam')
+            ->flatMap(function ($jam) {
+                return explode(', ', $jam);
+            })->toArray();
+
+        foreach ($jamDiminta as $jam) {
+            if (in_array($jam, $jamBentrok)) {
+                return back()->withErrors(['error' => "Jam $jam sudah dipesan oleh booking lain yang sudah diterima."]);
+            }
+        }
+
         try {
             // `status` tidak lagi fillable: isi eksplisit.
             $pesanan->status = Pesanan::STATUS_ACCEPTED;
@@ -170,17 +187,47 @@ class AdminBookingController extends Controller
     {
         $tanggal = $request->get('tanggal', now()->toDateString());
 
-        // Mengambil pesanan dengan status "accepted" pada tanggal tertentu
+        // Jadwal harian: pesanan pending dan accepted menandai slot terisi;
+        // yang ditolak/dibatalkan tidak tampil sebagai terisi.
+        // Dikelompokkan per tanggal, sesuai yang diharapkan view
+        // (sebelumnya groupBy id_lapangan sehingga view menerima id
+        // lapangan di tempat ia mengharapkan tanggal).
         $pesananDiterima = Pesanan::with(['lapangan', 'pengguna'])
-            ->where('status', Pesanan::STATUS_ACCEPTED)
+            ->whereIn('status', [Pesanan::STATUS_PENDING, Pesanan::STATUS_ACCEPTED])
             ->whereDate('tanggal', $tanggal)
             ->orderBy('jam')
             ->get()
-            ->groupBy('id_lapangan');
+            ->groupBy(function ($pesanan) {
+                return $pesanan->tanggal->format('Y-m-d');
+            });
 
         $lapangan = \App\Models\Lapangan::all();
 
         return view('admin.booking.detail', compact('pesananDiterima', 'lapangan', 'tanggal'));
+    }
+
+    // Laporan keuangan / booking (ringkasan + daftar pesanan).
+    public function laporan(Request $request)
+    {
+        $query = Pesanan::with(['lapangan', 'pengguna']);
+
+        if ($request->filled('bulan')) {
+            $query->whereYear('tanggal', substr($request->bulan, 0, 4))
+                ->whereMonth('tanggal', substr($request->bulan, 5, 2));
+        }
+
+        $pesanan = $query->orderBy('tanggal', 'desc')->paginate(15);
+
+        $ringkasan = [
+            'total' => Pesanan::count(),
+            'pending' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
+            'accepted' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->count(),
+            'rejected' => Pesanan::where('status', Pesanan::STATUS_REJECTED)->count(),
+            'cancelled' => Pesanan::where('status', Pesanan::STATUS_CANCELLED)->count(),
+            'total_revenue' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->sum('total_biaya'),
+        ];
+
+        return view('admin.laporan', compact('pesanan', 'ringkasan'));
     }
 
     // Dashboard statistik
@@ -199,7 +246,7 @@ class AdminBookingController extends Controller
             'revenue_yesterday' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)
                 ->whereDate('tanggal', $yesterday)
                 ->sum('total_biaya'),
-            'active_courts' => \App\Models\Lapangan::where('status', 'aktif')->count(),
+            'active_courts' => \App\Models\Lapangan::where('status', 'tersedia')->count(),
             'total_courts' => \App\Models\Lapangan::count(),
             'pending_bookings' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
             'accepted_today' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)

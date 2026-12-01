@@ -25,7 +25,7 @@
                     <li>{{ $pesanan->jam }}</li>
                     @endforeach
                 </ul>
-                <a href="{{ route('customer.booking.create', $item->id) }}" 
+                <a href="{{ route('customer.booking.create', [$item->id, 'tanggal' => $tanggal]) }}" 
                    class="block mt-4 bg-indigo-500 text-white text-center px-4 py-2 rounded-md hover:bg-indigo-600 transition duration-200">Pilih Lapangan</a>
             </div>
         </div>
