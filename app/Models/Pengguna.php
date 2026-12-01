@@ -18,7 +18,6 @@ class Pengguna extends Authenticatable
         'username',
         'email',
         'password',
-        'role',
         'no_hp',
         'tanggal_lahir'
     ];
@@ -28,6 +27,9 @@ class Pengguna extends Authenticatable
         'remember_token',
     ];
 
+    // Password di-hash oleh cast `hashed` di bawah — satu-satunya mekanisme
+    // hashing. Jangan pernah pre-hash password sebelum assignment dan jangan
+    // tambahkan lagi mutator bcrypt (akan double-hash).
     protected $casts = [
         'email_verified_at' => 'datetime',
         'tanggal_lahir' => 'date',
@@ -50,11 +52,5 @@ class Pengguna extends Authenticatable
     public function getFullNameAttribute()
     {
         return $this->nama;
-    }
-
-    // Mutator untuk password
-    public function setPasswordAttribute($value)
-    {
-        $this->attributes['password'] = bcrypt($value);
     }
 }
