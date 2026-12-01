@@ -36,6 +36,71 @@ class SuperadminController extends Controller
         return view('Superadmin.users', compact('users', 'roles'));
     }
 
+    public function create()
+    {
+        return view('Superadmin.users.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:100|min:2',
+            'username' => 'required|string|max:100|min:3|unique:pengguna|alpha_dash',
+            'email' => 'required|string|email|max:100|unique:pengguna',
+            'role' => 'required|in:superadmin,admin,customer',
+            'password' => 'required|string|min:8|confirmed|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+            'no_hp' => 'nullable|string|min:10|max:15|regex:/^[0-9+\-\s]+$/',
+            'tanggal_lahir' => 'nullable|date|before:today',
+        ], [
+            'nama.required' => 'Nama wajib diisi.',
+            'nama.min' => 'Nama minimal 2 karakter.',
+            'username.required' => 'Username wajib diisi.',
+            'username.min' => 'Username minimal 3 karakter.',
+            'username.unique' => 'Username sudah digunakan.',
+            'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, dash, dan underscore.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar.',
+            'role.required' => 'Role wajib dipilih.',
+            'role.in' => 'Role tidak valid.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'password.regex' => 'Password harus mengandung huruf besar, huruf kecil, dan angka.',
+            'no_hp.regex' => 'Format nomor HP tidak valid.',
+            'tanggal_lahir.before' => 'Tanggal lahir harus sebelum hari ini.',
+        ]);
+
+        try {
+            // `role` tidak lagi fillable: pisahkan, isi eksplisit setelah create.
+            // Password dikirim plaintext — cast `hashed` di model yang meng-hash.
+            $role = $validated['role'];
+            unset($validated['role']);
+            unset($validated['password_confirmation']);
+
+            $user = Pengguna::create($validated);
+            $user->role = $role;
+            $user->save();
+
+            \Log::info('User created by superadmin', [
+                'created_user_id' => $user->id,
+                'created_by' => Auth::id(),
+                'role' => $role,
+            ]);
+
+            return redirect()->route('superadmin.users')
+                ->with('success', 'User berhasil dibuat.');
+        } catch (\Exception $e) {
+            \Log::error('Failed to create user', [
+                'error' => $e->getMessage(),
+                'created_by' => Auth::id(),
+            ]);
+
+            return back()->withInput()
+                ->withErrors(['error' => 'Gagal membuat user. Silakan coba lagi.']);
+        }
+    }
+
     public function edit($id)
     {
         $user = Pengguna::findOrFail($id);

@@ -16,7 +16,16 @@
 
         <form action="{{ route('superadmin.users.store') }}" method="POST" class="space-y-6">
             @csrf
-            
+
+            @if($errors->any())
+                <div class="bg-red-50 border border-red-200 text-red-800 p-3 rounded-lg">
+                    <ul class="list-disc list-inside text-sm">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Nama -->
                 <div>

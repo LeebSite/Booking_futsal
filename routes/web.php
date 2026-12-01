@@ -29,6 +29,8 @@ Route::middleware(['auth', CheckRole::class.':superadmin'])->prefix('superadmin'
 
     // User management
     Route::get('/users', [SuperadminController::class, 'index'])->name('superadmin.users');
+    Route::get('/users/create', [SuperadminController::class, 'create'])->name('superadmin.users.create');
+    Route::post('/users', [SuperadminController::class, 'store'])->name('superadmin.users.store');
     Route::get('/users/{id}/edit', [SuperadminController::class, 'edit'])->name('superadmin.users.edit');
     Route::put('/users/{id}', [SuperadminController::class, 'update'])->name('superadmin.users.update');
     Route::delete('/users/{id}', [SuperadminController::class, 'destroy'])->name('superadmin.users.destroy');
@@ -44,11 +46,13 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
 
     // Booking management
     Route::get('booking', [AdminBookingController::class, 'index'])->name('admin.booking.index');
+    // `booking/detail` harus didaftarkan SEBELUM `booking/{id}`, kalau tidak
+    // route ini tertelan `booking/{id}` dan tidak pernah tercapai.
+    Route::get('booking/detail', [AdminBookingController::class, 'detail'])->name('admin.booking.detail');
     Route::get('booking/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.show');
     Route::get('booking/{id}/bukti-pembayaran', [AdminBookingController::class, 'showPaymentProof'])->name('admin.booking.payment-proof');
     Route::post('booking/{id}/accept', [AdminBookingController::class, 'accept'])->name('admin.booking.accept');
     Route::post('booking/{id}/reject', [AdminBookingController::class, 'reject'])->name('admin.booking.reject');
-    Route::get('booking/detail', [AdminBookingController::class, 'detail'])->name('admin.booking.detail');
 
     // Dashboard
     Route::get('dashboard', [AdminBookingController::class, 'dashboard'])->name('admin.dashboard');
