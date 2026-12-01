@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class AdminBookingController extends Controller
 {
@@ -47,15 +48,16 @@ class AdminBookingController extends Controller
             return back()->withErrors(['error' => 'Hanya pesanan dengan status pending yang bisa diterima.']);
         }
 
-        // Validasi bukti pembayaran
-        if (!$pesanan->bukti_pembayaran) {
+        // Validasi bukti pembayaran: file harus benar-benar ada, di disk
+        // privat (`local`) atau publik legacy untuk file lama.
+        if ($this->paymentProofDisk($pesanan) === null) {
             return back()->withErrors(['error' => 'Pesanan belum memiliki bukti pembayaran.']);
         }
 
         try {
-            $pesanan->update([
-                'status' => Pesanan::STATUS_ACCEPTED
-            ]);
+            // `status` tidak lagi fillable: isi eksplisit.
+            $pesanan->status = Pesanan::STATUS_ACCEPTED;
+            $pesanan->save();
 
             \Log::info('Booking accepted by admin', [
                 'pesanan_id' => $pesanan->id,
@@ -95,8 +97,11 @@ class AdminBookingController extends Controller
         }
 
         try {
+            // `status` tidak lagi fillable: isi eksplisit, `alasan_penolakan`
+            // tetap boleh lewat update karena masih fillable.
+            $pesanan->status = Pesanan::STATUS_REJECTED;
+            $pesanan->save();
             $pesanan->update([
-                'status' => Pesanan::STATUS_REJECTED,
                 'alasan_penolakan' => $request->alasan_penolakan
             ]);
 
@@ -118,6 +123,39 @@ class AdminBookingController extends Controller
 
             return back()->withErrors(['error' => 'Gagal menolak pesanan. Silakan coba lagi.']);
         }
+    }
+
+    // Menampilkan bukti pembayaran (hanya admin login, lewat route ber-auth)
+    public function showPaymentProof($id)
+    {
+        $pesanan = Pesanan::findOrFail($id);
+
+        $disk = $this->paymentProofDisk($pesanan);
+
+        if ($disk === null) {
+            abort(404);
+        }
+
+        return Storage::disk($disk)->download($pesanan->bukti_pembayaran);
+    }
+
+    /**
+     * Disk tempat bukti pembayaran tersimpan: `local` (privat) dulu,
+     * fallback `public` untuk file lama sebelum perbaikan ini.
+     */
+    private function paymentProofDisk(Pesanan $pesanan): ?string
+    {
+        if (! $pesanan->bukti_pembayaran) {
+            return null;
+        }
+
+        foreach (['local', 'public'] as $disk) {
+            if (Storage::disk($disk)->exists($pesanan->bukti_pembayaran)) {
+                return $disk;
+            }
+        }
+
+        return null;
     }
 
     // Menampilkan detail pesanan

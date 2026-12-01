@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\Pengguna;
 use App\Models\Lapangan;
-use Illuminate\Support\Facades\Hash;
 
 class InitialDataSeeder extends Seeder
 {
@@ -15,43 +14,56 @@ class InitialDataSeeder extends Seeder
     public function run(): void
     {
         // Create superadmin
-        Pengguna::firstOrCreate(
+        $superadmin = Pengguna::firstOrCreate(
             ['username' => 'superadmin'],
             [
                 'nama' => 'Super Administrator',
                 'email' => 'superadmin@futsalbooking.com',
-                'password' => 'SuperAdmin123!',
-                'role' => 'superadmin',
+                'password' => $this->requireSeedPassword('SEED_SUPERADMIN_PASSWORD'),
                 'no_hp' => '081234567890',
                 'tanggal_lahir' => '1990-01-01',
             ]
         );
 
+        // `role` tidak lagi fillable: isi eksplisit setelah create.
+        if ($superadmin->wasRecentlyCreated) {
+            $superadmin->role = 'superadmin';
+            $superadmin->save();
+        }
+
         // Create admin
-        Pengguna::firstOrCreate(
+        $admin = Pengguna::firstOrCreate(
             ['username' => 'admin'],
             [
                 'nama' => 'Administrator',
                 'email' => 'admin@futsalbooking.com',
-                'password' => 'Admin123!',
-                'role' => 'admin',
+                'password' => $this->requireSeedPassword('SEED_ADMIN_PASSWORD'),
                 'no_hp' => '081234567891',
                 'tanggal_lahir' => '1992-01-01',
             ]
         );
 
+        if ($admin->wasRecentlyCreated) {
+            $admin->role = 'admin';
+            $admin->save();
+        }
+
         // Create sample customer
-        Pengguna::firstOrCreate(
+        $customer = Pengguna::firstOrCreate(
             ['username' => 'johndoe'],
             [
                 'nama' => 'John Doe',
                 'email' => 'john@example.com',
-                'password' => 'Customer123!',
-                'role' => 'customer',
+                'password' => $this->requireSeedPassword('SEED_CUSTOMER_PASSWORD'),
                 'no_hp' => '081234567892',
                 'tanggal_lahir' => '1995-01-01',
             ]
         );
+
+        if ($customer->wasRecentlyCreated) {
+            $customer->role = 'customer';
+            $customer->save();
+        }
 
         // Create sample fields
         $lapangan = [
@@ -93,9 +105,25 @@ class InitialDataSeeder extends Seeder
         }
 
         $this->command->info('Initial data seeded successfully!');
-        $this->command->info('Login credentials:');
-        $this->command->info('Superadmin - Username: superadmin, Password: SuperAdmin123!');
-        $this->command->info('Admin - Username: admin, Password: Admin123!');
-        $this->command->info('Customer - Username: johndoe, Password: Customer123!');
+        $this->command->info('Akun awal dibuat dengan password dari environment (SEED_*_PASSWORD). Ganti password setelah login pertama.');
+    }
+
+    /**
+     * Ambil password akun awal dari environment.
+     *
+     * Tidak ada lagi password default yang di-hardcode di repo publik.
+     * Seeder sengaja gagal dengan pesan jelas kalau env belum diisi.
+     */
+    protected function requireSeedPassword(string $key): string
+    {
+        $password = env($key);
+
+        if (! is_string($password) || $password === '') {
+            throw new \RuntimeException(
+                "Password akun awal belum diatur. Isi {$key} di file .env dengan password yang kuat dan acak sebelum menjalankan seeder."
+            );
+        }
+
+        return $password;
     }
 }

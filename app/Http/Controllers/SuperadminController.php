@@ -83,12 +83,18 @@ class SuperadminController extends Controller
         ]);
 
         try {
+            // `role` tidak lagi fillable: pisahkan dari data update, isi eksplisit.
+            $role = $validated['role'];
+            unset($validated['role']);
+
             $user->update($validated);
+            $user->role = $role;
+            $user->save();
 
             \Log::info('User updated by superadmin', [
                 'updated_user_id' => $user->id,
                 'updated_by' => Auth::id(),
-                'changes' => $validated
+                'changes' => array_merge($validated, ['role' => $role])
             ]);
 
             return redirect()->route('superadmin.users')

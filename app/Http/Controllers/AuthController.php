@@ -23,9 +23,6 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
     
-        // Log kredensial yang diterima
-        \Log::info('Login attempt: ', $credentials);
-    
         // Periksa kredensial pengguna
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
@@ -49,6 +46,9 @@ class AuthController extends Controller
         }
     
         // Jika kredensial salah
+        // Log hanya username + IP, tanpa password.
+        \Log::warning('Failed login attempt', ['username' => $credentials['username'] ?? null, 'ip' => $request->ip()]);
+
         return back()->withErrors(['loginError' => 'Username atau password salah.']);
     }
 
@@ -108,9 +108,12 @@ class AuthController extends Controller
                 'email' => strtolower($validated['email']),
                 'no_hp' => $validated['no_hp'],
                 'tanggal_lahir' => $validated['tanggal_lahir'],
-                'password' => $validated['password'], // Akan di-hash otomatis oleh mutator
-                'role' => 'customer',
+                'password' => $validated['password'], // Akan di-hash otomatis oleh cast `hashed`
             ]);
+
+            // `role` tidak lagi fillable: isi eksplisit setelah create.
+            $pengguna->role = 'customer';
+            $pengguna->save();
 
             // Log pendaftaran berhasil
             \Log::info('User registered successfully', [

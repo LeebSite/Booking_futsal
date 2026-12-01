@@ -6,6 +6,8 @@ use App\Models\Lapangan;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class CustomerBookingController extends Controller
 {
@@ -110,17 +112,21 @@ class CustomerBookingController extends Controller
 
             $pesanan = Pesanan::create([
                 'id_lapangan' => $lapangan->id,
-                'id_pengguna' => Auth::id(),
                 'nama_lengkap' => $request->nama_lengkap,
                 'alamat' => $request->alamat,
                 'no_telepon' => $request->no_telepon,
                 'tanggal' => $request->tanggal,
                 'jam' => implode(', ', $jamDipilih),
                 'jumlah_jam' => $jumlahJam,
-                'total_biaya' => $totalBiaya,
                 'catatan' => $request->catatan,
-                'status' => Pesanan::STATUS_PENDING,
             ]);
+
+            // `id_pengguna`, `total_biaya`, dan `status` tidak lagi fillable:
+            // dihitung / ditentukan server, isi eksplisit setelah create.
+            $pesanan->id_pengguna = Auth::id();
+            $pesanan->total_biaya = $totalBiaya;
+            $pesanan->status = Pesanan::STATUS_PENDING;
+            $pesanan->save();
 
             // Log booking creation
             \Log::info('New booking created', [
@@ -149,8 +155,16 @@ class CustomerBookingController extends Controller
     // Membatalkan pesanan
     public function cancel($id)
     {
-        $pesanan = Pesanan::findOrFail($id);
-        $pesanan->delete();
+        $pesanan = Pesanan::where('id', $id)
+            ->where('id_pengguna', Auth::id())
+            ->firstOrFail();
+
+        if (! $pesanan->isCancellable()) {
+            return back()->withErrors(['error' => 'Pesanan ini tidak dapat dibatalkan.']);
+        }
+
+        $pesanan->status = Pesanan::STATUS_CANCELLED;
+        $pesanan->save();
 
         return redirect()->route('customer.bookinglap')->with('success', 'Pesanan berhasil dibatalkan.');
     }
@@ -188,19 +202,31 @@ class CustomerBookingController extends Controller
         ]);
 
         try {
-            // Hapus file lama jika ada
-            if ($pesanan->bukti_pembayaran && \Storage::disk('public')->exists($pesanan->bukti_pembayaran)) {
-                \Storage::disk('public')->delete($pesanan->bukti_pembayaran);
-            }
+            $oldPath = $pesanan->bukti_pembayaran;
 
-            // Upload file baru
-            $fileName = 'bukti_pembayaran_' . $pesanan->id . '_' . time() . '.' . $request->bukti_pembayaran->extension();
-            $filePath = $request->bukti_pembayaran->storeAs('bukti_pembayaran', $fileName, 'public');
+            // Simpan file baru dulu ke disk privat (`local`, storage/app/private)
+            // dengan nama acak — bukan lagi disk publik dengan nama yang bisa ditebak.
+            $fileName = Str::random(40) . '.' . $request->bukti_pembayaran->extension();
+            $filePath = $request->bukti_pembayaran->storeAs('bukti_pembayaran', $fileName, 'local');
+
+            if ($filePath === false) {
+                throw new \Exception('Gagal menyimpan file bukti pembayaran.');
+            }
 
             // Update pesanan
             $pesanan->update([
                 'bukti_pembayaran' => $filePath
             ]);
+
+            // Hapus file lama (di disk privat atau publik legacy) setelah file
+            // baru tersimpan dan DB ter-update.
+            if ($oldPath && $oldPath !== $filePath) {
+                foreach (['local', 'public'] as $disk) {
+                    if (Storage::disk($disk)->exists($oldPath)) {
+                        Storage::disk($disk)->delete($oldPath);
+                    }
+                }
+            }
 
             \Log::info('Payment proof uploaded', [
                 'pesanan_id' => $pesanan->id,
@@ -219,6 +245,41 @@ class CustomerBookingController extends Controller
 
             return back()->withErrors(['error' => 'Gagal mengupload bukti pembayaran. Silakan coba lagi.']);
         }
+    }
+
+    // Menampilkan bukti pembayaran (hanya pemilik pesanan, lewat route ber-auth)
+    public function showPaymentProof($id)
+    {
+        $pesanan = Pesanan::where('id', $id)
+            ->where('id_pengguna', Auth::id())
+            ->firstOrFail();
+
+        $disk = $this->paymentProofDisk($pesanan);
+
+        if ($disk === null) {
+            abort(404);
+        }
+
+        return Storage::disk($disk)->download($pesanan->bukti_pembayaran);
+    }
+
+    /**
+     * Disk tempat bukti pembayaran tersimpan: `local` (privat) dulu,
+     * fallback `public` untuk file lama sebelum perbaikan ini.
+     */
+    private function paymentProofDisk(Pesanan $pesanan): ?string
+    {
+        if (! $pesanan->bukti_pembayaran) {
+            return null;
+        }
+
+        foreach (['local', 'public'] as $disk) {
+            if (Storage::disk($disk)->exists($pesanan->bukti_pembayaran)) {
+                return $disk;
+            }
+        }
+
+        return null;
     }
 
     // Menampilkan riwayat pesanan user

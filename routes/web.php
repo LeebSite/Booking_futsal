@@ -12,7 +12,7 @@ use App\Http\Controllers\SuperadminController;
 Route::get('/', [LandingController::class, 'index']);
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/login', [AuthController::class, 'autentic'])->name('autentic');
+Route::post('/login', [AuthController::class, 'autentic'])->middleware('throttle:5,1')->name('autentic');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/register', function () {
@@ -45,6 +45,7 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
     // Booking management
     Route::get('booking', [AdminBookingController::class, 'index'])->name('admin.booking.index');
     Route::get('booking/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.show');
+    Route::get('booking/{id}/bukti-pembayaran', [AdminBookingController::class, 'showPaymentProof'])->name('admin.booking.payment-proof');
     Route::post('booking/{id}/accept', [AdminBookingController::class, 'accept'])->name('admin.booking.accept');
     Route::post('booking/{id}/reject', [AdminBookingController::class, 'reject'])->name('admin.booking.reject');
     Route::get('booking/detail', [AdminBookingController::class, 'detail'])->name('admin.booking.detail');
@@ -70,6 +71,9 @@ Route::middleware(['auth', CheckRole::class.':customer'])->prefix('customer')->g
 
     // Payment proof upload
     Route::post('/bookinglap/{id}/upload-payment', [CustomerBookingController::class, 'uploadPaymentProof'])->name('customer.booking.upload-payment');
+
+    // Payment proof download (privat, hanya pemilik pesanan)
+    Route::get('/bookinglap/{id}/bukti-pembayaran', [CustomerBookingController::class, 'showPaymentProof'])->name('customer.booking.payment-proof');
 
     // Booking history
     Route::get('/riwayat', [CustomerBookingController::class, 'history'])->name('customer.booking.history');
