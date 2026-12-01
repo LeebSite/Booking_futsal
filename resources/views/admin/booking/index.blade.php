@@ -16,6 +16,16 @@
             </div>
         @endif
 
+        @if($errors->any())
+            <div class="bg-red-50 border border-red-200 text-red-800 p-3 rounded-lg mb-4">
+                <ul class="list-disc list-inside text-sm">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <!-- Compact Table -->
         <x-compact-table
             :headers="['#', 'Pemesan', 'Lapangan', 'Jam', 'Jadwal', 'Bukti', 'Status', 'Aksi']"
@@ -66,16 +76,23 @@
                     <x-compact-table-cell>
                         <x-compact-action-buttons>
                             @if(($order->status ?? 'pending') === 'pending')
+                                <a href="{{ route('admin.booking.show', $order->id) }}" class="compact-btn compact-btn-sm" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </a>
                                 <form action="{{ route('admin.booking.accept', $order->id) }}" method="POST" class="inline">
                                     @csrf
                                     <button type="submit" class="compact-btn compact-btn-sm compact-btn-success" title="Terima">
                                         <i class="fas fa-check"></i>
                                     </button>
                                 </form>
-                                <form action="{{ route('admin.booking.reject', $order->id) }}" method="POST" class="inline">
+                                <form action="{{ route('admin.booking.reject', $order->id) }}" method="POST" class="inline-block mt-2">
                                     @csrf
+                                    <textarea name="alasan_penolakan" rows="2" required minlength="10" maxlength="500" placeholder="Alasan penolakan (min. 10 karakter)" class="w-full text-xs border border-gray-300 rounded px-2 py-1 mb-1">{{ old('alasan_penolakan') }}</textarea>
+                                    @error('alasan_penolakan')
+                                        <p class="text-red-600 text-xs mb-1">{{ $message }}</p>
+                                    @enderror
                                     <button type="submit" class="compact-btn compact-btn-sm compact-btn-danger" title="Tolak">
-                                        <i class="fas fa-times"></i>
+                                        <i class="fas fa-times"></i> Tolak
                                     </button>
                                 </form>
                             @else
