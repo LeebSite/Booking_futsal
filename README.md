@@ -100,21 +100,25 @@ npm run build
 php artisan serve
 ```
 
-## 👤 Default Login Credentials
+## 👤 Akun Awal (tanpa kredensial default)
 
-Setelah menjalankan seeder, gunakan kredensial berikut:
+Repo ini tidak lagi menyimpan password default. Sebelum menjalankan seeder,
+isi password akun awal di file `.env` dengan password yang kuat dan acak:
 
-### Superadmin
-- **Username**: `superadmin`
-- **Password**: `SuperAdmin123!`
+```env
+SEED_SUPERADMIN_PASSWORD=
+SEED_ADMIN_PASSWORD=
+SEED_CUSTOMER_PASSWORD=
+```
 
-### Admin
-- **Username**: `admin`
-- **Password**: `Admin123!`
+Setelah seeder berjalan, akun yang dibuat adalah:
 
-### Customer
-- **Username**: `johndoe`
-- **Password**: `Customer123!`
+- **Superadmin** — username `superadmin`
+- **Admin** — username `admin`
+- **Customer** — username `johndoe`
+
+Ganti password masing-masing akun setelah login pertama. Jangan pernah
+memakai password default atau password yang sama di production.
 
 ## 📁 Struktur Project
 
