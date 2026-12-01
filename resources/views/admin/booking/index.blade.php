@@ -46,12 +46,17 @@
                         <div class="text-xs text-gray-700">{{ implode(', ', explode(',', $order->jam)) }}</div>
                     </x-compact-table-cell>
                     <x-compact-table-cell>
-                        <x-safe-image
-                            :src="$order->bukti_pembayaran"
-                            alt="Bukti Pembayaran"
-                            class="w-6 h-6 object-cover rounded shadow-sm"
-                            fallbackIcon="fas fa-receipt"
-                            :showLink="true" />
+                        @if($order->bukti_pembayaran)
+                            <a href="{{ route('admin.booking.payment-proof', $order->id) }}"
+                               target="_blank"
+                               class="text-blue-600 hover:text-blue-700 text-xs font-medium">
+                                <i class="fas fa-external-link-alt mr-1"></i>Lihat
+                            </a>
+                        @else
+                            <div class="w-6 h-6 bg-gray-100 flex items-center justify-center rounded shadow-sm">
+                                <i class="fas fa-receipt text-gray-400 text-xs"></i>
+                            </div>
+                        @endif
                     </x-compact-table-cell>
                     <x-compact-table-cell>
                         <x-compact-status-badge :status="$order->status ?? 'pending'" type="pill">
