@@ -110,17 +110,21 @@ class CustomerBookingController extends Controller
 
             $pesanan = Pesanan::create([
                 'id_lapangan' => $lapangan->id,
-                'id_pengguna' => Auth::id(),
                 'nama_lengkap' => $request->nama_lengkap,
                 'alamat' => $request->alamat,
                 'no_telepon' => $request->no_telepon,
                 'tanggal' => $request->tanggal,
                 'jam' => implode(', ', $jamDipilih),
                 'jumlah_jam' => $jumlahJam,
-                'total_biaya' => $totalBiaya,
                 'catatan' => $request->catatan,
-                'status' => Pesanan::STATUS_PENDING,
             ]);
+
+            // `id_pengguna`, `total_biaya`, dan `status` tidak lagi fillable:
+            // dihitung / ditentukan server, isi eksplisit setelah create.
+            $pesanan->id_pengguna = Auth::id();
+            $pesanan->total_biaya = $totalBiaya;
+            $pesanan->status = Pesanan::STATUS_PENDING;
+            $pesanan->save();
 
             // Log booking creation
             \Log::info('New booking created', [

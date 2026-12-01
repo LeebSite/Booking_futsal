@@ -15,19 +15,20 @@ class Pesanan extends Model
 
     protected $fillable = [
         'id_lapangan',
-        'id_pengguna',
         'nama_lengkap',
         'alamat',
         'no_telepon',
         'tanggal',
         'jam',
         'jumlah_jam',
-        'total_biaya',
         'bukti_pembayaran',
-        'status',
         'catatan',
         'alasan_penolakan'
     ];
+
+    // `id_pengguna`, `total_biaya`, dan `status` sengaja TIDAK fillable:
+    // ketiganya dihitung / ditentukan server dan hanya boleh diisi lewat
+    // assignment eksplisit di controller / service, bukan mass assignment.
 
     protected $casts = [
         'tanggal' => 'date',

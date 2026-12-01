@@ -53,9 +53,9 @@ class AdminBookingController extends Controller
         }
 
         try {
-            $pesanan->update([
-                'status' => Pesanan::STATUS_ACCEPTED
-            ]);
+            // `status` tidak lagi fillable: isi eksplisit.
+            $pesanan->status = Pesanan::STATUS_ACCEPTED;
+            $pesanan->save();
 
             \Log::info('Booking accepted by admin', [
                 'pesanan_id' => $pesanan->id,
@@ -95,8 +95,11 @@ class AdminBookingController extends Controller
         }
 
         try {
+            // `status` tidak lagi fillable: isi eksplisit, `alasan_penolakan`
+            // tetap boleh lewat update karena masih fillable.
+            $pesanan->status = Pesanan::STATUS_REJECTED;
+            $pesanan->save();
             $pesanan->update([
-                'status' => Pesanan::STATUS_REJECTED,
                 'alasan_penolakan' => $request->alasan_penolakan
             ]);
 

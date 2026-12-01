@@ -34,17 +34,20 @@ class BookingService
             // Buat pesanan
             $pesanan = Pesanan::create([
                 'id_lapangan' => $lapangan->id,
-                'id_pengguna' => $userId,
                 'nama_lengkap' => $data['nama_lengkap'],
                 'alamat' => $data['alamat'],
                 'no_telepon' => $data['no_telepon'],
                 'tanggal' => $data['tanggal'],
                 'jam' => implode(', ', $data['jam']),
                 'jumlah_jam' => $jumlahJam,
-                'total_biaya' => $totalBiaya,
                 'catatan' => $data['catatan'] ?? null,
-                'status' => Pesanan::STATUS_PENDING,
             ]);
+
+            // `id_pengguna`, `total_biaya`, dan `status` tidak lagi fillable.
+            $pesanan->id_pengguna = $userId;
+            $pesanan->total_biaya = $totalBiaya;
+            $pesanan->status = Pesanan::STATUS_PENDING;
+            $pesanan->save();
 
             Log::info('New booking created', [
                 'pesanan_id' => $pesanan->id,
@@ -117,8 +120,10 @@ class BookingService
                 throw new \Exception('Pesanan tidak dapat dibatalkan.');
             }
 
+            // `status` tidak lagi fillable: isi eksplisit.
+            $pesanan->status = Pesanan::STATUS_CANCELLED;
+            $pesanan->save();
             $pesanan->update([
-                'status' => Pesanan::STATUS_CANCELLED,
                 'catatan' => $reason ? "Dibatalkan: $reason" : 'Dibatalkan oleh customer'
             ]);
 
@@ -148,7 +153,9 @@ class BookingService
                 throw new \Exception('Pesanan belum memiliki bukti pembayaran.');
             }
 
-            $pesanan->update(['status' => Pesanan::STATUS_ACCEPTED]);
+            // `status` tidak lagi fillable: isi eksplisit.
+            $pesanan->status = Pesanan::STATUS_ACCEPTED;
+            $pesanan->save();
 
             Log::info('Booking accepted by admin', [
                 'pesanan_id' => $pesanan->id,
@@ -172,8 +179,10 @@ class BookingService
                 throw new \Exception('Pesanan tidak dapat ditolak.');
             }
 
+            // `status` tidak lagi fillable: isi eksplisit.
+            $pesanan->status = Pesanan::STATUS_REJECTED;
+            $pesanan->save();
             $pesanan->update([
-                'status' => Pesanan::STATUS_REJECTED,
                 'alasan_penolakan' => $reason
             ]);
 

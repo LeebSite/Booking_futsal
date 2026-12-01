@@ -105,9 +105,12 @@ class AuthController extends Controller
                 'email' => strtolower($validated['email']),
                 'no_hp' => $validated['no_hp'],
                 'tanggal_lahir' => $validated['tanggal_lahir'],
-                'password' => $validated['password'], // Akan di-hash otomatis oleh mutator
-                'role' => 'customer',
+                'password' => $validated['password'], // Akan di-hash otomatis oleh cast `hashed`
             ]);
+
+            // `role` tidak lagi fillable: isi eksplisit setelah create.
+            $pengguna->role = 'customer';
+            $pengguna->save();
 
             // Log pendaftaran berhasil
             \Log::info('User registered successfully', [
