@@ -187,13 +187,19 @@ class AdminBookingController extends Controller
     {
         $tanggal = $request->get('tanggal', now()->toDateString());
 
-        // Mengambil pesanan dengan status "accepted" pada tanggal tertentu
+        // Jadwal harian: pesanan pending dan accepted menandai slot terisi;
+        // yang ditolak/dibatalkan tidak tampil sebagai terisi.
+        // Dikelompokkan per tanggal, sesuai yang diharapkan view
+        // (sebelumnya groupBy id_lapangan sehingga view menerima id
+        // lapangan di tempat ia mengharapkan tanggal).
         $pesananDiterima = Pesanan::with(['lapangan', 'pengguna'])
-            ->where('status', Pesanan::STATUS_ACCEPTED)
+            ->whereIn('status', [Pesanan::STATUS_PENDING, Pesanan::STATUS_ACCEPTED])
             ->whereDate('tanggal', $tanggal)
             ->orderBy('jam')
             ->get()
-            ->groupBy('id_lapangan');
+            ->groupBy(function ($pesanan) {
+                return $pesanan->tanggal->format('Y-m-d');
+            });
 
         $lapangan = \App\Models\Lapangan::all();
 

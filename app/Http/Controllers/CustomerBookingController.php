@@ -17,8 +17,11 @@ class CustomerBookingController extends Controller
     {
         $tanggal = $request->query('tanggal', now()->toDateString());
 
+        // Hanya pesanan pending/accepted yang menandai slot terisi;
+        // yang ditolak/dibatalkan tidak menghalangi jam tersebut.
         $lapangan = Lapangan::with(['pesanan' => function ($query) use ($tanggal) {
-            $query->whereDate('tanggal', $tanggal);
+            $query->whereDate('tanggal', $tanggal)
+                ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED]);
         }])->get();
 
         return view('customer.bookinglap.index', compact('lapangan', 'tanggal'));
@@ -42,6 +45,7 @@ class CustomerBookingController extends Controller
     
         $pesananPadaTanggal = Pesanan::where('id_lapangan', $id)
             ->where('tanggal', $tanggalDipilih)
+            ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED])
             ->pluck('jam');
     
         $jamOperasional = [
