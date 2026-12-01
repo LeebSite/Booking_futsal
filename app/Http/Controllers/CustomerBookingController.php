@@ -28,6 +28,16 @@ class CustomerBookingController extends Controller
     public function create($id, Request $request)
     {
         $lapangan = Lapangan::findOrFail($id);
+
+        // Jangan tampilkan form booking untuk lapangan yang tidak tersedia.
+        // Cek ini di server, bukan hanya di UI: request langsung ke form
+        // untuk lapangan `tidak_tersedia` sebelumnya tetap bisa lanjut.
+        // (Jalur simpan sudah dijaga BookingService::createBooking.)
+        if ($lapangan->status !== 'tersedia') {
+            return redirect()->route('customer.bookinglap')
+                ->withErrors(['error' => 'Lapangan tidak tersedia untuk booking.']);
+        }
+
         $tanggalDipilih = $request->query('tanggal', now()->toDateString());
     
         $pesananPadaTanggal = Pesanan::where('id_lapangan', $id)
