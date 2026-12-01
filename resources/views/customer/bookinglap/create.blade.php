@@ -49,43 +49,47 @@
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Jam:</label>
-            <input type="hidden" id="jam" name="jam[]" value="" /> <!-- Input tersembunyi untuk jam -->
             <input type="text" id="selected-jam" readonly class="border rounded w-full p-2 bg-gray-100 mb-3" placeholder="Jam yang dipilih" />
             <div class="grid grid-cols-4 gap-2 mb-3">
-                @foreach ($jamTersedia as $jam) 
+                @foreach ($jamTersedia as $jam)
                     <label class="cursor-pointer">
-                        <span class="px-4 py-2 border rounded block text-center hover:bg-green-200 {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'bg-green-300' : 'bg-white' }}" onclick="toggleJam(this, '{{ $jam }}')">
+                        <input type="checkbox" name="jam[]" value="{{ $jam }}" class="jam-checkbox hidden" {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'checked' : '' }}>
+                        <span class="jam-label px-4 py-2 border rounded block text-center hover:bg-green-200 {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'bg-green-300' : 'bg-white' }}">
                             {{ $jam }}
                         </span>
                     </label>
                 @endforeach
             </div>
-        </div>        
+            <p class="text-sm text-gray-500">Pilih satu jam atau beberapa jam berurutan (maksimal 8 jam).</p>
+        </div>
 
         <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition">Booking Lapangan</button>
     </form>
 </div>
 
 <script>
+    // Satu checkbox per jam (name="jam[]", satu nilai jam per input), jadi
+    // server menerima array jam yang valid, bukan satu string gabungan.
     const selectedJamInput = document.getElementById('selected-jam');
 
-    function toggleJam(element, jam) {
-        const currentValue = selectedJamInput.value.split(', ').filter(Boolean);
-        const jamInput = document.getElementById('jam');
-
-        if (currentValue.includes(jam)) {
-            // Jika jam sudah ada, hapus dari input
-            const newValue = currentValue.filter(j => j !== jam);
-            selectedJamInput.value = newValue.join(', ');
-            jamInput.value = newValue.join(', '); // Update input tersembunyi
-            element.classList.remove('bg-green-300');
-        } else {
-            // Jika jam belum ada, tambahkan ke input
-            currentValue.push(jam);
-            selectedJamInput.value = currentValue.join(', ');
-            jamInput.value = currentValue.join(', '); // Update input tersembunyi
-            element.classList.add('bg-green-300');
-        }
+    function refreshSelectedJam() {
+        const checked = Array.from(document.querySelectorAll('.jam-checkbox:checked')).map(function (el) {
+            return el.value;
+        });
+        selectedJamInput.value = checked.join(', ');
+        document.querySelectorAll('.jam-checkbox').forEach(function (checkbox) {
+            const label = checkbox.closest('label').querySelector('.jam-label');
+            if (label) {
+                label.classList.toggle('bg-green-300', checkbox.checked);
+                label.classList.toggle('bg-white', !checkbox.checked);
+            }
+        });
     }
+
+    document.querySelectorAll('.jam-checkbox').forEach(function (checkbox) {
+        checkbox.addEventListener('change', refreshSelectedJam);
+    });
+
+    refreshSelectedJam();
 </script>
 @endsection
