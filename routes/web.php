@@ -44,11 +44,13 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
 
     // Booking management
     Route::get('booking', [AdminBookingController::class, 'index'])->name('admin.booking.index');
+    // `booking/detail` harus didaftarkan SEBELUM `booking/{id}`, kalau tidak
+    // route ini tertelan `booking/{id}` dan tidak pernah tercapai.
+    Route::get('booking/detail', [AdminBookingController::class, 'detail'])->name('admin.booking.detail');
     Route::get('booking/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.show');
     Route::get('booking/{id}/bukti-pembayaran', [AdminBookingController::class, 'showPaymentProof'])->name('admin.booking.payment-proof');
     Route::post('booking/{id}/accept', [AdminBookingController::class, 'accept'])->name('admin.booking.accept');
     Route::post('booking/{id}/reject', [AdminBookingController::class, 'reject'])->name('admin.booking.reject');
-    Route::get('booking/detail', [AdminBookingController::class, 'detail'])->name('admin.booking.detail');
 
     // Dashboard
     Route::get('dashboard', [AdminBookingController::class, 'dashboard'])->name('admin.dashboard');
