@@ -70,6 +70,14 @@ class LapanganController extends Controller
     {
         $lapangan = Lapangan::findOrFail($id);
 
+        // Jangan hapus lapangan yang masih punya booking aktif: FK
+        // pesanan.id_lapangan memakai onDelete('cascade'), jadi tanpa
+        // penjaga ini semua pesanan lapangan ikut terhapus diam-diam.
+        if ($lapangan->pesanan()->whereIn('status', [\App\Models\Pesanan::STATUS_PENDING, \App\Models\Pesanan::STATUS_ACCEPTED])->exists()) {
+            return redirect()->route('lapangan.index')
+                ->withErrors(['error' => 'Lapangan tidak bisa dihapus karena masih ada booking aktif (pending/diterima).']);
+        }
+
         if ($lapangan->foto) {
             Storage::delete('public/' . $lapangan->foto);
         }
