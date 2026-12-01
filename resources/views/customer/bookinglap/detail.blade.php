@@ -32,6 +32,36 @@
                 <p class="text-gray-700 mb-4"><strong>Total Bayar:</strong> Rp{{ number_format($pesanan->total_biaya, 0, ',', '.') }},00</p>
                 <p class="text-yellow-500 font-bold">Status Transaksi: {{ $pesanan->status }}</p>
 
+                {{-- Bukti pembayaran: upload hanya untuk pesanan pending,
+                     sesuai validasi uploadPaymentProof(); kalau sudah ada
+                     bukti, tampilkan tautan untuk melihatnya. --}}
+                <div class="mt-4">
+                    @if($pesanan->bukti_pembayaran)
+                        <p class="text-gray-700 mb-2">
+                            <strong>Bukti Pembayaran:</strong>
+                            <a href="{{ route('customer.booking.payment-proof', $pesanan->id) }}" class="text-indigo-600 hover:underline">Lihat Bukti Pembayaran</a>
+                        </p>
+                    @endif
+
+                    @if($pesanan->status === 'pending')
+                        <form action="{{ route('customer.booking.upload-payment', $pesanan->id) }}" method="POST" enctype="multipart/form-data" class="mt-2">
+                            @csrf
+                            <label for="bukti_pembayaran" class="block text-sm font-medium text-gray-700 mb-1">
+                                {{ $pesanan->bukti_pembayaran ? 'Ganti Bukti Pembayaran' : 'Upload Bukti Pembayaran' }}
+                            </label>
+                            <input type="file" name="bukti_pembayaran" id="bukti_pembayaran" accept="image/jpeg,image/png,image/jpg" class="border rounded w-full p-2 mb-2" required>
+                            @error('bukti_pembayaran')
+                                <p class="text-red-500 text-sm mb-2">{{ $message }}</p>
+                            @enderror
+                            @if($errors->has('error'))
+                                <p class="text-red-500 text-sm mb-2">{{ $errors->first('error') }}</p>
+                            @endif
+                            <button type="submit" class="bg-indigo-500 text-white py-2 px-4 rounded hover:bg-indigo-600">Upload Bukti</button>
+                            <p class="text-sm text-gray-500 mt-1">Format JPEG/PNG/JPG, maksimal 2 MB.</p>
+                        </form>
+                    @endif
+                </div>
+
                 <div class="flex justify-between mt-4">
                     <button type="button" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600" onclick="openModal()">
                         Batalkan Booking
