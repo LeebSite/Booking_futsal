@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Lapangan;
 use App\Models\Pesanan;
 use App\Services\BookingService;
+use App\Http\Requests\BookingRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -62,61 +63,26 @@ class CustomerBookingController extends Controller
     }    
 
     // Menyimpan data pesanan baru
-    public function store(Request $request)
+    // Validasi memakai BookingRequest (aturan lebih ketat dari validasi
+    // inline sebelumnya: jam harus jam operasional, maksimal 3 bulan ke
+    // depan, tidak bisa booking hari Senin, jam harus berurutan, dan jam
+    // yang sudah dipesan ditolak). Pembuatan pesanan tetap lewat
+    // BookingService (transaksi + row lock).
+    public function store(BookingRequest $request)
     {
-        $request->validate([
-            'id_lapangan' => 'required|exists:lapangan,id',
-            'nama_lengkap' => 'required|string|max:255|min:2',
-            'alamat' => 'required|string|max:500|min:10',
-            'no_telepon' => 'required|string|max:15|min:10|regex:/^[0-9+\-\s]+$/',
-            'tanggal' => 'required|date|after:today',
-            'jam' => 'required|array|min:1|max:8',
-            'catatan' => 'nullable|string|max:500',
-        ], [
-            'tanggal.after' => 'Tanggal booking harus minimal besok.',
-            'jam.max' => 'Maksimal booking 8 jam per hari.',
-            'no_telepon.regex' => 'Format nomor telepon tidak valid.',
-            'alamat.min' => 'Alamat minimal 10 karakter.',
-        ]);
-
-        // Validasi jam operasional
-        $jamOperasional = [
-            '08:00', '09:00', '10:00', '11:00', '12:00',
-            '13:00', '14:00', '15:00', '16:00', '17:00',
-            '18:00', '19:00', '20:00', '21:00', '22:00',
-        ];
-
-        $jamDipilih = $request->jam;
-        foreach ($jamDipilih as $jam) {
-            if (!in_array($jam, $jamOperasional)) {
-                return back()->withErrors(['jam' => "Jam $jam tidak tersedia."]);
-            }
-        }
-
-        // Validasi jam berurutan (opsional, untuk mencegah booking terputus-putus)
+        $validated = $request->validated();
+        $jamDipilih = $validated['jam'];
         sort($jamDipilih);
-        for ($i = 1; $i < count($jamDipilih); $i++) {
-            $currentHour = (int) substr($jamDipilih[$i], 0, 2);
-            $prevHour = (int) substr($jamDipilih[$i-1], 0, 2);
 
-            if ($currentHour - $prevHour > 1) {
-                return back()->withInput()->withErrors(['jam' => 'Jam booking harus berurutan.']);
-            }
-        }
-
-        // Cek ketersediaan jam dan pembuatan pesanan didelegasikan ke
-        // BookingService: di dalam transaksi + row lock, jadi dua request
-        // bersamaan tidak bisa double booking (lihat BookingService).
-        // Validasi jam operasional & berurutan di atas tetap di sini.
         try {
             $pesanan = (new BookingService)->createBooking([
-                'id_lapangan' => $request->id_lapangan,
-                'nama_lengkap' => $request->nama_lengkap,
-                'alamat' => $request->alamat,
-                'no_telepon' => $request->no_telepon,
-                'tanggal' => $request->tanggal,
+                'id_lapangan' => $validated['id_lapangan'],
+                'nama_lengkap' => $validated['nama_lengkap'],
+                'alamat' => $validated['alamat'],
+                'no_telepon' => $validated['no_telepon'],
+                'tanggal' => $validated['tanggal'],
                 'jam' => $jamDipilih,
-                'catatan' => $request->catatan,
+                'catatan' => $validated['catatan'] ?? null,
             ], Auth::id());
 
             return redirect()->route('customer.detailbooking', $pesanan->id)
@@ -126,7 +92,7 @@ class CustomerBookingController extends Controller
             \Log::error('Booking creation failed', [
                 'error' => $e->getMessage(),
                 'user_id' => Auth::id(),
-                'lapangan_id' => $request->id_lapangan
+                'lapangan_id' => $validated['id_lapangan']
             ]);
 
             // Pesan konflik jam / lapangan tidak tersedia ditampilkan apa adanya.
