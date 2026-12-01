@@ -149,8 +149,16 @@ class CustomerBookingController extends Controller
     // Membatalkan pesanan
     public function cancel($id)
     {
-        $pesanan = Pesanan::findOrFail($id);
-        $pesanan->delete();
+        $pesanan = Pesanan::where('id', $id)
+            ->where('id_pengguna', Auth::id())
+            ->firstOrFail();
+
+        if (! $pesanan->isCancellable()) {
+            return back()->withErrors(['error' => 'Pesanan ini tidak dapat dibatalkan.']);
+        }
+
+        $pesanan->status = Pesanan::STATUS_CANCELLED;
+        $pesanan->save();
 
         return redirect()->route('customer.bookinglap')->with('success', 'Pesanan berhasil dibatalkan.');
     }
