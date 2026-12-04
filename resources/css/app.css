@@ -1,3 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Token desain Andi's Futsal.
+ *
+ * Dipakai oleh halaman yang dibangun lewat Vite (mis. landing).
+ * Halaman login, register, dan ketiga layout memakai Tailwind lewat CDN,
+ * jadi mereka membawa token yang sama di blok `tailwind.config` inline
+ * masing-masing — skala hijaunya identik dengan di bawah ini.
+ */
+:root {
+    --brand-50: #f0fdf4;
+    --brand-100: #dcfce7;
+    --brand-200: #bbf7d0;
+    --brand-300: #86efac;
+    --brand-400: #4ade80;
+    --brand-500: #22c55e;
+    --brand-600: #16a34a;
+    --brand-700: #15803d;
+    --brand-800: #166534;
+    --brand-900: #14532d;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    }
+}
+
+@layer components {
+    /* Kartu permukaan utama (panel, daftar, form) */
+    .card {
+        @apply rounded-2xl border border-slate-200 bg-white shadow-xl;
+    }
+
+    /* Tombol utama hijau brand (gaya Flowbite) */
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300;
+    }
+
+    /* Input teks standar (gaya Flowbite) */
+    .input-primary {
+        @apply block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-green-500 focus:ring-green-500;
+    }
+
+    /* Alert error / sukses (gaya Flowbite) */
+    .alert-error {
+        @apply flex items-center rounded-lg bg-red-50 p-4 text-sm text-red-800;
+    }
+
+    .alert-success {
+        @apply flex items-center rounded-lg bg-green-50 p-4 text-sm text-green-800;
+    }
+}
