@@ -19,11 +19,11 @@
                             200: '#bbf7d0',
                             300: '#86efac',
                             400: '#4ade80',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
                         }
                     }
                 }
@@ -100,17 +100,32 @@
                     <a href="{{ route('profil') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
                         <i class="fas fa-user mr-2"></i>Profil
                     </a>
-                    <div class="ml-4 flex items-center space-x-3">
-                        <div class="flex items-center space-x-2 text-primary-700">
+                    <!-- User Dropdown (Flowbite) -->
+                    <div class="ml-4">
+                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-green-300">
+                            <span class="sr-only">Buka menu pengguna</span>
                             <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
                                 <i class="fas fa-user text-primary-600 text-xs"></i>
                             </div>
-                            <span class="text-sm font-medium">{{ Auth::user()->nama ?? 'Customer' }}</span>
-                        </div>
-                        <button onclick="document.getElementById('logout-form').submit()"
-                                class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-primary-500 hover:bg-primary-600 transition-colors duration-200">
-                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            <span class="hidden lg:block ms-2 text-sm font-medium text-primary-700">{{ Auth::user()->nama ?? 'Customer' }}</span>
+                            <svg class="w-2.5 h-2.5 ms-2 text-primary-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                            </svg>
                         </button>
+                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
+                            <div class="px-4 py-3 text-sm text-gray-900">
+                                <div>{{ Auth::user()->nama ?? 'Customer' }}</div>
+                                <div class="font-medium truncate">Customer</div>
+                            </div>
+                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
+                                <li>
+                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
+                                </li>
+                            </ul>
+                            <div class="py-2">
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -168,6 +183,9 @@
     <form id="logout-form-mobile" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
+
+    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
 
     <!-- JavaScript -->
     <script>

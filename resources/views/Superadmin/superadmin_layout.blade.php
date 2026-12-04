@@ -12,16 +12,16 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
                         }
                     }
                 }
@@ -51,13 +51,15 @@
             <nav class="mt-6 px-4">
                 <div class="space-y-2">
                     <a href="{{ route('superadmin.beranda') }}"
-                       class="flex items-center space-x-3 p-3 rounded-xl hover:bg-primary-700 transition-all duration-200 group {{ request()->routeIs('superadmin.beranda') ? 'bg-primary-700 shadow-lg' : '' }}">
+                       class="flex items-center space-x-3 p-3 rounded-xl hover:bg-primary-700 transition-all duration-200 group {{ request()->routeIs('superadmin.beranda') ? 'bg-primary-700 shadow-lg' : '' }}"
+                       {{ request()->routeIs('superadmin.beranda') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-home text-lg group-hover:scale-110 transition-transform"></i>
                         <span class="font-medium">Dashboard</span>
                     </a>
 
                     <a href="{{ route('superadmin.users') }}"
-                       class="flex items-center space-x-3 p-3 rounded-xl hover:bg-primary-700 transition-all duration-200 group {{ request()->routeIs('superadmin.users') ? 'bg-primary-700 shadow-lg' : '' }}">
+                       class="flex items-center space-x-3 p-3 rounded-xl hover:bg-primary-700 transition-all duration-200 group {{ request()->routeIs('superadmin.users') ? 'bg-primary-700 shadow-lg' : '' }}"
+                       {{ request()->routeIs('superadmin.users') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-users text-lg group-hover:scale-110 transition-transform"></i>
                         <span class="font-medium">Kelola Pengguna</span>
                     </a>
@@ -88,7 +90,7 @@
             <!-- Profile Section -->
             <div class="absolute bottom-0 w-64 border-t border-primary-700 bg-primary-900">
                 <div class="flex items-center p-4 space-x-3">
-                    <img src="https://ui-avatars.com/api/?name=Super+Admin&background=3b82f6&color=fff" class="w-10 h-10 rounded-full border-2 border-primary-600">
+                    <img src="https://ui-avatars.com/api/?name=Super+Admin&background=16a34a&color=fff" class="w-10 h-10 rounded-full border-2 border-primary-600">
                     <div class="flex-1">
                         <p class="text-sm font-medium">{{ Auth::user()->nama ?? 'Super Admin' }}</p>
                         <p class="text-xs text-primary-300">Superadmin</p>
@@ -123,8 +125,28 @@
                         <button class="p-2 rounded-lg hover:bg-slate-100 transition-colors duration-200">
                             <i class="fas fa-envelope text-slate-600"></i>
                         </button>
-                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-crown text-white text-sm"></i>
+                        <!-- User Dropdown (Flowbite) -->
+                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-green-300">
+                            <span class="sr-only">Buka menu pengguna</span>
+                            <img class="w-8 h-8 rounded-full" src="https://ui-avatars.com/api/?name=Super+Admin&background=16a34a&color=fff" alt="Avatar pengguna">
+                            <span class="hidden lg:block ms-2 text-sm font-medium text-slate-800">{{ Auth::user()->nama ?? 'Super Admin' }}</span>
+                            <svg class="w-2.5 h-2.5 ms-2 text-slate-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                            </svg>
+                        </button>
+                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
+                            <div class="px-4 py-3 text-sm text-gray-900">
+                                <div>{{ Auth::user()->nama ?? 'Super Admin' }}</div>
+                                <div class="font-medium truncate">Superadmin</div>
+                            </div>
+                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
+                                <li>
+                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
+                                </li>
+                            </ul>
+                            <div class="py-2">
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -144,6 +166,9 @@
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
+
+    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
 
     <!-- JavaScript -->
     <script>
