@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,11 +65,6 @@
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
         .gradient-bg { background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%); }
-        .glass-effect { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.95); }
-        .input-focus { transition: all 0.3s ease; }
-        .input-focus:focus { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.15); }
-        .btn-hover { transition: all 0.3s ease; }
-        .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
@@ -192,7 +187,7 @@
 
             <!-- Register Card -->
             <div class="w-full max-w-md relative z-10">
-                <div class="glass-effect rounded-2xl shadow-2xl border border-white/20 p-6 animate-fade-in max-h-screen overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 animate-fade-in max-h-screen overflow-hidden">
                     <!-- Header -->
                     <div class="text-center mb-4">
                         <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg lg:hidden">
@@ -209,54 +204,54 @@
                     @csrf
 
                     <!-- Full Name Field -->
-                    <div class="space-y-1.5">
-                        <label for="nama" class="block text-xs font-medium text-slate-700">Nama Lengkap</label>
+                    <div>
+                        <label for="nama" class="block mb-2 text-sm font-medium text-gray-900">Nama Lengkap</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                <i class="fas fa-user text-slate-400 text-xs"></i>
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <i class="fas fa-user text-gray-400 text-sm"></i>
                             </div>
                             <input type="text" id="nama" name="nama" value="{{ old('nama') }}"
-                                class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('nama') border-red-300 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('nama') border-red-500 bg-red-50 @enderror"
                                 placeholder="Masukkan nama lengkap Anda">
                         </div>
                         @error('nama')
-                            <p class="text-red-600 text-xs flex items-center mt-1">
+                            <p class="mt-2 text-xs text-red-600 flex items-center">
                                 <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                             </p>
                         @enderror
                     </div>
 
                     <!-- Username Field -->
-                    <div class="space-y-1.5">
-                        <label for="username" class="block text-xs font-medium text-slate-700">Username</label>
+                    <div>
+                        <label for="username" class="block mb-2 text-sm font-medium text-gray-900">Username</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                <i class="fas fa-at text-slate-400 text-xs"></i>
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <i class="fas fa-at text-gray-400 text-sm"></i>
                             </div>
                             <input type="text" id="username" name="username" value="{{ old('username') }}"
-                                class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('username') border-red-300 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('username') border-red-500 bg-red-50 @enderror"
                                 placeholder="Pilih username">
                         </div>
                         @error('username')
-                            <p class="text-red-600 text-xs flex items-center mt-1">
+                            <p class="mt-2 text-xs text-red-600 flex items-center">
                                 <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                             </p>
                         @enderror
                     </div>
 
                     <!-- Email Field -->
-                    <div class="space-y-1.5">
-                        <label for="email" class="block text-xs font-medium text-slate-700">Alamat Email</label>
+                    <div>
+                        <label for="email" class="block mb-2 text-sm font-medium text-gray-900">Alamat Email</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                <i class="fas fa-envelope text-slate-400 text-xs"></i>
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400 text-sm"></i>
                             </div>
                             <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('email') border-red-300 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('email') border-red-500 bg-red-50 @enderror"
                                 placeholder="Masukkan email Anda">
                         </div>
                         @error('email')
-                            <p class="text-red-600 text-xs flex items-center mt-1">
+                            <p class="mt-2 text-xs text-red-600 flex items-center">
                                 <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                             </p>
                         @enderror
@@ -265,35 +260,35 @@
                     <!-- Phone & Birth Date Row -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                         <!-- Phone Number Field -->
-                        <div class="space-y-1.5">
-                            <label for="no_hp" class="block text-xs font-medium text-slate-700">Nomor Telepon</label>
+                        <div>
+                            <label for="no_hp" class="block mb-2 text-sm font-medium text-gray-900">Nomor Telepon</label>
                             <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                    <i class="fas fa-phone text-slate-400 text-xs"></i>
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp') }}"
-                                    class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('no_hp') border-red-300 bg-red-50 @enderror"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('no_hp') border-red-500 bg-red-50 @enderror"
                                     placeholder="Nomor telepon">
                             </div>
                             @error('no_hp')
-                                <p class="text-red-600 text-xs flex items-center mt-1">
+                                <p class="mt-2 text-xs text-red-600 flex items-center">
                                     <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                 </p>
                             @enderror
                         </div>
 
                         <!-- Birth Date Field -->
-                        <div class="space-y-1.5">
-                            <label for="tanggal_lahir" class="block text-xs font-medium text-slate-700">Tanggal Lahir</label>
+                        <div>
+                            <label for="tanggal_lahir" class="block mb-2 text-sm font-medium text-gray-900">Tanggal Lahir</label>
                             <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                    <i class="fas fa-calendar text-slate-400 text-xs"></i>
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <i class="fas fa-calendar text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}"
-                                    class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('tanggal_lahir') border-red-300 bg-red-50 @enderror">
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('tanggal_lahir') border-red-500 bg-red-50 @enderror">
                             </div>
                             @error('tanggal_lahir')
-                                <p class="text-red-600 text-xs flex items-center mt-1">
+                                <p class="mt-2 text-xs text-red-600 flex items-center">
                                     <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                 </p>
                             @enderror
@@ -303,35 +298,35 @@
                     <!-- Password Fields Row -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                         <!-- Password Field -->
-                        <div class="space-y-1.5">
-                            <label for="password" class="block text-xs font-medium text-slate-700">Kata Sandi</label>
+                        <div>
+                            <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Kata Sandi</label>
                             <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                    <i class="fas fa-lock text-slate-400 text-xs"></i>
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="password" id="password" name="password"
-                                    class="input-focus block w-full pl-8 pr-10 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 @error('password') border-red-300 bg-red-50 @enderror"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 pe-10 p-2.5 @error('password') border-red-500 bg-red-50 @enderror"
                                     placeholder="Kata sandi">
-                                <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-2.5 flex items-center">
-                                    <i class="fas fa-eye text-slate-400 hover:text-slate-600 transition-colors duration-200 text-xs"></i>
+                                <button type="button" id="togglePassword" class="absolute inset-y-0 end-0 flex items-center pe-3" aria-label="Tampilkan kata sandi">
+                                    <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200 text-sm"></i>
                                 </button>
                             </div>
                             @error('password')
-                                <p class="text-red-600 text-xs flex items-center mt-1">
+                                <p class="mt-2 text-xs text-red-600 flex items-center">
                                     <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                 </p>
                             @enderror
                         </div>
 
                         <!-- Password Confirmation Field -->
-                        <div class="space-y-1.5">
-                            <label for="password_confirmation" class="block text-xs font-medium text-slate-700">Konfirmasi Kata Sandi</label>
+                        <div>
+                            <label for="password_confirmation" class="block mb-2 text-sm font-medium text-gray-900">Konfirmasi Kata Sandi</label>
                             <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                    <i class="fas fa-lock text-slate-400 text-xs"></i>
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="password" id="password_confirmation" name="password_confirmation"
-                                    class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5"
                                     placeholder="Konfirmasi">
                             </div>
                         </div>
@@ -339,7 +334,7 @@
 
                     <!-- Submit Button -->
                     <button type="submit"
-                        class="btn-hover w-full bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-medium py-2 px-4 rounded-md shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-300 text-xs">
+                        class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
                         <i class="fas fa-user-plus mr-1.5 text-xs"></i>
                         Buat Akun
                     </button>
@@ -359,7 +354,7 @@
                     <!-- Google Register Button -->
                     <button
                         type="button"
-                        class="w-full bg-white border border-slate-300 text-slate-700 font-medium py-2 px-4 rounded-md hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center"
+                        class="w-full bg-white border border-slate-300 text-slate-700 font-medium py-2 px-4 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center"
                     >
                         <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -386,6 +381,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
 
     <!-- Scripts -->
     <script>
@@ -450,7 +448,7 @@
 
             if (form && submitBtn) {
                 form.addEventListener('submit', function() {
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Account...';
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Membuat Akun...';
                     submitBtn.disabled = true;
                 });
             }

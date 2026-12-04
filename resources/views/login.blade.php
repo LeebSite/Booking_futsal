@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,11 +65,6 @@
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
         .gradient-bg { background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%); }
-        .glass-effect { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.95); }
-        .input-focus { transition: all 0.3s ease; }
-        .input-focus:focus { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.15); }
-        .btn-hover { transition: all 0.3s ease; }
-        .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
@@ -157,7 +152,7 @@
                 <a href="/" class="flex items-center space-x-2 group">
                     <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-futbol text-white text-sm"></i>
-                    </div>7
+                    </div>
                     <div>
                         <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
                             Andi's Futsal
@@ -168,7 +163,7 @@
 
             <!-- Login Card -->
             <div class="w-full max-w-md relative z-10">
-                <div class="glass-effect rounded-3xl shadow-2xl border border-white/20 p-8 animate-fade-in">
+                <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-8 animate-fade-in">
                     <!-- Header -->
                     <div class="text-center mb-5">
                         <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg lg:hidden">
@@ -180,13 +175,20 @@
 
                 <!-- Success Message -->
                 @if (session('success'))
-                <div class="mb-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl animate-slide-up">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-check text-white text-sm"></i>
-                        </div>
-                        <span class="text-green-800 font-medium">{{ session('success') }}</span>
+                <div id="alert-login-success" class="flex items-center p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50 animate-slide-up" role="alert">
+                    <svg class="shrink-0 w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"/>
+                    </svg>
+                    <span class="sr-only">Berhasil</span>
+                    <div>
+                        <span class="font-medium">{{ session('success') }}</span>
                     </div>
+                    <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-green-50 text-green-500 rounded-lg focus:ring-2 focus:ring-green-400 p-1.5 hover:bg-green-200 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#alert-login-success" aria-label="Close">
+                        <span class="sr-only">Tutup</span>
+                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                        </svg>
+                    </button>
                 </div>
                 @endif
 
@@ -195,49 +197,56 @@
                     @csrf
 
                     <!-- Username Field -->
-                    <div class="space-y-1.5">
-                        <label for="username" class="block text-xs font-medium text-slate-700">Username</label>
+                    <div>
+                        <label for="username" class="block mb-2 text-sm font-medium text-gray-900">Username</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                <i class="fas fa-user text-slate-400 text-xs"></i>
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <i class="fas fa-user text-gray-400 text-sm"></i>
                             </div>
                             <input id="username" name="username" type="text" value="{{ old('username') }}" required
-                                class="input-focus block w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5"
                                 placeholder="Masukkan username Anda">
                         </div>
                     </div>
 
                     <!-- Password Field -->
-                    <div class="space-y-1.5">
-                        <label for="password" class="block text-xs font-medium text-slate-700">Kata Sandi</label>
+                    <div>
+                        <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Kata Sandi</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                                <i class="fas fa-lock text-slate-400 text-xs"></i>
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <i class="fas fa-lock text-gray-400 text-sm"></i>
                             </div>
                             <input id="password" name="password" type="password" required
-                                class="input-focus block w-full pl-8 pr-10 py-2 text-xs border border-slate-200 rounded-md bg-white/50 backdrop-blur-sm placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 pe-10 p-2.5"
                                 placeholder="Masukkan kata sandi Anda">
-                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-2.5 flex items-center">
-                                <i class="fas fa-eye text-slate-400 hover:text-slate-600 transition-colors duration-200 text-xs"></i>
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 end-0 flex items-center pe-3" aria-label="Tampilkan kata sandi">
+                                <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200 text-sm"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- Error Message -->
                     @if ($errors->has('loginError'))
-                    <div class="p-4 bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 rounded-xl animate-slide-up">
-                        <div class="flex items-center">
-                            <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center mr-3">
-                                <i class="fas fa-exclamation-triangle text-white text-sm"></i>
-                            </div>
-                            <span class="text-red-800 font-medium">{{ $errors->first('loginError') }}</span>
+                    <div id="alert-login-error" class="flex items-center p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 animate-slide-up" role="alert">
+                        <svg class="shrink-0 w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                        </svg>
+                        <span class="sr-only">Error</span>
+                        <div>
+                            <span class="font-medium">{{ $errors->first('loginError') }}</span>
                         </div>
+                        <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-red-50 text-red-500 rounded-lg focus:ring-2 focus:ring-red-400 p-1.5 hover:bg-red-200 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#alert-login-error" aria-label="Close">
+                            <span class="sr-only">Tutup</span>
+                            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                            </svg>
+                        </button>
                     </div>
                     @endif
 
                     <!-- Submit Button -->
                     <button type="submit"
-                        class="btn-hover w-full bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-medium py-2 px-4 rounded-md shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-300 text-xs">
+                        class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
                         <i class="fas fa-sign-in-alt mr-1.5 text-xs"></i>
                         Masuk
                     </button>
@@ -258,7 +267,7 @@
                 <!-- Google Login Button -->
                 <button
                     type="button"
-                    class="w-full bg-white border border-slate-300 text-slate-700 font-medium py-2 px-4 rounded-md hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
+                    class="w-full bg-white border border-slate-300 text-slate-700 font-medium py-2 px-4 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
                 >
                     <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -280,6 +289,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
 
     <!-- Scripts -->
     <script>
@@ -343,7 +355,7 @@
 
             if (form && submitBtn) {
                 form.addEventListener('submit', function() {
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Signing In...';
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Memproses...';
                     submitBtn.disabled = true;
                 });
             }
