@@ -1,23 +1,58 @@
+@font-face {
+    font-family: 'Aspekta';
+    src: url('/fonts/aspekta-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aspekta';
+    src: url('/fonts/aspekta-600.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
 :root {
-    --page-background: #F5F7FB;
-    --surface: #FFFFFF;
-    --ink: #0F172A;
-    --muted: #64748B;
-    --border: #E2E8F0;
-    --primary-50: #EEF2FF;
-    --primary-100: #E0E7FF;
-    --primary-200: #C7D2FE;
-    --primary-300: #A5B4FC;
-    --primary-400: #818CF8;
-    --primary-500: #6366F1;
-    --primary-600: #4F46E5;
-    --primary-700: #4338CA;
+    color-scheme: dark;
+    --page-background: #0A0C0E;
+    --page-section: #0B0E11;
+    --surface: #14181D;
+    --ink: #F2F5F7;
+    --muted: #9AA4AD;
+    --faint: #6B7680;
+    --border: #232A31;
+    --volt: #C6FF00;
+    --cyan: #22D3EE;
+    --primary-50: #F7FFE0;
+    --primary-100: #EEFFC2;
+    --primary-200: #E3FF8A;
+    --primary-300: #D6FF52;
+    --primary-400: #CEFF24;
+    --primary-500: #C6FF00;
+    --primary-600: #A8D900;
+    --primary-700: #82A600;
+    --primary-800: #5D7300;
+    --primary-900: #394500;
+    --status-pending: #FBBF24;
+    --status-accepted: #C6FF00;
+    --status-rejected: #FB7185;
+    --status-info: #38BDF8;
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
     background-color: var(--page-background);
     color: var(--ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #F2F5F7;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
 }
 
 .table-responsive {
@@ -84,7 +119,7 @@ body {
 /* Enhanced number styling - smaller */
 .table-number {
     font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 11px;
     color: #374151;
 }
@@ -110,7 +145,7 @@ body {
 /* Table row numbering - smaller */
 .table-row-number {
     color: #9ca3af;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 11px;
     min-width: 30px;
 }
@@ -136,7 +171,7 @@ body {
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 4px;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 /* Compact action buttons */
@@ -144,7 +179,7 @@ body {
     padding: 4px 8px;
     font-size: 10px;
     border-radius: 4px;
-    font-weight: 500;
+    font-weight: 400;
     min-height: 24px;
     min-width: 24px;
 }
@@ -200,7 +235,7 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 6px;
-    font-weight: 500;
+    font-weight: 400;
     transition: all 0.15s ease;
     outline: none;
     border: none;
