@@ -59,6 +59,12 @@ export default {
             animation: {
                 'fade-in': 'fadeIn 0.6s ease-out',
                 'slide-up': 'slideUp 0.6s ease-out',
+                // Dipindah dari inline tailwind.config Play CDN di
+                // landing/login/register (dipakai animate-bounce-slow
+                // dan animate-pulse-slow). Keyframes bounce/pulse
+                // adalah keyframes default Tailwind.
+                'bounce-slow': 'bounce 2s infinite',
+                'pulse-slow': 'pulse 3s infinite',
             },
             keyframes: {
                 fadeIn: {

@@ -7,69 +7,10 @@
     <meta name="description" content="Masuk ke akun Andi's Futsal Anda dan booking permainan selanjutnya.">
 
     <!-- Tailwind CSS with custom config -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
     <tallstackui:script />
     @livewireStyles
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF6EF',
-                        ink: '#111111',
-                        zeus: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        },
-                        primary: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        }
-                    },
-                    fontFamily: {
-                        'display': ['Inter', 'system-ui', 'sans-serif'],
-                        'body': ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-out',
-                        'slide-up': 'slideUp 0.6s ease-out',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(30px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-20px) rotate(180deg)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

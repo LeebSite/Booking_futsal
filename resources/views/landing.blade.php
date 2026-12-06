@@ -6,67 +6,10 @@
     <title>Andi's Futsal - Pengalaman Futsal Premium di Pekanbaru</title>
     <meta name="description" content="Rasakan lapangan futsal terbaik di Pekanbaru. Booking permainan Anda hari ini di Andi's Futsal - tempat para juara dibentuk.">
 
-    <!-- Tailwind CSS with custom config (token Zeus — sama seperti tailwind.config.js) -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
     <tallstackui:script />
     @livewireStyles
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF6EF',
-                        ink: '#111111',
-                        zeus: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        },
-                        primary: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        }
-                    },
-                    fontFamily: {
-                        'display': ['Inter', 'system-ui', 'sans-serif'],
-                        'body': ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.5s ease-in-out',
-                        'slide-up': 'slideUp 0.5s ease-out',
-                        'bounce-slow': 'bounce 2s infinite',
-                        'pulse-slow': 'pulse 3s infinite',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
