@@ -89,13 +89,13 @@
                 <div class="flex-shrink-0 flex items-center">
                     <div class="flex items-center space-x-3">
                         <div class="w-10 h-10 bg-zeus-500 rounded-xl flex items-center justify-center shadow-lg">
-                            <i class="fas fa-futbol text-white text-lg"></i>
+                            <i class="fas fa-futbol text-black text-lg"></i>
                         </div>
                         <div>
                             <h1 class="text-2xl font-black tracking-tight text-ink">
                                 Andi's Futsal
                             </h1>
-                            <p class="text-xs text-slate-500 font-medium">Pengalaman Premium</p>
+                            <p class="text-xs text-vault-muted font-medium">Pengalaman Premium</p>
                         </div>
                     </div>
                 </div>
@@ -136,8 +136,8 @@
                 <a href="#info" class="block text-ink hover:text-zeus-600 font-medium py-2">Info</a>
                 <a href="#contact" class="block text-ink hover:text-zeus-600 font-medium py-2">Kontak</a>
                 <div class="pt-4 border-t border-zeus-100">
-                    <a href="/login" class="block w-full text-center px-4 py-2.5 text-white bg-ink rounded-full mb-2 font-semibold">Masuk</a>
-                    <a href="/register" class="block w-full text-center px-4 py-2.5 text-white bg-zeus-500 rounded-full font-semibold">Booking Sekarang</a>
+                    <a href="/login" class="block w-full text-center px-4 py-2.5 text-slate-900 bg-ink rounded-full mb-2 font-semibold">Masuk</a>
+                    <a href="/register" class="block w-full text-center px-4 py-2.5 text-black bg-zeus-500 rounded-full font-semibold">Booking Sekarang</a>
                 </div>
             </div>
         </div>
@@ -172,7 +172,7 @@
                 </h1>
 
                 <!-- Subtitle -->
-                <p class="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-12 leading-relaxed animate-slide-up" style="animation-delay: 0.4s">
+                <p class="text-xl md:text-2xl text-vault-muted max-w-4xl mx-auto mb-12 leading-relaxed animate-slide-up" style="animation-delay: 0.4s">
                     Rasakan destinasi futsal terbaik di Pekanbaru. Lapangan premium, fasilitas profesional, dan momen tak terlupakan menanti Anda.
                 </p>
 
@@ -192,19 +192,19 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 animate-slide-up" style="animation-delay: 0.8s">
                     <div class="text-center floating">
                         <div class="text-3xl md:text-4xl font-black text-ink mb-2" data-count="500">0+</div>
-                        <div class="text-slate-500 text-sm uppercase tracking-wider">Pemain Senang</div>
+                        <div class="text-vault-muted text-sm uppercase tracking-wider">Pemain Senang</div>
                     </div>
                     <div class="text-center floating" style="animation-delay: 0.5s">
                         <div class="text-3xl md:text-4xl font-black text-ink mb-2">24/7</div>
-                        <div class="text-slate-500 text-sm uppercase tracking-wider">Tersedia</div>
+                        <div class="text-vault-muted text-sm uppercase tracking-wider">Tersedia</div>
                     </div>
                     <div class="text-center floating" style="animation-delay: 1s">
                         <div class="text-3xl md:text-4xl font-black text-ink mb-2">5★</div>
-                        <div class="text-slate-500 text-sm uppercase tracking-wider">Rating</div>
+                        <div class="text-vault-muted text-sm uppercase tracking-wider">Rating</div>
                     </div>
                     <div class="text-center floating" style="animation-delay: 1.5s">
                         <div class="text-3xl md:text-4xl font-black text-ink mb-2" data-count="3">0</div>
-                        <div class="text-slate-500 text-sm uppercase tracking-wider">Lapangan Premium</div>
+                        <div class="text-vault-muted text-sm uppercase tracking-wider">Lapangan Premium</div>
                     </div>
                 </div>
             </div>
@@ -223,8 +223,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
             <div class="text-center mb-20">
-                <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-ink mb-6">
-                    Mengapa Pilih <span class="text-zeus-500">Andi's Futsal?</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">
+                    Mengapa Pilih <span class="text-zeus-700">Andi's Futsal?</span>
                 </h2>
                 <p class="text-xl text-slate-600 max-w-3xl mx-auto">
                     Rasakan fasilitas futsal premium dengan amenitas kelas dunia yang dirancang untuk para juara
@@ -236,55 +236,55 @@
                 <!-- Feature 1 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift card-hover loading">
                     <div class="w-16 h-16 bg-zeus-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-trophy text-white text-2xl"></i>
+                        <i class="fas fa-trophy text-black text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Lapangan Premium</h3>
-                    <p class="text-slate-600 leading-relaxed">Lapangan rumput sintetis kelas profesional dengan sistem drainase dan pencahayaan optimal untuk pengalaman bermain yang sempurna.</p>
+                    <p class="text-vault-muted leading-relaxed">Lapangan rumput sintetis kelas profesional dengan sistem drainase dan pencahayaan optimal untuk pengalaman bermain yang sempurna.</p>
                 </div>
 
                 <!-- Feature 2 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift card-hover loading">
                     <div class="w-16 h-16 bg-zeus-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-clock text-white text-2xl"></i>
+                        <i class="fas fa-clock text-black text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Tersedia 24/7</h3>
-                    <p class="text-slate-600 leading-relaxed">Booking permainan Anda kapan saja dengan jam operasional diperpanjang dari jam 7 pagi hingga tengah malam, 7 hari seminggu.</p>
+                    <p class="text-vault-muted leading-relaxed">Booking permainan Anda kapan saja dengan jam operasional diperpanjang dari jam 7 pagi hingga tengah malam, 7 hari seminggu.</p>
                 </div>
 
                 <!-- Feature 3 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift">
-                    <div class="w-16 h-16 bg-ink rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    <div class="w-16 h-16 bg-vault-surface border border-vault-border rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <i class="fas fa-mobile-alt text-vault-volt text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Booking Mudah</h3>
-                    <p class="text-slate-600 leading-relaxed">Sistem booking online yang sederhana dengan konfirmasi instan dan opsi pembayaran fleksibel untuk kemudahan Anda.</p>
+                    <p class="text-vault-muted leading-relaxed">Sistem booking online yang sederhana dengan konfirmasi instan dan opsi pembayaran fleksibel untuk kemudahan Anda.</p>
                 </div>
 
                 <!-- Feature 4 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift">
-                    <div class="w-16 h-16 bg-ink rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-users text-white text-2xl"></i>
+                    <div class="w-16 h-16 bg-vault-surface border border-vault-border rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <i class="fas fa-users text-vault-volt text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Komunitas</h3>
-                    <p class="text-slate-600 leading-relaxed">Bergabunglah dengan komunitas futsal yang dinamis dengan turnamen reguler, liga, dan acara sosial untuk semua tingkat keahlian.</p>
+                    <p class="text-vault-muted leading-relaxed">Bergabunglah dengan komunitas futsal yang dinamis dengan turnamen reguler, liga, dan acara sosial untuk semua tingkat keahlian.</p>
                 </div>
 
                 <!-- Feature 5 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift">
                     <div class="w-16 h-16 bg-zeus-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                        <i class="fas fa-shield-alt text-black text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Keamanan Utama</h3>
-                    <p class="text-slate-600 leading-relaxed">Langkah keamanan komprehensif dengan fasilitas P3K, sistem keamanan, dan perawatan peralatan rutin.</p>
+                    <p class="text-vault-muted leading-relaxed">Langkah keamanan komprehensif dengan fasilitas P3K, sistem keamanan, dan perawatan peralatan rutin.</p>
                 </div>
 
                 <!-- Feature 6 -->
                 <div class="group p-8 bg-cream rounded-2xl border border-slate-200 hover:border-zeus-300 hover:shadow-xl transition-all duration-300 hover-lift">
-                    <div class="w-16 h-16 bg-ink rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                        <i class="fas fa-star text-white text-2xl"></i>
+                    <div class="w-16 h-16 bg-vault-surface border border-vault-border rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <i class="fas fa-star text-vault-volt text-2xl"></i>
                     </div>
                     <h3 class="text-xl font-bold text-ink mb-4">Layanan Premium</h3>
-                    <p class="text-slate-600 leading-relaxed">Layanan pelanggan yang luar biasa dengan staf profesional, fasilitas bersih, dan amenitas gratis.</p>
+                    <p class="text-vault-muted leading-relaxed">Layanan pelanggan yang luar biasa dengan staf profesional, fasilitas bersih, dan amenitas gratis.</p>
                 </div>
             </div>
         </div>
@@ -298,7 +298,7 @@
                 <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-ink mb-6">
                     Kunjungi <span class="text-zeus-500">Lokasi Kami</span>
                 </h2>
-                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                <p class="text-xl text-vault-muted max-w-3xl mx-auto">
                     Temukan kami di jantung Pekanbaru dengan akses mudah dan parkir yang luas
                 </p>
             </div>
@@ -308,13 +308,13 @@
                 <!-- Location Card -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift border border-slate-200">
                     <div class="w-16 h-16 bg-zeus-500 rounded-xl flex items-center justify-center mb-6 shadow-lg">
-                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                        <i class="fas fa-map-marker-alt text-black text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-ink mb-4">Lokasi</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Lokasi</h3>
                     <p class="text-slate-600 leading-relaxed mb-4">
                         Jl. Kamboja belakang gedung putih, Simpang Baru, Kec. Tampan, Kota Pekanbaru, Riau 28292
                     </p>
-                    <a href="https://maps.app.goo.gl/wps5tGj4hJPZDFpN8" target="_blank" class="inline-flex items-center text-zeus-600 hover:text-zeus-700 font-medium">
+                    <a href="https://maps.app.goo.gl/wps5tGj4hJPZDFpN8" target="_blank" class="inline-flex items-center text-zeus-700 hover:text-zeus-800 font-medium">
                         <i class="fas fa-external-link-alt mr-2"></i>
                         Lihat di Maps
                     </a>
@@ -322,10 +322,10 @@
 
                 <!-- Hours Card -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift border border-slate-200">
-                    <div class="w-16 h-16 bg-ink rounded-xl flex items-center justify-center mb-6 shadow-lg">
-                        <i class="fas fa-clock text-white text-2xl"></i>
+                    <div class="w-16 h-16 bg-vault-surface border border-vault-border rounded-xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-clock text-vault-volt text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-ink mb-4">Jam Operasional</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Jam Operasional</h3>
                     <div class="space-y-2 text-slate-600">
                         <div class="flex justify-between">
                             <span>Senin - Minggu</span>
@@ -341,16 +341,16 @@
                 <!-- Contact Card -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift border border-slate-200">
                     <div class="w-16 h-16 bg-zeus-500 rounded-xl flex items-center justify-center mb-6 shadow-lg">
-                        <i class="fas fa-phone text-white text-2xl"></i>
+                        <i class="fas fa-phone text-black text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-ink mb-4">Hubungi Kami</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Hubungi Kami</h3>
                     <div class="space-y-3 text-slate-600">
                         <div class="flex items-center">
-                            <i class="fas fa-phone-alt text-zeus-500 mr-3"></i>
+                            <i class="fas fa-phone-alt text-zeus-700 mr-3"></i>
                             <span>0822-8940-2962</span>
                         </div>
                         <div class="flex items-center">
-                            <i class="fab fa-whatsapp text-zeus-500 mr-3"></i>
+                            <i class="fab fa-whatsapp text-zeus-700 mr-3"></i>
                             <span>0853-5577-1800</span>
                         </div>
                     </div>
@@ -364,8 +364,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
             <div class="text-center mb-16">
-                <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-ink mb-6">
-                    Apa Kata <span class="text-zeus-500">Pemain Kami</span>
+                <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">
+                    Apa Kata <span class="text-zeus-700">Pemain Kami</span>
                 </h2>
                 <p class="text-xl text-slate-600 max-w-3xl mx-auto">
                     Bergabunglah dengan ratusan pemain yang puas yang telah menjadikan Andi's Futsal sebagai destinasi favorit mereka
@@ -385,16 +385,16 @@
                             <i class="fas fa-star"></i>
                         </div>
                     </div>
-                    <p class="text-slate-600 mb-6 italic">
+                    <p class="text-vault-muted mb-6 italic">
                         "Lapangan terbaik di Pekanbaru! Rumput sintetis berkualitas tinggi dan fasilitas yang sangat bersih. Tim kami selalu booking di sini."
                     </p>
                     <div class="flex items-center">
-                        <div class="w-12 h-12 bg-zeus-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                        <div class="w-12 h-12 bg-zeus-500 rounded-full flex items-center justify-center text-black font-bold mr-4">
                             R
                         </div>
                         <div>
                             <h4 class="font-semibold text-ink">Rizky Pratama</h4>
-                            <p class="text-slate-500 text-sm">Team Captain, FC Pekanbaru</p>
+                            <p class="text-vault-muted text-sm">Kapten Tim, FC Pekanbaru</p>
                         </div>
                     </div>
                 </div>
@@ -410,16 +410,16 @@
                             <i class="fas fa-star"></i>
                         </div>
                     </div>
-                    <p class="text-slate-600 mb-6 italic">
-                        "Sistem booking online sangat mudah dan pelayanannya excellent. Staffnya ramah dan profesional. Highly recommended!"
+                    <p class="text-vault-muted mb-6 italic">
+                        "Sistem booking online sangat mudah dan pelayanannya sangat baik. Stafnya ramah dan profesional. Sangat direkomendasikan!"
                     </p>
                     <div class="flex items-center">
-                        <div class="w-12 h-12 bg-zeus-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                        <div class="w-12 h-12 bg-zeus-500 rounded-full flex items-center justify-center text-black font-bold mr-4">
                             A
                         </div>
                         <div>
                             <h4 class="font-semibold text-ink">Ahmad Fauzi</h4>
-                            <p class="text-slate-500 text-sm">Regular Player</p>
+                            <p class="text-vault-muted text-sm">Pemain Reguler</p>
                         </div>
                     </div>
                 </div>
@@ -435,16 +435,16 @@
                             <i class="fas fa-star"></i>
                         </div>
                     </div>
-                    <p class="text-slate-600 mb-6 italic">
+                    <p class="text-vault-muted mb-6 italic">
                         "Tempat futsal favorit keluarga! Anak-anak suka main di sini karena lapangannya aman dan nyaman. Parkir juga luas."
                     </p>
                     <div class="flex items-center">
-                        <div class="w-12 h-12 bg-ink rounded-full flex items-center justify-center text-white font-bold mr-4">
+                        <div class="w-12 h-12 bg-zeus-500 rounded-full flex items-center justify-center text-black font-bold mr-4">
                             S
                         </div>
                         <div>
                             <h4 class="font-semibold text-ink">Sari Indah</h4>
-                            <p class="text-slate-500 text-sm">Family Player</p>
+                            <p class="text-vault-muted text-sm">Pemain Keluarga</p>
                         </div>
                     </div>
                 </div>
@@ -458,10 +458,10 @@
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-ink mb-6">
-                    Affordable <span class="text-zeus-500">Pricing</span>
+                    Harga <span class="text-zeus-500">Terjangkau</span>
                 </h2>
-                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
-                    Competitive rates for premium facilities. Book now and save with our special packages
+                <p class="text-xl text-vault-muted max-w-3xl mx-auto">
+                    Harga kompetitif untuk fasilitas premium. Pesan sekarang dan hemat dengan paket spesial kami
                 </p>
             </div>
 
@@ -470,114 +470,114 @@
                 <!-- Regular Hours -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift border border-slate-200">
                     <div class="text-center mb-8">
-                        <h3 class="text-2xl font-bold text-ink mb-2">Regular Hours</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Jam Reguler</h3>
                         <p class="text-slate-600">07:00 - 18:00</p>
                         <div class="mt-6">
-                            <span class="text-4xl font-black text-zeus-600">Rp 80K</span>
-                            <span class="text-slate-500">/hour</span>
+                            <span class="text-4xl font-black text-zeus-700">Rp 80K</span>
+                            <span class="text-slate-500">/jam</span>
                         </div>
                     </div>
                     <ul class="space-y-3 mb-8">
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Premium synthetic grass</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Rumput sintetis premium</span>
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Professional lighting</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Pencahayaan profesional</span>
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Free parking</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Parkir gratis</span>
                         </li>
                     </ul>
                     <x-button href="/register" color="primary" class="w-full py-3 rounded-full font-semibold text-center">
-                        Book Now
+                        Pesan Sekarang
                     </x-button>
                 </div>
 
                 <!-- Peak Hours -->
-                <div class="bg-ink rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover-lift border-2 border-ink relative">
+                <div class="bg-vault-surface rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover-lift border-2 border-vault-volt relative">
                     <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                        <span class="bg-zeus-500 text-white px-4 py-1 rounded-full text-sm font-bold">POPULAR</span>
+                        <span class="bg-zeus-500 text-black px-4 py-1 rounded-full text-sm font-bold">POPULAR</span>
                     </div>
                     <div class="text-center mb-8">
-                        <h3 class="text-2xl font-bold text-white mb-2">Peak Hours</h3>
+                        <h3 class="text-2xl font-bold text-white mb-2">Jam Sibuk</h3>
                         <p class="text-slate-300">18:00 - 22:00</p>
                         <div class="mt-6">
-                            <span class="text-4xl font-black text-white">Rp 120K</span>
-                            <span class="text-slate-300">/hour</span>
+                            <span class="text-4xl font-black text-vault-volt">Rp 120K</span>
+                            <span class="text-slate-300">/jam</span>
                         </div>
                     </div>
                     <ul class="space-y-3 mb-8">
                         <li class="flex items-center">
                             <i class="fas fa-check text-zeus-300 mr-3"></i>
-                            <span class="text-white">Premium synthetic grass</span>
+                            <span class="text-white">Rumput sintetis premium</span>
                         </li>
                         <li class="flex items-center">
                             <i class="fas fa-check text-zeus-300 mr-3"></i>
-                            <span class="text-white">Professional lighting</span>
+                            <span class="text-white">Pencahayaan profesional</span>
                         </li>
                         <li class="flex items-center">
                             <i class="fas fa-check text-zeus-300 mr-3"></i>
-                            <span class="text-white">Free parking</span>
+                            <span class="text-white">Parkir gratis</span>
                         </li>
                         <li class="flex items-center">
                             <i class="fas fa-check text-zeus-300 mr-3"></i>
-                            <span class="text-white">Priority booking</span>
+                            <span class="text-white">Prioritas booking</span>
                         </li>
                     </ul>
-                    <a href="/register" class="w-full bg-white text-ink py-3 rounded-full font-semibold hover:bg-zeus-50 transition-colors duration-200 block text-center">
-                        Book Now
+                    <a href="/register" class="w-full bg-vault-volt text-black py-3 rounded-full font-semibold hover:bg-zeus-400 transition-colors duration-200 block text-center">
+                        Pesan Sekarang
                     </a>
                 </div>
 
                 <!-- Night Hours -->
                 <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift border border-slate-200">
                     <div class="text-center mb-8">
-                        <h3 class="text-2xl font-bold text-ink mb-2">Night Hours</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Jam Malam</h3>
                         <p class="text-slate-600">22:00 - 00:00</p>
                         <div class="mt-6">
-                            <span class="text-4xl font-black text-zeus-600">Rp 100K</span>
-                            <span class="text-slate-500">/hour</span>
+                            <span class="text-4xl font-black text-zeus-700">Rp 100K</span>
+                            <span class="text-slate-500">/jam</span>
                         </div>
                     </div>
                     <ul class="space-y-3 mb-8">
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Premium synthetic grass</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Rumput sintetis premium</span>
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Professional lighting</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Pencahayaan profesional</span>
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Free parking</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Parkir gratis</span>
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-check text-zeus-500 mr-3"></i>
-                            <span class="text-slate-600">Night atmosphere</span>
+                            <i class="fas fa-check text-zeus-700 mr-3"></i>
+                            <span class="text-slate-600">Suasana malam</span>
                         </li>
                     </ul>
                     <x-button href="/register" color="primary" class="w-full py-3 rounded-full font-semibold text-center">
-                        Book Now
+                        Pesan Sekarang
                     </x-button>
                 </div>
             </div>
 
             <!-- Special Offer -->
             <div class="mt-16 text-center">
-                <div class="inline-flex items-center px-6 py-3 bg-zeus-50 border border-zeus-100 text-zeus-700 rounded-full font-semibold">
-                    <i class="fas fa-fire mr-2 text-zeus-500"></i>
-                    Special Offer: Book 5 hours, get 1 hour FREE!
+                <div class="inline-flex items-center px-6 py-3 bg-zeus-50 border border-zeus-100 text-black rounded-full font-semibold">
+                    <i class="fas fa-fire mr-2 text-black"></i>
+                    Promo: Booking 5 jam, gratis 1 jam!
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section id="contact" class="py-24 bg-ink relative overflow-hidden">
+    <section id="contact" class="py-24 bg-vault-surface relative overflow-hidden">
         <!-- Background Pattern -->
         <div class="absolute inset-0 opacity-10">
             <div class="absolute top-0 left-0 w-full h-full" style="background-image: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23EC2E7B" fill-opacity="0.35"><circle cx="30" cy="30" r="4"/></g></svg>'); background-size: 60px 60px;"></div>
@@ -585,20 +585,20 @@
 
         <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="font-display text-4xl md:text-5xl font-black tracking-tight text-white mb-6">
-                Ready to Play?
+                Siap Bermain?
             </h2>
             <p class="text-xl text-white/80 mb-12 max-w-2xl mx-auto">
-                Join thousands of players who have made Andi's Futsal their home court. Book your game today and experience the difference.
+                Bergabunglah dengan ribuan pemain yang telah menjadikan Andi's Futsal sebagai lapangan utama mereka. Pesan permainan Anda hari ini dan rasakan perbedaannya.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
                 <x-button href="/register" color="primary" class="group inline-flex px-8 py-4 font-bold rounded-full shadow-2xl">
                     <i class="fas fa-rocket mr-3 group-hover:translate-x-1 transition-transform duration-200"></i>
-                    Start Playing Today
+                    Mulai Bermain Hari Ini
                 </x-button>
                 <a href="tel:+6282289402962" class="group inline-flex items-center px-8 py-4 bg-white/10 text-white font-semibold rounded-full border-2 border-white/30 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 hover-lift">
                     <i class="fas fa-phone mr-3 group-hover:scale-110 transition-transform duration-200"></i>
-                    Call Now
+                    Hubungi Sekarang
                 </a>
             </div>
         </div>
@@ -612,15 +612,15 @@
                 <div class="md:col-span-2">
                     <div class="flex items-center space-x-3 mb-6">
                         <div class="w-12 h-12 bg-zeus-500 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-futbol text-white text-xl"></i>
+                            <i class="fas fa-futbol text-black text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-2xl font-black tracking-tight">Andi's Futsal</h3>
-                            <p class="text-slate-400 text-sm">Premium Experience</p>
+                            <p class="text-slate-400 text-sm">Pengalaman Premium</p>
                         </div>
                     </div>
                     <p class="text-slate-300 mb-6 max-w-md">
-                        The premier futsal destination in Pekanbaru, offering world-class facilities and unforgettable experiences for players of all levels.
+                        Destinasi futsal utama di Pekanbaru, menawarkan fasilitas kelas dunia dan pengalaman tak terlupakan untuk pemain dari semua level.
                     </p>
                     <div class="flex space-x-4">
                         <a href="#" class="w-10 h-10 bg-white/10 hover:bg-zeus-500 rounded-lg flex items-center justify-center transition-colors duration-200">
@@ -640,19 +640,19 @@
 
                 <!-- Quick Links -->
                 <div>
-                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <h4 class="text-lg font-semibold mb-6">Tautan Cepat</h4>
                     <ul class="space-y-3">
-                        <li><a href="#home" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Home</a></li>
-                        <li><a href="#features" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Features</a></li>
-                        <li><a href="#info" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Location</a></li>
-                        <li><a href="/login" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Sign In</a></li>
-                        <li><a href="/register" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Register</a></li>
+                        <li><a href="#home" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Beranda</a></li>
+                        <li><a href="#features" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Fitur</a></li>
+                        <li><a href="#info" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Lokasi</a></li>
+                        <li><a href="/login" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Masuk</a></li>
+                        <li><a href="/register" class="text-slate-300 hover:text-zeus-400 transition-colors duration-200">Daftar</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact Info -->
                 <div>
-                    <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                    <h4 class="text-lg font-semibold mb-6">Kontak</h4>
                     <ul class="space-y-3">
                         <li class="flex items-start">
                             <i class="fas fa-map-marker-alt text-zeus-500 mr-3 mt-1"></i>
@@ -677,11 +677,11 @@
             <!-- Bottom Bar -->
             <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
                 <p class="text-slate-400 text-sm">
-                    © 2024 Andi's Futsal. All rights reserved.
+                    © 2024 Andi's Futsal. Hak cipta dilindungi.
                 </p>
                 <div class="flex space-x-6 mt-4 md:mt-0">
-                    <a href="#" class="text-slate-400 hover:text-zeus-400 text-sm transition-colors duration-200">Privacy Policy</a>
-                    <a href="#" class="text-slate-400 hover:text-zeus-400 text-sm transition-colors duration-200">Terms of Service</a>
+                    <a href="#" class="text-slate-400 hover:text-zeus-400 text-sm transition-colors duration-200">Kebijakan Privasi</a>
+                    <a href="#" class="text-slate-400 hover:text-zeus-400 text-sm transition-colors duration-200">Syarat Layanan</a>
                 </div>
             </div>
         </div>

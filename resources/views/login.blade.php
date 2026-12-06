@@ -111,7 +111,7 @@
             <div class="lg:hidden absolute top-4 left-4 z-20">
                 <a href="/" class="flex items-center space-x-2 group">
                     <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-futbol text-white text-sm"></i>
+                        <i class="fas fa-futbol text-black text-sm"></i>
                     </div>
                     <div>
                         <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
@@ -123,14 +123,14 @@
 
             <!-- Login Card -->
             <div class="w-full max-w-md relative z-10">
-                <x-card class="p-8 animate-fade-in">
+                <x-card class="p-8 animate-fade-in bg-vault-surface border border-vault-border">
                     <!-- Header -->
                     <div class="text-center mb-5">
                         <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg lg:hidden">
-                            <i class="fas fa-sign-in-alt text-white text-sm"></i>
+                            <i class="fas fa-sign-in-alt text-black text-sm"></i>
                         </div>
-                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-1">Selamat Datang Kembali</h2>
-                        <p class="text-slate-600 text-xs">Masuk ke akun Anda untuk melanjutkan</p>
+                        <h2 class="text-xl lg:text-2xl font-bold text-white mb-1">Selamat Datang Kembali</h2>
+                        <p class="text-vault-muted text-xs">Masuk ke akun Anda untuk melanjutkan</p>
                     </div>
 
                     {{-- Pesan sukses (mis. setelah register) --}}
@@ -162,10 +162,10 @@
                     <div class="my-4">
                         <div class="relative">
                             <div class="absolute inset-0 flex items-center">
-                                <div class="w-full border-t border-slate-200"></div>
+                                <div class="w-full border-t border-vault-border"></div>
                             </div>
                             <div class="relative flex justify-center text-xs">
-                                <span class="px-2 bg-white text-slate-500 font-medium">Atau lanjutkan dengan</span>
+                                <span class="px-2 bg-vault-surface text-vault-muted font-medium">Atau lanjutkan dengan</span>
                             </div>
                         </div>
                     </div>
@@ -186,7 +186,7 @@
 
                     <!-- Register Link -->
                     <div class="text-center">
-                        <p class="text-xs text-slate-500 mb-2">Belum punya akun?</p>
+                        <p class="text-xs text-vault-muted mb-2">Belum punya akun?</p>
                         <a href="{{ route('register') }}" class="text-xs text-primary-600 hover:text-primary-700 font-medium hover:underline transition-colors duration-200">
                             Buat Akun Baru
                         </a>

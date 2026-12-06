@@ -30,15 +30,15 @@
             width: 6px;
         }
         .scrollbar-thumb-primary-300::-webkit-scrollbar-thumb {
-            background-color: #F27AAE;
+            background-color: #C6FF00;
             border-radius: 3px;
         }
         .scrollbar-track-slate-100::-webkit-scrollbar-track {
-            background-color: #f1f5f9;
+            background-color: #232A31;
             border-radius: 3px;
         }
         .scrollbar-thumb-primary-300::-webkit-scrollbar-thumb:hover {
-            background-color: #EF4E94;
+            background-color: #A8D900;
         }
 
         /* Mobile optimizations */
@@ -135,7 +135,7 @@
             <div class="lg:hidden absolute top-4 left-4 z-20">
                 <a href="/" class="flex items-center space-x-2 group">
                     <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-futbol text-white text-sm"></i>
+                        <i class="fas fa-futbol text-black text-sm"></i>
                     </div>
                     <div>
                         <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
@@ -147,14 +147,14 @@
 
             <!-- Register Card -->
             <div class="w-full max-w-md relative z-10">
-                <x-card class="p-6 animate-fade-in max-h-screen overflow-hidden">
+                <x-card class="p-6 animate-fade-in max-h-screen overflow-hidden bg-vault-surface border border-vault-border">
                     <!-- Header -->
                     <div class="text-center mb-4">
                         <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg lg:hidden">
-                            <i class="fas fa-user-plus text-white text-sm"></i>
+                            <i class="fas fa-user-plus text-black text-sm"></i>
                         </div>
-                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-1">Buat Akun</h2>
-                        <p class="text-slate-600 text-xs">Bergabunglah dengan komunitas Andi's Futsal hari ini</p>
+                        <h2 class="text-xl lg:text-2xl font-bold text-white mb-1">Buat Akun</h2>
+                        <p class="text-vault-muted text-xs">Bergabunglah dengan komunitas Andi's Futsal hari ini</p>
                     </div>
 
                     <!-- Scrollable Form Container -->
@@ -166,7 +166,7 @@
                             <div>
                                 <x-input label="Nama Lengkap" name="nama" :value="old('nama')" placeholder="Nama lengkap Anda" required />
                                 @error('nama')
-                                    <p class="mt-2 text-xs text-red-600 flex items-center">
+                                    <p class="mt-2 text-xs text-red-400 flex items-center">
                                         <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                     </p>
                                 @enderror
@@ -175,7 +175,7 @@
                             <div>
                                 <x-input label="Username" name="username" :value="old('username')" placeholder="Username Anda" required />
                                 @error('username')
-                                    <p class="mt-2 text-xs text-red-600 flex items-center">
+                                    <p class="mt-2 text-xs text-red-400 flex items-center">
                                         <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                     </p>
                                 @enderror
@@ -184,7 +184,7 @@
                             <div>
                                 <x-input label="Alamat Email" type="email" name="email" :value="old('email')" placeholder="email@contoh.com" required />
                                 @error('email')
-                                    <p class="mt-2 text-xs text-red-600 flex items-center">
+                                    <p class="mt-2 text-xs text-red-400 flex items-center">
                                         <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                     </p>
                                 @enderror
@@ -194,7 +194,7 @@
                                 <div>
                                     <x-input label="Nomor Telepon" name="no_hp" :value="old('no_hp')" placeholder="08xxxxxxxxxx" required />
                                     @error('no_hp')
-                                        <p class="mt-2 text-xs text-red-600 flex items-center">
+                                        <p class="mt-2 text-xs text-red-400 flex items-center">
                                             <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                         </p>
                                     @enderror
@@ -202,7 +202,7 @@
                                 <div>
                                     <x-input label="Tanggal Lahir" type="date" name="tanggal_lahir" :value="old('tanggal_lahir')" required />
                                     @error('tanggal_lahir')
-                                        <p class="mt-2 text-xs text-red-600 flex items-center">
+                                        <p class="mt-2 text-xs text-red-400 flex items-center">
                                             <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                         </p>
                                     @enderror
@@ -215,7 +215,7 @@
                                     {{-- <x-password /> membawa toggle lihat/sembunyikan sendiri. --}}
                                     <x-password label="Kata Sandi" name="password" placeholder="Kata sandi" required />
                                     @error('password')
-                                        <p class="mt-2 text-xs text-red-600 flex items-center">
+                                        <p class="mt-2 text-xs text-red-400 flex items-center">
                                             <i class="fas fa-exclamation-circle mr-1 text-xs"></i>{{ $message }}
                                         </p>
                                     @enderror
@@ -225,7 +225,7 @@
                                 </div>
                             </div>
 
-                            <p class="text-xs text-slate-500">Kata sandi minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka.</p>
+                            <p class="text-xs text-vault-muted">Kata sandi minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka.</p>
 
                             <!-- Submit Button -->
                             <x-button type="submit" color="primary" class="w-full py-2.5 rounded-full font-semibold">
@@ -237,10 +237,10 @@
                             <div class="my-3">
                                 <div class="relative">
                                     <div class="absolute inset-0 flex items-center">
-                                        <div class="w-full border-t border-slate-200"></div>
+                                        <div class="w-full border-t border-vault-border"></div>
                                     </div>
                                     <div class="relative flex justify-center text-xs">
-                                        <span class="px-2 bg-white text-slate-500 font-medium">Atau lanjutkan dengan</span>
+                                        <span class="px-2 bg-vault-surface text-vault-muted font-medium">Atau lanjutkan dengan</span>
                                     </div>
                                 </div>
                             </div>
@@ -262,10 +262,10 @@
                     </div>
 
                     <!-- Fixed Bottom Section -->
-                    <div class="mt-3 pt-3 border-t border-slate-200">
+                    <div class="mt-3 pt-3 border-t border-vault-border">
                         <!-- Login Link -->
                         <div class="text-center">
-                            <p class="text-xs text-slate-500 mb-1">Sudah punya akun?</p>
+                            <p class="text-xs text-vault-muted mb-1">Sudah punya akun?</p>
                             <a href="{{ route('login') }}" class="text-xs text-primary-600 hover:text-primary-700 font-medium hover:underline transition-colors duration-200">
                                 Masuk Sekarang
                             </a>
