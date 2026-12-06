@@ -71,3 +71,26 @@ if (!function_exists('time_ago_indonesian')) {
         return FormatHelper::timeAgoIndonesian($datetime);
     }
 }
+
+// Helper URL gambar dengan fallback. Pindah ke sini (global namespace,
+// dimuat composer autoload.files) dari AppServiceProvider::boot():
+// deklarasi di dalam boot() memakai namespace App\Providers sehingga
+// guard function_exists('image_url') tidak pernah cocok, dan
+// `php artisan optimize` (yang boot aplikasi berkali-kali dalam satu
+// proses) fatal "Cannot redeclare App\Providers\image_url()".
+if (!function_exists('image_url')) {
+    function image_url($path)
+    {
+        if (!$path) return null;
+
+        // Coba Storage::url() terlebih dahulu
+        $storageUrl = \Storage::url($path);
+
+        // Jika file tidak ada di storage, coba asset()
+        if (!\Storage::disk('public')->exists($path)) {
+            return asset('storage/' . $path);
+        }
+
+        return $storageUrl;
+    }
+}
