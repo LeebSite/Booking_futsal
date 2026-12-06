@@ -10,7 +10,7 @@
     width: 48px;
     height: 48px;
     border: 5px solid #FFF;
-    border-bottom-color: #EC2E7B;
+    border-bottom-color: var(--volt, #C6FF00);
     border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;

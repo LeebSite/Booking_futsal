@@ -1,20 +1,85 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Superadmin Dashboard - Andi\'s Futsal')</title>
+<<<<<<< HEAD
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+=======
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+>>>>>>> 15f9862 (style(font): pasang Aspekta lokal dan aktifkan mode gelap)
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
     <tallstackui:script />
     @livewireStyles
+<<<<<<< HEAD
+=======
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        thin: '400',
+                        extralight: '400',
+                        light: '400',
+                        normal: '400',
+                        medium: '400',
+                        semibold: '600',
+                        bold: '600',
+                        extrabold: '600',
+                        black: '600',
+                    },
+                    colors: {
+                        vault: {
+                            background: '#0A0C0E',
+                            section: '#0B0E11',
+                            surface: '#14181D',
+                            border: '#232A31',
+                            text: '#F2F5F7',
+                            muted: '#9AA4AD',
+                            faint: '#6B7680',
+                            volt: '#C6FF00',
+                            cyan: '#22D3EE',
+                        },
+                        status: {
+                            pending: '#FBBF24',
+                            accepted: '#C6FF00',
+                            rejected: '#FB7185',
+                            info: '#38BDF8',
+                        },
+                        cream: '#0A0C0E',
+                        ink: '#F2F5F7',
+                        primary: {
+                            50: '#F7FFE0',
+                            100: '#EEFFC2',
+                            200: '#E3FF8A',
+                            300: '#D6FF52',
+                            400: '#CEFF24',
+                            500: '#C6FF00',
+                            600: '#A8D900',
+                            700: '#82A600',
+                            800: '#5D7300',
+                            900: '#394500',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+>>>>>>> 15f9862 (style(font): pasang Aspekta lokal dan aktifkan mode gelap)
 </head>
-<body class="bg-slate-50" x-data="{ sidebarOpen: false }">
+<body class="bg-vault-background text-vault-text" x-data="{ sidebarOpen: false }">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}

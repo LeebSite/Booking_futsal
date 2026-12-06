@@ -1,27 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andi's Futsal - Pengalaman Futsal Premium di Pekanbaru</title>
     <meta name="description" content="Rasakan lapangan futsal terbaik di Pekanbaru. Booking permainan Anda hari ini di Andi's Futsal - tempat para juara dibentuk.">
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/global.css') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
     <tallstackui:script />
     @livewireStyles
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<<<<<<< HEAD
+=======
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                        display: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                        body: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        thin: '400',
+                        extralight: '400',
+                        light: '400',
+                        normal: '400',
+                        medium: '400',
+                        semibold: '600',
+                        bold: '600',
+                        extrabold: '600',
+                        black: '600',
+                    },
+                    colors: {
+                        vault: {
+                            background: '#0A0C0E',
+                            section: '#0B0E11',
+                            surface: '#14181D',
+                            border: '#232A31',
+                            text: '#F2F5F7',
+                            muted: '#9AA4AD',
+                            faint: '#6B7680',
+                            volt: '#C6FF00',
+                            cyan: '#22D3EE',
+                        },
+                        status: {
+                            pending: '#FBBF24',
+                            accepted: '#C6FF00',
+                            rejected: '#FB7185',
+                            info: '#38BDF8',
+                        },
+                        cream: '#0A0C0E',
+                        ink: '#F2F5F7',
+                        zeus: {
+                            50: '#F7FFE0',
+                            100: '#EEFFC2',
+                            200: '#E3FF8A',
+                            300: '#D6FF52',
+                            400: '#CEFF24',
+                            500: '#C6FF00',
+                            600: '#A8D900',
+                            700: '#82A600',
+                            800: '#5D7300',
+                            900: '#394500',
+                        },
+                        primary: {
+                            50: '#F7FFE0',
+                            100: '#EEFFC2',
+                            200: '#E3FF8A',
+                            300: '#D6FF52',
+                            400: '#CEFF24',
+                            500: '#C6FF00',
+                            600: '#A8D900',
+                            700: '#82A600',
+                            800: '#5D7300',
+                            900: '#394500',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+>>>>>>> 15f9862 (style(font): pasang Aspekta lokal dan aktifkan mode gelap)
 
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
         }
 
@@ -29,7 +116,7 @@
         .scribble {
             position: relative;
             display: inline-block;
-            color: #EC2E7B;
+            color: #C6FF00;
             white-space: nowrap;
         }
 
@@ -40,7 +127,7 @@
             right: -2%;
             bottom: -0.08em;
             height: 0.18em;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 2, 80 11, 120 6 S 180 3, 198 8' fill='none' stroke='%23EC2E7B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 2, 80 11, 120 6 S 180 3, 198 8' fill='none' stroke='%23C6FF00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-size: 100% 100%;
         }
@@ -78,7 +165,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-cream font-body text-ink">
+<body class="min-h-screen bg-vault-background font-body text-vault-text">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}

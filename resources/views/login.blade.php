@@ -1,34 +1,124 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - Andi's Futsal</title>
     <meta name="description" content="Masuk ke akun Andi's Futsal Anda dan booking permainan selanjutnya.">
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/global.css') }}">
 
     <!-- Tailwind CSS with custom config -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
     <tallstackui:script />
     @livewireStyles
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<<<<<<< HEAD
+=======
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                        display: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                        body: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    fontWeight: {
+                        thin: '400',
+                        extralight: '400',
+                        light: '400',
+                        normal: '400',
+                        medium: '400',
+                        semibold: '600',
+                        bold: '600',
+                        extrabold: '600',
+                        black: '600',
+                    },
+                    colors: {
+                        vault: {
+                            background: '#0A0C0E',
+                            section: '#0B0E11',
+                            surface: '#14181D',
+                            border: '#232A31',
+                            text: '#F2F5F7',
+                            muted: '#9AA4AD',
+                            faint: '#6B7680',
+                            volt: '#C6FF00',
+                            cyan: '#22D3EE',
+                        },
+                        status: {
+                            pending: '#FBBF24',
+                            accepted: '#C6FF00',
+                            rejected: '#FB7185',
+                            info: '#38BDF8',
+                        },
+                        cream: '#0A0C0E',
+                        ink: '#F2F5F7',
+                        zeus: {
+                            50: '#F7FFE0',
+                            100: '#EEFFC2',
+                            200: '#E3FF8A',
+                            300: '#D6FF52',
+                            400: '#CEFF24',
+                            500: '#C6FF00',
+                            600: '#A8D900',
+                            700: '#82A600',
+                            800: '#5D7300',
+                            900: '#394500',
+                        },
+                        primary: {
+                            50: '#F7FFE0',
+                            100: '#EEFFC2',
+                            200: '#E3FF8A',
+                            300: '#D6FF52',
+                            400: '#CEFF24',
+                            500: '#C6FF00',
+                            600: '#A8D900',
+                            700: '#82A600',
+                            800: '#5D7300',
+                            900: '#394500',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(180deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+>>>>>>> 15f9862 (style(font): pasang Aspekta lokal dan aktifkan mode gelap)
 
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #EC2E7B 0%, #A81650 55%, #111111 100%); }
+        body { font-family: 'Aspekta', 'Inter', system-ui, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #14181D 0%, #0B0E11 55%, #0A0C0E 100%); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-cream via-white to-cream font-body overflow-hidden">
+<body class="min-h-screen bg-vault-background font-body text-vault-text overflow-hidden">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}

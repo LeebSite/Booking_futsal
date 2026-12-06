@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>403 - Akses Ditolak</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/global.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f8f9fa;
+            font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
+            background-color: #0A0C0E;
+            color: #F2F5F7;
         }
         .error-template {
             padding: 40px 15px;
@@ -30,19 +31,19 @@
         }
         .error-code {
             font-size: 6rem;
-            font-weight: 800;
-            color: #343a40;
+            font-weight: 600;
+            color: #F2F5F7;
             margin-bottom: 1rem;
         }
         .error-title {
             font-size: 2.5rem;
-            font-weight: 700;
-            color: #343a40;
+            font-weight: 600;
+            color: #F2F5F7;
             margin-bottom: 1.5rem;
         }
         .error-details {
             font-size: 1.2rem;
-            color: #6c757d;
+            color: #9AA4AD;
             max-width: 500px;
             margin: 0 auto 2rem;
         }
