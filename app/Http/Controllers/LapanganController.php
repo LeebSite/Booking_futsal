@@ -23,11 +23,18 @@ class LapanganController extends Controller
     {
         $validated = $request->validate([
             'nama_lapangan' => 'required|string|max:100',
+            'kategori' => 'required|in:futsal,badminton',
             'deskripsi' => 'nullable|string',
-            'harga_per_jam' => 'required|numeric',
+            'harga_siang' => 'required|integer|min:0',
+            'harga_malam' => 'required|integer|min:0',
+            'harga_dinihari' => 'required|integer|min:0',
             'status' => 'required|in:tersedia,tidak_tersedia',
             'foto' => 'nullable|image|max:2048',
         ]);
+
+        // `harga_per_jam` (kolom lama) tetap diisi agar baris lama yang
+        // masih membacanya tidak kosong: pakai tarif siang sebagai wakil.
+        $validated['harga_per_jam'] = $validated['harga_siang'];
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('lapangan', 'public');
@@ -49,11 +56,17 @@ class LapanganController extends Controller
 
         $validated = $request->validate([
             'nama_lapangan' => 'required|string|max:100',
+            'kategori' => 'required|in:futsal,badminton',
             'deskripsi' => 'nullable|string',
-            'harga_per_jam' => 'required|numeric',
+            'harga_siang' => 'required|integer|min:0',
+            'harga_malam' => 'required|integer|min:0',
+            'harga_dinihari' => 'required|integer|min:0',
             'status' => 'required|in:tersedia,tidak_tersedia',
             'foto' => 'nullable|image|max:2048',
         ]);
+
+        // `harga_per_jam` (kolom lama) tetap diisi: pakai tarif siang.
+        $validated['harga_per_jam'] = $validated['harga_siang'];
 
         if ($request->hasFile('foto')) {
             if ($lapangan->foto) {

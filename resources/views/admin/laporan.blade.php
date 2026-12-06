@@ -1,33 +1,33 @@
 @extends('admin.admin_layout')
 
-@section('title', 'Laporan Keuangan - Andi\'s Futsal')
+@section('title', 'Laporan Keuangan - Malay Sport Centre')
 @section('header', 'Laporan')
 
 @section('content')
 <div class="space-y-6">
     <div>
-        <h2 class="text-2xl font-bold text-gray-900">Laporan Keuangan</h2>
-        <p class="text-gray-600">Pendapatan dan ringkasan pesanan{{ request('bulan') ? ' bulan ' . \Carbon\Carbon::parse(request('bulan') . '-01')->translatedFormat('F Y') : '' }}</p>
+        <h2 class="text-2xl font-bold text-vault-text">Laporan Keuangan</h2>
+        <p class="text-vault-muted">Pendapatan dan ringkasan pesanan{{ request('bulan') ? ' bulan ' . \Carbon\Carbon::parse(request('bulan') . '-01')->translatedFormat('F Y') : '' }}</p>
     </div>
 
     <!-- Ringkasan Statistik (kunci $ringkasan sesuai controller:
          total, accepted, pending, total_revenue) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <x-card class="p-4">
-            <p class="text-sm text-gray-500">Total Booking</p>
-            <p class="text-2xl font-bold text-gray-900">{{ $ringkasan['total'] }}</p>
+            <p class="text-sm text-vault-muted">Total Booking</p>
+            <p class="text-2xl font-bold text-vault-text">{{ $ringkasan['total'] }}</p>
         </x-card>
         <x-card class="p-4">
-            <p class="text-sm text-gray-500">Diterima</p>
-            <p class="text-2xl font-bold text-green-600">{{ $ringkasan['accepted'] }}</p>
+            <p class="text-sm text-vault-muted">Diterima</p>
+            <p class="text-2xl font-bold text-zeus-500">{{ $ringkasan['accepted'] }}</p>
         </x-card>
         <x-card class="p-4">
-            <p class="text-sm text-gray-500">Menunggu</p>
-            <p class="text-2xl font-bold text-yellow-600">{{ $ringkasan['pending'] }}</p>
+            <p class="text-sm text-vault-muted">Menunggu</p>
+            <p class="text-2xl font-bold text-amber-400">{{ $ringkasan['pending'] }}</p>
         </x-card>
         <x-card class="p-4">
-            <p class="text-sm text-gray-500">Total Pendapatan</p>
-            <p class="text-2xl font-bold text-gray-900">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
+            <p class="text-sm text-vault-muted">Total Pendapatan</p>
+            <p class="text-2xl font-bold text-vault-text">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
         </x-card>
     </div>
 
@@ -35,10 +35,10 @@
         <!-- Filter Bulan -->
         <form method="GET" action="{{ route('admin.laporan') }}" class="flex flex-wrap items-end gap-3 mb-6">
             <div>
-                <x-input label="Bulan" type="month" name="bulan" :value="request('bulan')" />
+                <x-input label="Bulan" type="month" name="bulan" :value="request('bulan')" class="min-h-11" />
             </div>
-            <x-button type="submit" color="primary">Filter</x-button>
-            <x-button href="{{ route('admin.laporan') }}" color="secondary">Reset</x-button>
+            <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded-lg bg-zeus-500 px-4 font-semibold text-black hover:bg-zeus-600">Filter</button>
+            <a href="{{ route('admin.laporan') }}" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">Reset</a>
         </form>
 
         @php
@@ -72,11 +72,11 @@
 
                 @interact('column_status', $row)
                     @if($row->status === 'accepted')
-                        <x-badge :text="$row->status_label" color="green" />
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-zeus-500/15 text-zeus-500 border border-zeus-500/30">{{ $row->status_label }}</span>
                     @elseif($row->status === 'pending')
-                        <x-badge :text="$row->status_label" color="amber" />
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 text-amber-300 border border-amber-400/30">{{ $row->status_label }}</span>
                     @else
-                        <x-badge :text="$row->status_label" color="red" />
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-rose-400/15 text-rose-400 border border-rose-400/30">{{ $row->status_label }}</span>
                     @endif
                 @endinteract
             </x-table>
@@ -86,10 +86,10 @@
             </div>
         @else
             <x-card class="p-8 text-center">
-                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-chart-bar text-gray-400 text-lg"></i>
+                <div class="w-12 h-12 bg-vault-surface rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-chart-bar text-vault-faint text-lg"></i>
                 </div>
-                <p class="text-sm text-gray-500">Belum ada pesanan pada periode ini</p>
+                <p class="text-sm text-vault-muted">Belum ada pesanan pada periode ini</p>
             </x-card>
         @endif
     </x-card>

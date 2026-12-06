@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - Andi's Futsal</title>
-    <meta name="description" content="Masuk ke akun Andi's Futsal Anda dan booking permainan selanjutnya.">
+    <title>Masuk - Malay Sport Centre</title>
+    <meta name="description" content="Masuk ke akun Malay Sport Centre Anda dan booking lapangan futsal atau badminton selanjutnya.">
     <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
@@ -53,11 +53,11 @@
                         <i class="fas fa-futbol text-white text-2xl"></i>
                     </div>
                     <h1 class="text-3xl font-black mb-2 text-shadow">
-                        Andi's Futsal
+                        Malay Sport Centre
                     </h1>
-                    <p class="text-base text-white/90 font-medium mb-2">Pengalaman Premium</p>
+                    <p class="text-base text-white/90 font-medium mb-2">Pusat Olahraga Terpadu 24 Jam</p>
                     <p class="text-sm text-white/70 max-w-xs mx-auto leading-relaxed">
-                        Lapangan futsal profesional dengan fasilitas modern untuk pengalaman bermain terbaik
+                        Lapangan futsal dan badminton indoor dengan fasilitas modern, buka 24 jam setiap hari di Panam, Pekanbaru
                     </p>
                 </div>
 
@@ -68,8 +68,8 @@
                             <i class="fas fa-trophy text-white text-xs"></i>
                         </div>
                         <div class="text-left">
-                            <h3 class="font-medium text-xs">Lapangan Premium</h3>
-                            <p class="text-white/70 text-xs">Fasilitas profesional</p>
+                            <h3 class="font-medium text-xs">Futsal &amp; Badminton</h3>
+                            <p class="text-white/70 text-xs">6 lapangan indoor</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
@@ -77,7 +77,7 @@
                             <i class="fas fa-clock text-white text-xs"></i>
                         </div>
                         <div class="text-left">
-                            <h3 class="font-medium text-xs">24/7 Tersedia</h3>
+                            <h3 class="font-medium text-xs">Buka 24 Jam</h3>
                             <p class="text-white/70 text-xs">Booking kapan saja</p>
                         </div>
                     </div>
@@ -87,14 +87,14 @@
                         </div>
                         <div class="text-left">
                             <h3 class="font-medium text-xs">Komunitas</h3>
-                            <p class="text-white/70 text-xs">500+ pemain</p>
+                            <p class="text-white/70 text-xs">Komunitas olahraga Panam</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Back to Home -->
                 <div class="mt-6">
-                    <a href="/" class="inline-flex items-center px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white font-medium text-xs rounded-md border border-white/30 hover:bg-white/30 transition-all duration-300 group">
+                    <a href="/" class="inline-flex min-h-11 items-center px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white font-medium text-xs rounded-md border border-white/30 hover:bg-white/30 transition-all duration-300 group">
                         <i class="fas fa-arrow-left mr-1.5 text-xs group-hover:-translate-x-1 transition-transform duration-200"></i>
                         Kembali ke Beranda
                     </a>
@@ -109,13 +109,13 @@
 
             <!-- Mobile Navigation -->
             <div class="lg:hidden absolute top-4 left-4 z-20">
-                <a href="/" class="flex items-center space-x-2 group">
+                <a href="/" class="flex min-h-11 items-center space-x-2 group">
                     <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-futbol text-black text-sm"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
-                            Andi's Futsal
+                        <h1 class="text-lg font-bold bg-gradient-to-r from-primary-400 to-primary-300 bg-clip-text text-transparent">
+                            Malay Sport Centre
                         </h1>
                     </div>
                 </a>
@@ -152,10 +152,10 @@
                         {{-- <x-password /> membawa toggle lihat/sembunyikan sendiri. --}}
                         <x-password label="Kata Sandi" name="password" placeholder="Masukkan kata sandi Anda" required />
 
-                        <x-button submit color="primary" class="w-full py-2.5 rounded-full font-semibold">
+                        <button type="submit" class="w-full min-h-11 py-2.5 rounded-full font-semibold bg-zeus-500 hover:bg-zeus-600 text-black">
                             <i class="fas fa-sign-in-alt mr-1.5 text-xs"></i>
                             Masuk
-                        </x-button>
+                        </button>
                     </form>
 
                     <!-- Divider -->
@@ -173,7 +173,7 @@
                     <!-- Google Login Button -->
                     <button
                         type="button"
-                        class="w-full bg-vault-surface border border-vault-border text-vault-text font-medium py-2 px-4 rounded-lg hover:bg-primary-900/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-vault-background transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
+                        class="w-full min-h-11 bg-vault-surface border border-vault-border text-vault-text font-medium py-2 px-4 rounded-lg hover:bg-primary-900/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-vault-background transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
                     >
                         <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -187,7 +187,7 @@
                     <!-- Register Link -->
                     <div class="text-center">
                         <p class="text-xs text-vault-muted mb-2">Belum punya akun?</p>
-                        <a href="{{ route('register') }}" class="text-xs text-primary-600 hover:text-primary-700 font-medium hover:underline transition-colors duration-200">
+                        <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center justify-center px-2 text-xs text-zeus-500 hover:text-zeus-400 font-medium hover:underline transition-colors duration-200">
                             Buat Akun Baru
                         </a>
                     </div>

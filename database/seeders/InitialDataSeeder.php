@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Pengguna;
 use App\Models\Lapangan;
+use App\Models\Pengguna;
+use App\Models\Pesanan;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
 
 class InitialDataSeeder extends Seeder
 {
@@ -65,47 +67,177 @@ class InitialDataSeeder extends Seeder
             $customer->save();
         }
 
-        // Create sample fields
+        // Lapangan Malay Sport Centre: 3 futsal + 3 badminton, masing-masing
+        // dengan tarif Siang (06.00–17.00), Malam (17.00–00.00), dan
+        // Dini Hari (00.00–06.00). `harga_per_jam` (kolom lama) diisi tarif
+        // siang sebagai wakil agar baris lama tetap valid.
         $lapangan = [
             [
-                'nama_lapangan' => 'Lapangan A',
-                'deskripsi' => 'Lapangan futsal standar dengan rumput sintetis berkualitas tinggi. Dilengkapi dengan pencahayaan LED yang terang dan sistem drainase yang baik.',
-                'harga_per_jam' => 100000,
+                'nama_lapangan' => 'Lapangan Futsal 1',
+                'kategori' => Lapangan::KATEGORI_FUTSAL,
+                'deskripsi' => 'Lapangan futsal indoor dengan rumput sintetis berkualitas tinggi, pencahayaan LED terang, dan jaring pengaman penuh. Cocok untuk sparring dan turnamen.',
+                'harga_siang' => 100000,
+                'harga_malam' => 130000,
+                'harga_dinihari' => 85000,
                 'status' => 'tersedia',
                 'foto' => null,
             ],
             [
-                'nama_lapangan' => 'Lapangan B',
-                'deskripsi' => 'Lapangan futsal premium dengan fasilitas lengkap. Tersedia ruang ganti, toilet, dan area parkir yang luas.',
-                'harga_per_jam' => 120000,
+                'nama_lapangan' => 'Lapangan Futsal 2',
+                'kategori' => Lapangan::KATEGORI_FUTSAL,
+                'deskripsi' => 'Lapangan futsal indoor rumput sintetis dengan sirkulasi udara baik dan garis lapangan jelas.',
+                'harga_siang' => 100000,
+                'harga_malam' => 130000,
+                'harga_dinihari' => 85000,
                 'status' => 'tersedia',
                 'foto' => null,
             ],
             [
-                'nama_lapangan' => 'Lapangan C',
-                'deskripsi' => 'Lapangan futsal indoor dengan AC. Cocok untuk bermain di segala cuaca dengan kenyamanan maksimal.',
-                'harga_per_jam' => 150000,
+                'nama_lapangan' => 'Lapangan Futsal 3',
+                'kategori' => Lapangan::KATEGORI_FUTSAL,
+                'deskripsi' => 'Lapangan permukaan karpet/matras dengan pantulan bola cepat dan presisi, ideal untuk permainan teknis.',
+                'harga_siang' => 110000,
+                'harga_malam' => 140000,
+                'harga_dinihari' => 90000,
                 'status' => 'tersedia',
                 'foto' => null,
             ],
             [
-                'nama_lapangan' => 'Lapangan D',
-                'deskripsi' => 'Lapangan futsal outdoor dengan view yang indah. Dilengkapi dengan tribun untuk penonton.',
-                'harga_per_jam' => 80000,
-                'status' => 'tidak_tersedia',
+                'nama_lapangan' => 'Court Badminton A',
+                'kategori' => Lapangan::KATEGORI_BADMINTON,
+                'deskripsi' => 'Lapangan bulu tangkis indoor standar dengan karpet vinyl anti-slip dan pencahayaan standar turnamen (tidak menyilaukan).',
+                'harga_siang' => 40000,
+                'harga_malam' => 55000,
+                'harga_dinihari' => 35000,
+                'status' => 'tersedia',
+                'foto' => null,
+            ],
+            [
+                'nama_lapangan' => 'Court Badminton B',
+                'kategori' => Lapangan::KATEGORI_BADMINTON,
+                'deskripsi' => 'Lapangan bulu tangkis indoor berdampingan dengan tribun penonton, cocok untuk latihan rutin komunitas maupun keluarga.',
+                'harga_siang' => 40000,
+                'harga_malam' => 55000,
+                'harga_dinihari' => 35000,
+                'status' => 'tersedia',
+                'foto' => null,
+            ],
+            [
+                'nama_lapangan' => 'Court Badminton C',
+                'kategori' => Lapangan::KATEGORI_BADMINTON,
+                'deskripsi' => 'Lapangan bulu tangkis indoor dengan jarak antar-lapangan yang lega dan nyaman.',
+                'harga_siang' => 40000,
+                'harga_malam' => 55000,
+                'harga_dinihari' => 35000,
+                'status' => 'tersedia',
                 'foto' => null,
             ],
         ];
 
         foreach ($lapangan as $data) {
-            Lapangan::firstOrCreate(
+            $data['harga_per_jam'] = $data['harga_siang'];
+
+            Lapangan::updateOrCreate(
                 ['nama_lapangan' => $data['nama_lapangan']],
                 $data
             );
         }
 
+        // Lapangan lama (A–D, brand sebelumnya) tidak lagi dipakai:
+        // hapus kalau belum pernah dipesan, kalau tidak tandai tidak tersedia
+        // supaya booking lamanya tetap utuh (FK pesanan memakai cascade).
+        foreach (['Lapangan A', 'Lapangan B', 'Lapangan C', 'Lapangan D'] as $namaLama) {
+            $lama = Lapangan::where('nama_lapangan', $namaLama)->first();
+
+            if ($lama === null) {
+                continue;
+            }
+
+            if ($lama->pesanan()->exists()) {
+                $lama->update(['status' => 'tidak_tersedia']);
+            } else {
+                $lama->delete();
+            }
+        }
+
+        $this->seedJadwalMemberRutin($customer);
+
         $this->command->info('Initial data seeded successfully!');
         $this->command->info('Akun awal dibuat dengan password dari environment (SEED_*_PASSWORD). Ganti password setelah login pertama.');
+    }
+
+    /**
+     * Jadwal member rutin: slot tetap mingguan yang tidak bisa dipesan
+     * customer (futsal tiap Jumat 20:00–22:00, badminton tiap Minggu
+     * 08:00–10:00, 4 minggu ke depan). Disimpan sebagai pesanan
+     * `accepted` bertanda `is_member_rutin`.
+     */
+    protected function seedJadwalMemberRutin(Pengguna $customer): void
+    {
+        $jadwal = [
+            [
+                'nama_lapangan' => 'Lapangan Futsal 1',
+                'hari' => Carbon::FRIDAY,
+                'jam' => '20:00, 21:00',
+            ],
+            [
+                'nama_lapangan' => 'Court Badminton A',
+                'hari' => Carbon::SUNDAY,
+                'jam' => '08:00, 09:00',
+            ],
+        ];
+
+        foreach ($jadwal as $item) {
+            $lapangan = Lapangan::where('nama_lapangan', $item['nama_lapangan'])->first();
+
+            if ($lapangan === null) {
+                continue;
+            }
+
+            $jamDipilih = explode(', ', $item['jam']);
+            $total = $lapangan->totalUntukJam($jamDipilih);
+
+            for ($minggu = 0; $minggu < 4; $minggu++) {
+                $tanggal = Carbon::now()->next($item['hari'])->addWeeks($minggu)->toDateString();
+
+                $sudahAda = Pesanan::where('id_lapangan', $lapangan->id)
+                    ->where('tanggal', $tanggal)
+                    ->where('jam', $item['jam'])
+                    ->where('is_member_rutin', true)
+                    ->exists();
+
+                if ($sudahAda) {
+                    continue;
+                }
+
+                // Kode booking dibuat SEBELUM insert (lihat BookingService).
+                $kodeBooking = app(\App\Services\BookingService::class)->generateKodeBooking($tanggal);
+
+                $pesanan = Pesanan::create([
+                    'id_lapangan' => $lapangan->id,
+                    'nama_lengkap' => 'Member Rutin MSC',
+                    'alamat' => 'Jl. Melur Ujung No. 45, Pekanbaru',
+                    'no_telepon' => '081263333602',
+                    'tanggal' => $tanggal,
+                    'jam' => $item['jam'],
+                    'jumlah_jam' => count($jamDipilih),
+                    'jenis_pembayaran' => 'lunas',
+                    'metode_pembayaran' => 'transfer_bca',
+                    'catatan' => 'Jadwal member rutin mingguan',
+                ]);
+
+                // Kolom yang ditentukan server (tidak fillable).
+                $pesanan->id_pengguna = $customer->id;
+                $pesanan->total_biaya = $total;
+                $pesanan->status = Pesanan::STATUS_ACCEPTED;
+                $pesanan->jumlah_dp = $total;
+                $pesanan->sisa_bayar = 0;
+                $pesanan->status_pembayaran = Pesanan::PEMBAYARAN_LUNAS;
+                $pesanan->is_member_rutin = true;
+                $pesanan->kode_booking = $kodeBooking;
+                $pesanan->save();
+            }
+        }
     }
 
     /**

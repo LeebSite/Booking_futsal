@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| TallStackUI v2 — konfigurasi tema Andi's Futsal
+| TallStackUI v2 — konfigurasi tema Malay Sport Centre
 |--------------------------------------------------------------------------
 |
 | File ini adalah hasil publish konfigurasi TallStackUI v2

@@ -33,22 +33,21 @@ class BookingTest extends TestCase
     private function makeLapangan(string $status = 'tersedia'): Lapangan
     {
         return Lapangan::create([
-            'nama_lapangan' => 'Lapangan A',
+            'nama_lapangan' => 'Lapangan Futsal 1',
+            'kategori' => Lapangan::KATEGORI_FUTSAL,
             'deskripsi' => 'Lapangan futsal',
             'harga_per_jam' => 100000,
+            'harga_siang' => 100000,
+            'harga_malam' => 130000,
+            'harga_dinihari' => 85000,
             'status' => $status,
         ]);
     }
 
-    /** Tanggal booking yang valid: minimal besok dan bukan hari Senin. */
+    /** Tanggal booking yang valid: minimal besok (MSC buka setiap hari). */
     private function bookingDate(): string
     {
-        $date = Carbon::now()->addDays(2);
-        if ($date->dayOfWeek === Carbon::MONDAY) {
-            $date->addDay();
-        }
-
-        return $date->toDateString();
+        return Carbon::now()->addDays(2)->toDateString();
     }
 
     private function bookingPayload(Lapangan $lapangan, string $tanggal, array $jam): array
@@ -60,6 +59,8 @@ class BookingTest extends TestCase
             'no_telepon' => '081234567890',
             'tanggal' => $tanggal,
             'jam' => $jam,
+            'jenis_pembayaran' => 'lunas',
+            'metode_pembayaran' => 'qris',
         ];
     }
 
@@ -76,7 +77,7 @@ class BookingTest extends TestCase
         ]);
         // `id_pengguna`, `total_biaya`, dan `status` tidak fillable.
         $pesanan->id_pengguna = $user->id;
-        $pesanan->total_biaya = $pesanan->jumlah_jam * $lapangan->harga_per_jam;
+        $pesanan->total_biaya = $lapangan->totalUntukJam(explode(', ', $jam));
         $pesanan->status = $status;
         $pesanan->save();
 
@@ -158,8 +159,9 @@ class BookingTest extends TestCase
         ]);
     }
 
-    public function test_booking_on_monday_is_rejected(): void
+    public function test_booking_on_monday_is_allowed(): void
     {
+        // MSC buka Senin–Minggu, 24 jam: larangan booking Senin dihapus.
         $user = $this->makeCustomer();
         $lapangan = $this->makeLapangan();
         $monday = Carbon::now()->next(Carbon::MONDAY)->toDateString();
@@ -169,7 +171,37 @@ class BookingTest extends TestCase
             $this->bookingPayload($lapangan, $monday, ['08:00', '09:00'])
         );
 
-        $response->assertSessionHasErrors('tanggal');
-        $this->assertDatabaseCount('pesanan', 0);
+        $response->assertRedirect();
+        $this->assertDatabaseCount('pesanan', 1);
+    }
+
+    public function test_dp_booking_computes_half_and_generates_kode_booking(): void
+    {
+        $user = $this->makeCustomer();
+        $lapangan = $this->makeLapangan();
+        $tanggal = $this->bookingDate();
+
+        // 17:00 + 18:00 = tarif malam 130.000 x 2 = 260.000.
+        $payload = $this->bookingPayload($lapangan, $tanggal, ['17:00', '18:00']);
+        $payload['jenis_pembayaran'] = 'dp';
+        $payload['metode_pembayaran'] = 'transfer_bca';
+
+        $response = $this->actingAs($user)->post(
+            route('customer.booking.store'),
+            $payload
+        );
+
+        $response->assertRedirect();
+
+        $pesanan = Pesanan::first();
+        $this->assertNotNull($pesanan);
+        $this->assertSame(260000, $pesanan->total_biaya);
+        $this->assertSame(130000, $pesanan->jumlah_dp);
+        $this->assertSame(130000, $pesanan->sisa_bayar);
+        $this->assertSame(Pesanan::PEMBAYARAN_MENUNGGU_DP, $pesanan->status_pembayaran);
+        $this->assertMatchesRegularExpression(
+            '/^MSC-\d{8}-\d{2}$/',
+            $pesanan->kode_booking ?? ''
+        );
     }
 }

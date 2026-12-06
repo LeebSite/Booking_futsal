@@ -1,15 +1,15 @@
 @extends('admin.admin_layout')
 
-@section('title', 'Detail Pesanan - Andi\'s Futsal')
+@section('title', 'Detail Pesanan - Malay Sport Centre')
 @section('header', 'Detail Pesanan')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="flex items-center justify-between mb-4">
-        <h1 class="text-2xl font-bold text-gray-800">Detail Pesanan</h1>
-        <x-button href="{{ route('admin.booking.index') }}" color="secondary">
+        <h1 class="text-2xl font-bold text-vault-text">Detail Pesanan</h1>
+        <a href="{{ route('admin.booking.index') }}" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">
             Kembali ke Daftar
-        </x-button>
+        </a>
     </div>
 
     @if(session('success'))
@@ -23,6 +23,7 @@
     @php
         $detailHeaders = [
             ['index' => 'jam', 'label' => 'Jam'],
+            ['index' => 'kode_booking', 'label' => 'Kode Booking'],
             ['index' => 'nama_lengkap', 'label' => 'Nama Pemesan'],
             ['index' => 'lapangan', 'label' => 'Lapangan'],
             ['index' => 'jumlah_jam', 'label' => 'Jumlah Jam'],
@@ -32,10 +33,14 @@
 
     @forelse($pesananDiterima as $tanggal => $pesananByDate)
         <x-card class="p-6 mb-6">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}</h2>
+            <h2 class="text-lg font-semibold text-vault-text mb-4">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}</h2>
 
             @if($pesananByDate->isNotEmpty())
                 <x-table :headers="$detailHeaders" :rows="$pesananByDate">
+                    @interact('column_kode_booking', $row)
+                        {{ $row->kode_booking ?? '-' }}
+                    @endinteract
+
                     @interact('column_lapangan', $row)
                         {{ $row->lapangan->nama_lapangan }}
                     @endinteract
@@ -45,16 +50,16 @@
                     @endinteract
 
                     @interact('column_total_biaya', $row)
-                        Rp{{ number_format($row->total_biaya, 0, ',', '.') }}
+                        {{ format_currency($row->total_biaya) }}
                     @endinteract
                 </x-table>
             @else
-                <p class="text-gray-500 text-sm">Tidak ada pesanan untuk tanggal ini.</p>
+                <p class="text-vault-muted text-sm">Tidak ada pesanan untuk tanggal ini.</p>
             @endif
         </x-card>
     @empty
         <x-card class="p-8 text-center">
-            <p class="text-gray-600">Tidak ada pesanan diterima untuk ditampilkan.</p>
+            <p class="text-vault-muted">Tidak ada pesanan diterima untuk ditampilkan.</p>
         </x-card>
     @endforelse
 </div>

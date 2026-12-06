@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container mx-auto p-5">
-    <x-button href="{{ route('customer.bookinglap') }}" color="primary" outline class="mb-5 rounded-full">
+    <x-button href="{{ route('customer.bookinglap') }}" color="primary" outline class="mb-5 min-h-11 rounded-full">
         <i class="fa-solid fa-angle-left mr-2"></i>
         <span class="font-bold">Kembali</span>
     </x-button>
@@ -23,35 +23,36 @@
         <x-card class="mb-4">
             <div class="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h2 class="text-xl font-semibold mb-2">{{ optional($item->lapangan)->nama_lapangan ?? 'Lapangan tidak tersedia' }}</h2>
-                    <p class="text-gray-700 mb-1"><strong>Kode Transaksi:</strong> #{{ $item->id }}</p>
-                    <p class="text-gray-700 mb-1"><strong>Tanggal:</strong> {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : '-' }}</p>
-                    <p class="text-gray-700 mb-1"><strong>Jam:</strong> {{ $item->jam }} WIB ({{ $item->jumlah_jam }} Jam)</p>
-                    <p class="text-gray-700 mb-1"><strong>Total Bayar:</strong> Rp{{ number_format($item->total_biaya, 0, ',', '.') }},00</p>
+                    <h2 class="text-xl font-semibold mb-2 text-vault-text">{{ optional($item->lapangan)->nama_lapangan ?? 'Lapangan tidak tersedia' }}</h2>
+                    <p class="text-vault-text mb-1"><strong>Kode Booking:</strong> {{ $item->kode_booking ?? ('#' . $item->id) }}</p>
+                    <p class="text-vault-text mb-1"><strong>Tanggal:</strong> {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : '-' }}</p>
+                    <p class="text-vault-text mb-1"><strong>Jam:</strong> {{ $item->jam }} WIB ({{ $item->jumlah_jam }} Jam)</p>
+                    <p class="text-vault-text mb-1"><strong>Total Bayar:</strong> {{ 'Rp ' . number_format($item->total_biaya, 0, ',', '.') }}</p>
+                    <p class="text-vault-text mb-1"><strong>Status Pembayaran:</strong> {{ $item->status_pembayaran_label }}</p>
                     <p>
                         @if($item->status === 'accepted')
-                            <x-badge :text="'Status: ' . $item->status_label" color="pink" />
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-zeus-500/15 text-zeus-500 border border-zeus-500/30">{{ 'Status: ' . $item->status_label }}</span>
                         @elseif($item->status === 'rejected' || $item->status === 'cancelled')
-                            <x-badge :text="'Status: ' . $item->status_label" color="red" />
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-rose-400/15 text-rose-400 border border-rose-400/30">{{ 'Status: ' . $item->status_label }}</span>
                         @else
-                            <x-badge :text="'Status: ' . $item->status_label" color="amber" />
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 text-amber-300 border border-amber-400/30">{{ 'Status: ' . $item->status_label }}</span>
                         @endif
                     </p>
                     @if($item->status === 'rejected' && $item->alasan_penolakan)
-                        <p class="text-red-600 mt-2"><strong>Alasan Penolakan:</strong> {{ $item->alasan_penolakan }}</p>
+                        <p class="text-rose-400 mt-2"><strong>Alasan Penolakan:</strong> {{ $item->alasan_penolakan }}</p>
                     @endif
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <x-button href="{{ route('customer.detailbooking', $item->id) }}" color="primary" class="rounded-full text-center">
+                    <a href="{{ route('customer.detailbooking', $item->id) }}" class="inline-flex items-center justify-center min-h-11 rounded-full bg-zeus-500 px-5 font-semibold text-black hover:bg-zeus-600">
                         Detail
-                    </x-button>
+                    </a>
                     @if($item->isCancellable())
                         <form action="{{ route('customer.bookinglap.cancel', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')">
                             @csrf
                             @method('DELETE')
-                            <x-button type="submit" color="red" class="rounded">
+                            <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded bg-red-500 px-4 font-semibold text-black hover:opacity-90">
                                 Batalkan
-                            </x-button>
+                            </button>
                         </form>
                     @endif
                 </div>
@@ -59,11 +60,11 @@
         </x-card>
     @empty
         <x-card class="p-12 text-center">
-            <h3 class="text-xl font-semibold text-gray-800 mb-4">Belum Ada Riwayat Booking</h3>
-            <p class="text-gray-600 mb-6">Anda belum pernah melakukan booking lapangan. Mulai booking sekarang!</p>
-            <x-button href="{{ route('customer.bookinglap') }}" color="primary" class="rounded-full">
+            <h3 class="text-xl font-semibold text-vault-text mb-4">Belum Ada Riwayat Booking</h3>
+            <p class="text-vault-muted mb-6">Anda belum pernah melakukan booking lapangan. Mulai booking sekarang!</p>
+            <a href="{{ route('customer.bookinglap') }}" class="inline-flex items-center justify-center min-h-11 rounded-full bg-zeus-500 px-5 font-semibold text-black hover:bg-zeus-600">
                 Booking Sekarang
-            </x-button>
+            </a>
         </x-card>
     @endforelse
 

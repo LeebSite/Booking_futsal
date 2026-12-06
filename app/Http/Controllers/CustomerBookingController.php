@@ -13,19 +13,29 @@ use Illuminate\Support\Str;
 
 class CustomerBookingController extends Controller
 {
-    // Menampilkan daftar lapangan berdasarkan tanggal yang dipilih
+    // Menampilkan daftar lapangan berdasarkan tanggal dan cabang
+    // olahraga yang dipilih (filter hero landing memakai query string).
     public function index(Request $request)
     {
         $tanggal = $request->query('tanggal', now()->toDateString());
+        $kategori = $request->query('kategori', 'semua');
 
         // Hanya pesanan pending/accepted yang menandai slot terisi;
         // yang ditolak/dibatalkan tidak menghalangi jam tersebut.
-        $lapangan = Lapangan::with(['pesanan' => function ($query) use ($tanggal) {
+        $query = Lapangan::with(['pesanan' => function ($query) use ($tanggal) {
             $query->whereDate('tanggal', $tanggal)
                 ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED]);
-        }])->get();
+        }]);
 
-        return view('customer.bookinglap.index', compact('lapangan', 'tanggal'));
+        if (in_array($kategori, [Lapangan::KATEGORI_FUTSAL, Lapangan::KATEGORI_BADMINTON], true)) {
+            $query->where('kategori', $kategori);
+        } else {
+            $kategori = 'semua';
+        }
+
+        $lapangan = $query->get();
+
+        return view('customer.bookinglap.index', compact('lapangan', 'tanggal', 'kategori'));
     }
 
     // Menampilkan form untuk memesan lapangan tertentu
@@ -43,31 +53,46 @@ class CustomerBookingController extends Controller
         }
 
         $tanggalDipilih = $request->query('tanggal', now()->toDateString());
-    
+
+        // Slot 24 jam penuh (MSC buka 24 jam) dengan status tiap jam:
+        // 'tersedia' (bisa diklik), 'terisi' (sudah dipesan), atau
+        // 'member_rutin' (jadwal member tetap, tidak bisa dipesan).
+        // Booking rejected/cancelled tidak menandai jam sebagai terisi.
         $pesananPadaTanggal = Pesanan::where('id_lapangan', $id)
             ->where('tanggal', $tanggalDipilih)
             ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED])
-            ->pluck('jam');
-    
-        $jamOperasional = [
-            '08:00', '09:00', '10:00', '11:00', '12:00',
-            '13:00', '14:00', '15:00', '16:00', '17:00',
-            '18:00', '19:00', '20:00', '21:00', '22:00',
-        ];
-    
-        $jamTersedia = array_diff($jamOperasional, $pesananPadaTanggal->flatMap(function ($jam) {
-            return explode(', ', $jam);
-        })->toArray());
-    
-        return view('customer.bookinglap.create', compact('lapangan', 'jamTersedia', 'tanggalDipilih'));
+            ->get(['jam', 'is_member_rutin']);
+
+        $statusPerJam = [];
+
+        foreach ($pesananPadaTanggal as $pesanan) {
+            foreach (explode(', ', $pesanan->jam) as $jam) {
+                $statusPerJam[$jam] = $pesanan->is_member_rutin ? 'member_rutin' : 'terisi';
+            }
+        }
+
+        $slotJam = [];
+
+        foreach (Lapangan::JAM_OPERASIONAL as $jam) {
+            $slotJam[] = [
+                'jam' => $jam,
+                'status' => $statusPerJam[$jam] ?? 'tersedia',
+                'tarif' => $lapangan->tarifPerJam($jam),
+            ];
+        }
+
+        $jamTersedia = array_values(array_filter(
+            array_column(array_filter($slotJam, fn ($s) => $s['status'] === 'tersedia'), 'jam')
+        ));
+
+        return view('customer.bookinglap.create', compact('lapangan', 'jamTersedia', 'slotJam', 'tanggalDipilih'));
     }    
 
     // Menyimpan data pesanan baru
-    // Validasi memakai BookingRequest (aturan lebih ketat dari validasi
-    // inline sebelumnya: jam harus jam operasional, maksimal 3 bulan ke
-    // depan, tidak bisa booking hari Senin, jam harus berurutan, dan jam
-    // yang sudah dipesan ditolak). Pembuatan pesanan tetap lewat
-    // BookingService (transaksi + row lock).
+    // Validasi memakai BookingRequest (jam harus jam operasional 24 jam,
+    // maksimal 3 bulan ke depan, jam harus berurutan, dan jam yang sudah
+    // dipesan ditolak; jenis + metode pembayaran divalidasi di server).
+    // Pembuatan pesanan tetap lewat BookingService (transaksi + row lock).
     public function store(BookingRequest $request)
     {
         $validated = $request->validated();
@@ -82,11 +107,13 @@ class CustomerBookingController extends Controller
                 'no_telepon' => $validated['no_telepon'],
                 'tanggal' => $validated['tanggal'],
                 'jam' => $jamDipilih,
+                'jenis_pembayaran' => $validated['jenis_pembayaran'],
+                'metode_pembayaran' => $validated['metode_pembayaran'],
                 'catatan' => $validated['catatan'] ?? null,
             ], Auth::id());
 
             return redirect()->route('customer.detailbooking', $pesanan->id)
-                ->with('success', 'Pesanan berhasil dibuat! Silakan lakukan pembayaran dan upload bukti pembayaran.');
+                ->with('success', 'Pesanan berhasil dibuat! Kode booking Anda: ' . $pesanan->kode_booking . '. Silakan lakukan pembayaran dan upload bukti pembayaran.');
 
         } catch (\Exception $e) {
             \Log::error('Booking creation failed', [

@@ -31,9 +31,26 @@ class BookingService
             // Double check ketersediaan jam
             $this->validateTimeAvailability($data['id_lapangan'], $data['tanggal'], $data['jam']);
 
-            // Hitung total biaya
+            // Hitung total biaya dari tarif per jam (Siang / Malam /
+            // Dini Hari): satu booking bisa melewati batas tarif, jadi
+            // tiap jam dihitung tarifnya sendiri.
             $jumlahJam = count($data['jam']);
-            $totalBiaya = $jumlahJam * $lapangan->harga_per_jam;
+            $totalBiaya = $lapangan->totalUntukJam($data['jam']);
+
+            // DP 50% dibulatkan ke ribuan terdekat; lunas = bayar penuh.
+            $jenisPembayaran = $data['jenis_pembayaran'] ?? 'lunas';
+
+            if ($jenisPembayaran === 'dp') {
+                $jumlahDp = (int) (round($totalBiaya * 0.5 / 1000) * 1000);
+                $sisaBayar = $totalBiaya - $jumlahDp;
+            } else {
+                $jumlahDp = $totalBiaya;
+                $sisaBayar = 0;
+            }
+
+            // Kode booking dibuat SEBELUM insert, karena generateKodeBooking
+            // menghitung baris pesanan pada tanggal itu.
+            $kodeBooking = $this->generateKodeBooking($data['tanggal']);
 
             // Buat pesanan
             $pesanan = Pesanan::create([
@@ -45,21 +62,31 @@ class BookingService
                 'jam' => implode(', ', $data['jam']),
                 'jumlah_jam' => $jumlahJam,
                 'catatan' => $data['catatan'] ?? null,
+                'jenis_pembayaran' => $jenisPembayaran,
+                'metode_pembayaran' => $data['metode_pembayaran'] ?? null,
             ]);
 
-            // `id_pengguna`, `total_biaya`, dan `status` tidak lagi fillable.
+            // `id_pengguna`, `total_biaya`, `status`, `kode_booking`,
+            // `jumlah_dp`, `sisa_bayar`, dan `status_pembayaran` tidak
+            // lagi fillable: isi eksplisit setelah create.
             $pesanan->id_pengguna = $userId;
             $pesanan->total_biaya = $totalBiaya;
             $pesanan->status = Pesanan::STATUS_PENDING;
+            $pesanan->jumlah_dp = $jumlahDp;
+            $pesanan->sisa_bayar = $sisaBayar;
+            $pesanan->status_pembayaran = Pesanan::PEMBAYARAN_MENUNGGU_DP;
+            $pesanan->kode_booking = $kodeBooking;
             $pesanan->save();
 
             Log::info('New booking created', [
                 'pesanan_id' => $pesanan->id,
+                'kode_booking' => $pesanan->kode_booking,
                 'user_id' => $userId,
                 'lapangan_id' => $lapangan->id,
                 'tanggal' => $data['tanggal'],
                 'jam' => implode(', ', $data['jam']),
-                'total_biaya' => $totalBiaya
+                'total_biaya' => $totalBiaya,
+                'jenis_pembayaran' => $jenisPembayaran,
             ]);
 
             return $pesanan;
@@ -93,11 +120,8 @@ class BookingService
      */
     public function getAvailableTimes(int $lapanganId, string $tanggal): array
     {
-        $jamOperasional = [
-            '08:00', '09:00', '10:00', '11:00', '12:00',
-            '13:00', '14:00', '15:00', '16:00', '17:00',
-            '18:00', '19:00', '20:00', '21:00', '22:00',
-        ];
+        // Malay Sport Centre buka 24 jam.
+        $jamOperasional = Lapangan::JAM_OPERASIONAL;
 
         $pesananPadaTanggal = Pesanan::where('id_lapangan', $lapanganId)
             ->where('tanggal', $tanggal)
@@ -109,6 +133,31 @@ class BookingService
         })->toArray();
 
         return array_diff($jamOperasional, $jamSudahDipesan);
+    }
+
+    /**
+     * Kode booking MSC-YYYYMMDD-NN (NN = nomor urut booking pada tanggal
+     * itu, 2 digit). Dihitung di dalam transaksi dengan lock agar dua
+     * booking bersamaan tidak mendapat nomor yang sama; unique constraint
+     * di DB menjadi pengaman terakhir, jadi ulangi bila bentrok.
+     */
+    public function generateKodeBooking(string $tanggal): string
+    {
+        $prefix = 'MSC-' . Carbon::parse($tanggal)->format('Ymd') . '-';
+
+        for ($percobaan = 0; $percobaan < 5; $percobaan++) {
+            $urutan = Pesanan::whereDate('tanggal', $tanggal)->lockForUpdate()->count() + 1 + $percobaan;
+            $kode = $prefix . str_pad((string) $urutan, 2, '0', STR_PAD_LEFT);
+
+            if (! Pesanan::where('kode_booking', $kode)->exists()) {
+                return $kode;
+            }
+        }
+
+        // Cadangan bila 5 percobaan bentrok semua (hampir tidak mungkin):
+        // pakai detik saat ini agar tetap unik.
+        return $prefix . str_pad((string) (Pesanan::whereDate('tanggal', $tanggal)->count() + 1), 2, '0', STR_PAD_LEFT)
+            . '-' . Carbon::now()->format('His');
     }
 
     /**

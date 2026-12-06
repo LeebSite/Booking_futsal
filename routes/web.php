@@ -9,8 +9,14 @@ use App\Http\Controllers\CustomerBookingController;
 use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\SuperadminController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TiketSayaController;
 
 Route::get('/', [LandingController::class, 'index']);
+
+// Cek status booking / tiket saya (publik, tanpa login).
+Route::get('/tiket-saya', [TiketSayaController::class, 'index'])
+    ->middleware('throttle:30,1')
+    ->name('tiket-saya');
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'autentic'])->middleware('throttle:5,1')->name('autentic');
