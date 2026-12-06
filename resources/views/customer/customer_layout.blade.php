@@ -8,6 +8,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
+    {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
+    <tallstackui:script />
+    @livewireStyles
     <script>
         tailwind.config = {
             theme: {
@@ -82,7 +85,7 @@
     </style>
 </head>
 
-<body class="min-h-screen">
+<body class="min-h-screen" x-data="{ mobileMenuOpen: false }">
     @include('components.loading-screen')
 
     <!-- Navbar -->
@@ -114,46 +117,30 @@
                     <a href="{{ route('profil') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
                         <i class="fas fa-user mr-2"></i>Profil
                     </a>
-                    <!-- User Dropdown (Flowbite) -->
+                    <!-- User Dropdown (TallStackUI) -->
                     <div class="ml-4">
-                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-zeus-200">
-                            <span class="sr-only">Buka menu pengguna</span>
-                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-                                <i class="fas fa-user text-primary-600 text-xs"></i>
-                            </div>
-                            <span class="hidden lg:block ms-2 text-sm font-medium text-primary-700">{{ Auth::user()->nama ?? 'Customer' }}</span>
-                            <svg class="w-2.5 h-2.5 ms-2 text-primary-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg>
-                        </button>
-                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                            <div class="px-4 py-3 text-sm text-gray-900">
-                                <div>{{ Auth::user()->nama ?? 'Customer' }}</div>
-                                <div class="font-medium truncate">Customer</div>
-                            </div>
-                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
-                                <li>
-                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
-                                </li>
-                            </ul>
-                            <div class="py-2">
-                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
-                            </div>
-                        </div>
+                        <x-dropdown text="{{ Auth::user()->nama ?? 'Customer' }}" position="bottom-end">
+                            <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />
+                            <x-dropdown.items separator />
+                            <x-dropdown.items>
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block text-sm text-red-600">Keluar</a>
+                            </x-dropdown.items>
+                        </x-dropdown>
                     </div>
                 </div>
 
                 <!-- Mobile Hamburger Menu -->
                 <div class="flex md:hidden items-center">
-                    <button id="menu-toggle" class="text-primary-700 focus:outline-none p-2 rounded-lg hover:bg-primary-100 transition-colors duration-200">
-                        <i class="fas fa-bars text-xl"></i>
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-primary-700 focus:outline-none p-2 rounded-lg hover:bg-primary-100 transition-colors duration-200" aria-label="Buka menu">
+                        <i class="fas fa-bars text-xl" x-show="!mobileMenuOpen"></i>
+                        <i class="fas fa-times text-xl" x-show="mobileMenuOpen" x-cloak></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-zeus-100">
+        <div x-show="mobileMenuOpen" x-transition x-cloak @click.away="mobileMenuOpen = false" class="md:hidden glass-effect border-t border-zeus-100">
             <div class="px-4 py-3 space-y-1">
                 <a href="/customer/beranda" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/beranda') ? 'bg-primary-100' : '' }}">
                     <i class="fas fa-home mr-3 w-4"></i>Beranda
@@ -198,57 +185,7 @@
         @csrf
     </form>
 
-    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-
-    <!-- JavaScript -->
-    <script>
-        // Show loading
-        showLoading();
-
-        // Hide loading when page is ready
-        document.addEventListener('DOMContentLoaded', function() {
-            hideLoading();
-        });
-
-        // Mobile menu toggle
-        const toggleButton = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        toggleButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-
-            // Animate hamburger icon
-            const icon = toggleButton.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            } else {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            }
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            if (!toggleButton.contains(event.target) && !mobileMenu.contains(event.target)) {
-                mobileMenu.classList.add('hidden');
-                const icon = toggleButton.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        // Close mobile menu on window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth >= 768) {
-                mobileMenu.classList.add('hidden');
-                const icon = toggleButton.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-    </script>
+    @livewireScripts
 </body>
 
 </html>

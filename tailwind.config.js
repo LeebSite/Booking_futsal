@@ -1,5 +1,4 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
-import flowbite from 'flowbite/plugin';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -9,16 +8,24 @@ export default {
         './resources/**/*.blade.php',
         './resources/**/*.js',
         './resources/**/*.vue',
-        './node_modules/flowbite/**/*.js',
+        // TallStackUI v2: kelas-kelas Tailwind yang dipakai komponen paket
+        // tinggal di file PHP vendor, jadi path ini wajib dipindai.
+        // (Preset vendor tidak dipakai: preset itu menarik plugin
+        // @tailwindcss/forms yang bukan dependensi proyek ini.)
+        './vendor/tallstackui/tallstackui/src/**/*.php',
+        // Kelas di dalam config/tallstackui.php (soft customization)
+        // juga harus ikut dipindai.
+        './config/tallstackui.php',
     ],
     theme: {
         extend: {
             colors: {
-                // Palet Zeus — menggantikan skala hijau brand Andi's Futsal.
-                // `primary` kini menunjuk ke pink Zeus, jadi kelas
-                // `primary-*` yang sudah ada di halaman Vite ikut berubah.
-                // Halaman yang memakai Tailwind lewat CDN (landing, login,
-                // register, ketiga layout) membawa token yang sama di blok
+                // Palet Zeus dipertahankan sebagai skala `primary`, jadi
+                // `color="primary"` pada komponen TallStackUI merender
+                // pink #EC2E7B. `zeus`/`cream`/`ink` dipertahankan untuk
+                // kelas-kelas lama yang masih memakainya. Halaman yang
+                // memakai Tailwind lewat CDN (landing, login, register,
+                // ketiga layout) membawa token yang sama di blok
                 // `tailwind.config` inline masing-masing.
                 cream: '#FAF6EF',
                 ink: '#111111',
@@ -48,7 +55,7 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
                 display: ['Inter', ...defaultTheme.fontFamily.sans],
                 body: ['Inter', ...defaultTheme.fontFamily.sans],
             },
@@ -72,5 +79,5 @@ export default {
             },
         },
     },
-    plugins: [flowbite],
+    plugins: [],
 };
