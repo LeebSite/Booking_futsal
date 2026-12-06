@@ -4,63 +4,94 @@
 @section('header', 'Laporan')
 
 @section('content')
-<div class="container mx-auto p-5">
-    <h1 class="text-2xl font-bold mb-6">Laporan Keuangan</h1>
+<div class="space-y-6">
+    <div>
+        <h2 class="text-2xl font-bold text-gray-900">Laporan Keuangan</h2>
+        <p class="text-gray-600">Pendapatan dan ringkasan pesanan{{ request('bulan') ? ' bulan ' . \Carbon\Carbon::parse(request('bulan') . '-01')->translatedFormat('F Y') : '' }}</p>
+    </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white rounded-lg shadow p-4">
+    <!-- Ringkasan Statistik (kunci $ringkasan sesuai controller:
+         total, accepted, pending, total_revenue) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <x-card class="p-4">
             <p class="text-sm text-gray-500">Total Booking</p>
-            <p class="text-2xl font-bold">{{ $ringkasan['total'] }}</p>
-        </div>
-        <div class="bg-white rounded-lg shadow p-4">
+            <p class="text-2xl font-bold text-gray-900">{{ $ringkasan['total'] }}</p>
+        </x-card>
+        <x-card class="p-4">
             <p class="text-sm text-gray-500">Diterima</p>
             <p class="text-2xl font-bold text-green-600">{{ $ringkasan['accepted'] }}</p>
-        </div>
-        <div class="bg-white rounded-lg shadow p-4">
+        </x-card>
+        <x-card class="p-4">
             <p class="text-sm text-gray-500">Menunggu</p>
             <p class="text-2xl font-bold text-yellow-600">{{ $ringkasan['pending'] }}</p>
-        </div>
-        <div class="bg-white rounded-lg shadow p-4">
+        </x-card>
+        <x-card class="p-4">
             <p class="text-sm text-gray-500">Total Pendapatan</p>
-            <p class="text-2xl font-bold">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
-        </div>
+            <p class="text-2xl font-bold text-gray-900">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
+        </x-card>
     </div>
 
-    <form method="GET" action="{{ route('admin.laporan') }}" class="flex gap-3 mb-6">
-        <input type="month" name="bulan" value="{{ request('bulan') }}" class="border border-gray-300 rounded-md p-2">
-        <button type="submit" class="bg-indigo-500 text-white px-4 py-2 rounded-md hover:bg-indigo-600">Filter</button>
-        <a href="{{ route('admin.laporan') }}" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300">Reset</a>
-    </form>
+    <x-card class="p-6">
+        <!-- Filter Bulan -->
+        <form method="GET" action="{{ route('admin.laporan') }}" class="flex flex-wrap items-end gap-3 mb-6">
+            <div>
+                <x-input label="Bulan" type="month" name="bulan" :value="request('bulan')" />
+            </div>
+            <x-button type="submit" color="primary">Filter</x-button>
+            <x-button href="{{ route('admin.laporan') }}" color="secondary">Reset</x-button>
+        </form>
 
-    <div class="bg-white rounded-lg shadow overflow-x-auto">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="text-left text-gray-500 border-b">
-                    <th class="p-4">Tanggal</th>
-                    <th class="p-4">Pemesan</th>
-                    <th class="p-4">Lapangan</th>
-                    <th class="p-4">Jam</th>
-                    <th class="p-4">Total</th>
-                    <th class="p-4">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($pesanan as $item)
-                    <tr class="border-b">
-                        <td class="p-4">{{ $item->tanggal->format('d M Y') }}</td>
-                        <td class="p-4">{{ $item->pengguna->nama ?? $item->nama_lengkap }}</td>
-                        <td class="p-4">{{ $item->lapangan->nama_lapangan ?? '-' }}</td>
-                        <td class="p-4">{{ $item->jam }}</td>
-                        <td class="p-4">Rp {{ number_format($item->total_biaya, 0, ',', '.') }}</td>
-                        <td class="p-4">{{ $item->status_label }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6" class="p-4 text-center text-gray-500">Belum ada data booking.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+        @php
+            $headers = [
+                ['index' => 'tanggal', 'label' => 'Tanggal'],
+                ['index' => 'pemesan', 'label' => 'Pemesan'],
+                ['index' => 'lapangan', 'label' => 'Lapangan'],
+                ['index' => 'jam', 'label' => 'Jam'],
+                ['index' => 'total', 'label' => 'Total'],
+                ['index' => 'status', 'label' => 'Status'],
+            ];
+        @endphp
 
-    <div class="mt-4">{{ $pesanan->links() }}</div>
+        @if($pesanan->count())
+            <x-table :$headers :rows="$pesanan">
+                @interact('column_tanggal', $row)
+                    {{ $row->tanggal->format('d M Y') }}
+                @endinteract
+
+                @interact('column_pemesan', $row)
+                    {{ optional($row->pengguna)->nama ?? $row->nama_lengkap }}
+                @endinteract
+
+                @interact('column_lapangan', $row)
+                    {{ optional($row->lapangan)->nama_lapangan ?? '-' }}
+                @endinteract
+
+                @interact('column_total', $row)
+                    Rp{{ number_format($row->total_biaya, 0, ',', '.') }}
+                @endinteract
+
+                @interact('column_status', $row)
+                    @if($row->status === 'accepted')
+                        <x-badge :text="$row->status_label" color="green" />
+                    @elseif($row->status === 'pending')
+                        <x-badge :text="$row->status_label" color="amber" />
+                    @else
+                        <x-badge :text="$row->status_label" color="red" />
+                    @endif
+                @endinteract
+            </x-table>
+
+            <div class="mt-4">
+                {{ $pesanan->links() }}
+            </div>
+        @else
+            <x-card class="p-8 text-center">
+                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-chart-bar text-gray-400 text-lg"></i>
+                </div>
+                <p class="text-sm text-gray-500">Belum ada pesanan pada periode ini</p>
+            </x-card>
+        @endif
+    </x-card>
 </div>
 @endsection

@@ -4,37 +4,58 @@
 @section('header', 'Detail Pesanan')
 
 @section('content')
-<div class="container mx-auto p-5">
-    <h1 class="text-3xl font-bold mb-6 text-center">Detail Pesanan Diterima</h1>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex items-center justify-between mb-4">
+        <h1 class="text-2xl font-bold text-gray-800">Detail Pesanan</h1>
+        <x-button href="{{ route('admin.booking.index') }}" color="secondary">
+            Kembali ke Daftar
+        </x-button>
+    </div>
 
-    @foreach ($pesananDiterima as $tanggal => $pesananHari)
-        <div class="bg-gray-100 p-4 rounded-lg shadow mb-6">
-            <h2 class="text-xl font-bold text-emerald-600 mb-4">
-                Jadwal untuk: {{ \Carbon\Carbon::parse($tanggal)->format('l, d M Y') }}
-            </h2>
-            <table class="table-auto w-full bg-white shadow-lg rounded-lg overflow-hidden">
-                <thead class="bg-gray-200">
-                    <tr class="text-left text-gray-600">
-                        <th class="p-4">Jam</th>
-                        <th class="p-4">Nama Pemesan</th>
-                        <th class="p-4">Lapangan</th>
-                        <th class="p-4">Jumlah Jam</th>
-                        <th class="p-4">Total Biaya</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($pesananHari as $pesanan)
-                        <tr class="border-b">
-                            <td class="p-4">{{ $pesanan->jam }}</td>
-                            <td class="p-4">{{ $pesanan->nama_lengkap }}</td>
-                            <td class="p-4">{{ $pesanan->lapangan->nama_lapangan }}</td>
-                            <td class="p-4">{{ $pesanan->jumlah_jam }} Jam</td>
-                            <td class="p-4">Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    @endforeach
+    @if(session('success'))
+        <x-alert title="Berhasil" :text="session('success')" color="green" class="mb-4" />
+    @endif
+
+    @if($errors->any())
+        <x-errors class="mb-4" />
+    @endif
+
+    @php
+        $detailHeaders = [
+            ['index' => 'jam', 'label' => 'Jam'],
+            ['index' => 'nama_lengkap', 'label' => 'Nama Pemesan'],
+            ['index' => 'lapangan', 'label' => 'Lapangan'],
+            ['index' => 'jumlah_jam', 'label' => 'Jumlah Jam'],
+            ['index' => 'total_biaya', 'label' => 'Total Biaya'],
+        ];
+    @endphp
+
+    @forelse($pesananDiterima as $tanggal => $pesananByDate)
+        <x-card class="p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}</h2>
+
+            @if($pesananByDate->isNotEmpty())
+                <x-table :headers="$detailHeaders" :rows="$pesananByDate">
+                    @interact('column_lapangan', $row)
+                        {{ $row->lapangan->nama_lapangan }}
+                    @endinteract
+
+                    @interact('column_jumlah_jam', $row)
+                        {{ $row->jumlah_jam }} Jam
+                    @endinteract
+
+                    @interact('column_total_biaya', $row)
+                        Rp{{ number_format($row->total_biaya, 0, ',', '.') }}
+                    @endinteract
+                </x-table>
+            @else
+                <p class="text-gray-500 text-sm">Tidak ada pesanan untuk tanggal ini.</p>
+            @endif
+        </x-card>
+    @empty
+        <x-card class="p-8 text-center">
+            <p class="text-gray-600">Tidak ada pesanan diterima untuk ditampilkan.</p>
+        </x-card>
+    @endforelse
 </div>
 @endsection
