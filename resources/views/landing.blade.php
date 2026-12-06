@@ -752,7 +752,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             initializeAnimations();
             initializeNavigation();
-            initializeScrollEffects();
             initializeCounters();
         });
 
@@ -831,38 +830,6 @@
             // Add loading class to elements that should animate
             document.querySelectorAll('.hover-lift').forEach(element => {
                 element.classList.add('loading');
-            });
-        }
-
-        // Scroll effects
-        function initializeScrollEffects() {
-            let ticking = false;
-
-            function updateScrollEffects() {
-                const scrolled = window.pageYOffset;
-
-                // Parallax effect for hero background
-                const hero = document.querySelector('#home');
-                if (hero) {
-                    const speed = scrolled * 0.3;
-                    hero.style.transform = `translateY(${speed}px)`;
-                }
-
-                // Floating elements
-                const floatingElements = document.querySelectorAll('.floating');
-                floatingElements.forEach((element, index) => {
-                    const speed = (scrolled * (0.1 + index * 0.05));
-                    element.style.transform = `translateY(${speed}px)`;
-                });
-
-                ticking = false;
-            }
-
-            window.addEventListener('scroll', function() {
-                if (!ticking) {
-                    requestAnimationFrame(updateScrollEffects);
-                    ticking = true;
-                }
             });
         }
 

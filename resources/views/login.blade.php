@@ -205,7 +205,7 @@
                     @endif
 
                     <!-- Login Form -->
-                    <form class="space-y-4" action="{{ route('autentic') }}" method="POST">
+                    <form id="login-form" class="space-y-4" action="{{ route('autentic') }}" method="POST">
                         @csrf
 
                         <x-input label="Username" name="username" :value="old('username')" placeholder="Masukkan username Anda" required />
@@ -213,7 +213,7 @@
                         {{-- <x-password /> membawa toggle lihat/sembunyikan sendiri. --}}
                         <x-password label="Kata Sandi" name="password" placeholder="Masukkan kata sandi Anda" required />
 
-                        <x-button type="submit" color="primary" class="w-full py-2.5 rounded-full font-semibold">
+                        <x-button submit color="primary" class="w-full py-2.5 rounded-full font-semibold">
                             <i class="fas fa-sign-in-alt mr-1.5 text-xs"></i>
                             Masuk
                         </x-button>
@@ -261,19 +261,26 @@
 
     <!-- Scripts -->
     <script>
-        // Animasi tombol submit saat form dikirim (tombol <x-button />
-        // tetap me-render <button type="submit"> biasa).
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.querySelector('form');
-            const submitBtn = document.querySelector('button[type="submit"]');
+        // Disable the login button and block duplicate form submissions.
+        (function() {
+            const form = document.getElementById('login-form');
+            const submitBtn = form?.querySelector('button[type="submit"]');
 
             if (form && submitBtn) {
-                form.addEventListener('submit', function() {
+                let submitting = false;
+
+                form.addEventListener('submit', function(event) {
+                    if (submitting) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    submitting = true;
                     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Memproses...';
                     submitBtn.disabled = true;
                 });
             }
-        });
+        })();
     </script>
 </body>
 </html>
