@@ -5,165 +5,109 @@
 @section('header', 'Edit User')
 
 @section('content')
-<div class="bg-white rounded-lg shadow-md">
-    <div class="p-6">
-        <div class="flex items-center justify-between mb-6">
-            <h3 class="text-lg font-semibold text-gray-800">Edit User: {{ $user->nama }}</h3>
-            <a href="{{ route('superadmin.users') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600">
-                <i class="fas fa-arrow-left mr-2"></i>Back to Users
-            </a>
-        </div>
-
-        <!-- User Info Card -->
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <h4 class="text-lg font-semibold text-blue-800 mb-3">Informasi User</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                <div>
-                    <span class="font-medium text-gray-600">ID:</span>
-                    <span class="text-gray-800">{{ $user->id }}</span>
-                </div>
-                <div>
-                    <span class="font-medium text-gray-600">Dibuat:</span>
-                    <span class="text-gray-800">{{ $user->created_at->format('d/m/Y H:i') }}</span>
-                </div>
-                <div>
-                    <span class="font-medium text-gray-600">Terakhir Update:</span>
-                    <span class="text-gray-800">{{ $user->updated_at->format('d/m/Y H:i') }}</span>
-                </div>
+<div class="max-w-2xl mx-auto">
+    <x-card class="p-6">
+        <div class="flex items-center mb-6">
+            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mr-4">
+                <i class="fas fa-user-edit text-primary-600 text-xl"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-gray-900">Edit Pengguna</h2>
+                <p class="text-sm text-gray-600">Ubah informasi pengguna: {{ $user->nama }}</p>
             </div>
         </div>
+
+        @if($errors->any())
+            <x-errors class="mb-4" />
+        @endif
 
         <form action="{{ route('superadmin.users.update', $user->id) }}" method="POST" class="space-y-6">
             @csrf
             @method('PUT')
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Nama -->
-                <div>
-                    <label for="nama" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
-                    <input type="text" id="nama" name="nama" value="{{ old('nama', $user->nama) }}" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           required>
+                <x-input label="Nama Lengkap" name="nama" :value="old('nama', $user->nama)" placeholder="Masukkan nama lengkap" required />
+
+                <x-input label="Username" name="username" :value="old('username', $user->username)" placeholder="Masukkan username" required />
+
+                <div class="md:col-span-2">
+                    <x-input label="Email" type="email" name="email" :value="old('email', $user->email)" placeholder="Masukkan alamat email" required />
                 </div>
 
-                <!-- Username -->
-                <div>
-                    <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
-                    <input type="text" id="username" name="username" value="{{ old('username', $user->username) }}" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           required>
-                </div>
-
-                <!-- Email -->
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                    <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           required>
-                </div>
-
-                <!-- Role -->
-                <div>
-                    <label for="role" class="block text-sm font-medium text-gray-700 mb-2">Role</label>
-                    <select id="role" name="role"
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                            required {{ ($user->id === Auth::id() && $user->role === 'superadmin') ? 'disabled' : '' }}>
-                        <option value="">Pilih Role</option>
-                        <option value="superadmin" {{ old('role', $user->role) == 'superadmin' ? 'selected' : '' }}>Superadmin</option>
-                        <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin</option>
-                        <option value="customer" {{ old('role', $user->role) == 'customer' ? 'selected' : '' }}>Customer</option>
-                    </select>
-                    @if($user->id === Auth::id() && $user->role === 'superadmin')
+                @if($user->id === auth()->id() && $user->role === 'superadmin')
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                        <select disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed">
+                            <option>Superadmin</option>
+                        </select>
+                        {{-- Role sendiri dikunci: input hidden menjaga nilai
+                             tetap terkirim agar validasi update tidak gagal. --}}
                         <input type="hidden" name="role" value="superadmin">
-                        <p class="text-sm text-gray-500 mt-1">Anda tidak dapat mengubah role Anda sendiri.</p>
-                    @endif
-                </div>
+                        <p class="text-xs text-amber-600 mt-1">Anda tidak dapat mengubah role akun Anda sendiri.</p>
+                    </div>
+                @else
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                        <select name="role" id="role" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            {{-- Controller edit() tidak mengirim $roles, jadi
+                                 opsi di-hardcode seperti view lama. --}}
+                            <option value="superadmin" {{ old('role', $user->role) === 'superadmin' ? 'selected' : '' }}>Superadmin</option>
+                            <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Admin</option>
+                            <option value="customer" {{ old('role', $user->role) === 'customer' ? 'selected' : '' }}>Customer</option>
+                        </select>
+                        @error('role')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endif
 
-                <!-- Password -->
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password Baru</label>
-                    <input type="password" id="password" name="password" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           placeholder="Kosongkan jika tidak ingin mengubah password">
-                    <p class="text-sm text-gray-500 mt-1">Kosongkan jika tidak ingin mengubah password</p>
-                </div>
+                <x-input label="No. Telepon" type="tel" name="no_hp" :value="old('no_hp', $user->no_hp)" placeholder="Masukkan nomor telepon" />
 
-                <!-- Confirm Password -->
-                <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
-                    <input type="password" id="password_confirmation" name="password_confirmation" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           placeholder="Konfirmasi password baru">
-                </div>
-
-                <!-- No HP -->
-                <div>
-                    <label for="no_hp" class="block text-sm font-medium text-gray-700 mb-2">No. HP</label>
-                    <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                           placeholder="08xxxxxxxxxx">
-                </div>
-
-                <!-- Tanggal Lahir -->
-                <div>
-                    <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700 mb-2">Tanggal Lahir</label>
-                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir', $user->tanggal_lahir ? $user->tanggal_lahir->format('Y-m-d') : '') }}" 
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                <div class="md:col-span-2">
+                    <x-input label="Tanggal Lahir" type="date" name="tanggal_lahir" :value="old('tanggal_lahir', $user->tanggal_lahir)" />
                 </div>
             </div>
 
-            <div class="flex justify-end space-x-4 pt-6 border-t">
-                <a href="{{ route('superadmin.users') }}" 
-                   class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">
-                    Cancel
-                </a>
-                <button type="submit" 
-                        class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
-                    Update User
-                </button>
+            <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Ubah Password (Opsional)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {{-- <x-password /> punya tombol tampilkan/sembunyikan
+                         bawaan, jadi JS togglePassword() dan
+                         showCurrentPassword() (menarget elemen yang
+                         tidak ada di markup) dihapus. --}}
+                    <x-password label="Password Baru" name="password" placeholder="Kosongkan jika tidak ingin mengubah" />
+
+                    <x-password label="Konfirmasi Password Baru" name="password_confirmation" placeholder="Ulangi password baru" />
+                </div>
+                <p class="text-xs text-gray-500 mt-2">Kosongkan jika tidak ingin mengubah password. Password baru harus minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka.</p>
+            </div>
+
+            <div class="flex items-center justify-end space-x-3 pt-6 border-t border-gray-200">
+                <x-button href="{{ route('superadmin.users') }}" color="secondary">Batal</x-button>
+                <x-button type="submit" color="primary">
+                    <i class="fas fa-save mr-2"></i>Update Pengguna
+                </x-button>
             </div>
         </form>
-    </div>
+    </x-card>
+
+    <!-- Informasi User -->
+    <x-card class="p-6 mt-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Informasi User</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+                <p class="text-gray-500">ID User</p>
+                <p class="font-medium text-gray-900">#{{ $user->id }}</p>
+            </div>
+            <div>
+                <p class="text-gray-500">Terdaftar</p>
+                <p class="font-medium text-gray-900">{{ $user->created_at->format('d M Y, H:i') }}</p>
+            </div>
+            <div>
+                <p class="text-gray-500">Terakhir Diupdate</p>
+                <p class="font-medium text-gray-900">{{ $user->updated_at->format('d M Y, H:i') }}</p>
+            </div>
+        </div>
+    </x-card>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-function togglePassword(fieldId) {
-    const field = document.getElementById(fieldId);
-    const icon = document.getElementById(fieldId + '-icon');
-
-    if (field && icon) {
-        if (field.type === 'password') {
-            field.type = 'text';
-            icon.classList.remove('fa-eye');
-            icon.classList.add('fa-eye-slash');
-        } else {
-            field.type = 'password';
-            icon.classList.remove('fa-eye-slash');
-            icon.classList.add('fa-eye');
-        }
-    }
-}
-
-function showCurrentPassword() {
-    const field = document.getElementById('current_password_display');
-    const icon = document.getElementById('current-password-icon');
-
-    if (field && icon) {
-        if (field.value === '********') {
-            // Show password info
-            field.value = '[ENCRYPTED - Created: {{ $user->created_at->format("d/m/Y") }}]';
-            field.type = 'text';
-            icon.classList.remove('fa-eye');
-            icon.classList.add('fa-eye-slash');
-        } else {
-            field.value = '********';
-            field.type = 'password';
-            icon.classList.remove('fa-eye-slash');
-            icon.classList.add('fa-eye');
-        }
-    }
-}
-</script>
-@endpush

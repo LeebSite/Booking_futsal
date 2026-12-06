@@ -4,26 +4,20 @@
 @section('header', 'Detail Pesanan')
 
 @section('content')
-<div class="bg-white p-6 rounded-lg shadow-md">
+<x-card class="p-6">
     <div class="flex items-center justify-between mb-4">
         <h1 class="text-2xl font-bold text-gray-800">Detail Pesanan #{{ $pesanan->id }}</h1>
-        <a href="{{ route('admin.booking.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 text-sm">Kembali ke Daftar</a>
+        <x-button href="{{ route('admin.booking.index') }}" color="secondary">
+            Kembali ke Daftar
+        </x-button>
     </div>
 
     @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-800 p-3 rounded-lg mb-4">
-            {{ session('success') }}
-        </div>
+        <x-alert title="Berhasil" :text="session('success')" color="green" class="mb-4" />
     @endif
 
     @if($errors->any())
-        <div class="bg-red-50 border border-red-200 text-red-800 p-3 rounded-lg mb-4">
-            <ul class="list-disc list-inside text-sm">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+        <x-errors class="mb-4" />
     @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -44,7 +38,15 @@
             <p class="text-sm text-gray-700 mb-1"><strong>Jam:</strong> {{ implode(', ', explode(',', $pesanan->jam)) }} WIB</p>
             <p class="text-sm text-gray-700 mb-1"><strong>Jumlah Jam:</strong> {{ $pesanan->jumlah_jam }} Jam</p>
             <p class="text-sm text-gray-700 mb-1"><strong>Total Bayar:</strong> Rp{{ number_format($pesanan->total_biaya, 0, ',', '.') }}</p>
-            <p class="text-sm text-gray-700 mb-1"><strong>Status:</strong> {{ $pesanan->status_label }}</p>
+            <p class="text-sm text-gray-700 mb-1"><strong>Status:</strong>
+                @if($pesanan->status === 'accepted')
+                    <x-badge :text="$pesanan->status_label" color="green" />
+                @elseif($pesanan->status === 'pending')
+                    <x-badge :text="$pesanan->status_label" color="amber" />
+                @else
+                    <x-badge :text="$pesanan->status_label" color="red" />
+                @endif
+            </p>
             @if($pesanan->status === 'rejected' && $pesanan->alasan_penolakan)
                 <p class="text-sm text-red-600 mb-1"><strong>Alasan Penolakan:</strong> {{ $pesanan->alasan_penolakan }}</p>
             @endif
@@ -62,18 +64,17 @@
         <div class="border-t pt-4 flex flex-col md:flex-row gap-4">
             <form action="{{ route('admin.booking.accept', $pesanan->id) }}" method="POST" class="inline">
                 @csrf
-                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Terima Pesanan</button>
+                <x-button type="submit" color="green">Terima Pesanan</x-button>
             </form>
             <form action="{{ route('admin.booking.reject', $pesanan->id) }}" method="POST" class="flex-1">
                 @csrf
-                <label for="alasan_penolakan" class="block text-sm font-medium text-gray-700 mb-2">Alasan Penolakan (wajib, minimal 10 karakter)</label>
-                <textarea id="alasan_penolakan" name="alasan_penolakan" rows="3" required minlength="10" maxlength="500" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500">{{ old('alasan_penolakan') }}</textarea>
+                <x-textarea label="Alasan Penolakan (wajib, minimal 10 karakter)" name="alasan_penolakan" rows="3" required minlength="10" maxlength="500">{{ old('alasan_penolakan') }}</x-textarea>
                 @error('alasan_penolakan')
                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                 @enderror
-                <button type="submit" class="mt-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Tolak Pesanan</button>
+                <x-button type="submit" color="red" class="mt-2">Tolak Pesanan</x-button>
             </form>
         </div>
     @endif
-</div>
+</x-card>
 @endsection

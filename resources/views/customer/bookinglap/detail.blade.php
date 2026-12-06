@@ -1,21 +1,19 @@
 @extends('customer.customer_layout')
 
 @section('content')
-<div class="container mx-auto p-5">
-    <a href="{{ route('customer.bookinglap') }}" class="items-center text-zeus-600 mb-5 border border-zeus-300 rounded-full px-3 py-2 hover:bg-zeus-500 hover:text-white transition duration-200">
-        <i class="fa-solid fa-angle-left h-6 w-6 mr-2 "></i>
+<div class="container mx-auto p-5" x-data="{ cancelOpen: false }">
+    <x-button href="{{ route('customer.bookinglap') }}" color="primary" outline class="mb-5 rounded-full">
+        <i class="fa-solid fa-angle-left mr-2"></i>
         <span class="font-bold">Kembali</span>
-    </a>
+    </x-button>
 
     <h1 class="font-display text-2xl font-black tracking-tight text-ink mt-3 mb-6 text-center">Detail Booking</h1>
 
     @if(session('success'))
-        <div class="bg-zeus-500 text-white p-4 rounded-full mb-6 text-center">
-            {{ session('success') }}
-        </div>
+        <x-alert title="Berhasil" :text="session('success')" color="green" class="mb-6 text-center" />
     @endif
 
-    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <x-card>
         <div class="flex flex-col md:flex-row">
             <div class="md:w-1/2">
                 <img src="{{ asset('storage/'.$pesanan->lapangan->foto) }}" alt="{{ $pesanan->lapangan->nama_lapangan }}" class="w-full h-auto object-cover">
@@ -30,7 +28,15 @@
                 <p class="text-gray-700 mb-2"><strong>Jumlah Jam:</strong> {{ $pesanan->jumlah_jam }} Jam</p>
                 <p class="text-gray-700 mb-2"><strong>Jam:</strong> {{ implode(', ', explode(',', $pesanan->jam)) }} WIB</p>
                 <p class="text-gray-700 mb-4"><strong>Total Bayar:</strong> Rp{{ number_format($pesanan->total_biaya, 0, ',', '.') }},00</p>
-                <p><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $pesanan->status === 'accepted' ? 'bg-zeus-50 text-zeus-700' : (($pesanan->status === 'rejected' || $pesanan->status === 'cancelled') ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700') }}">Status Transaksi: {{ $pesanan->status }}</span></p>
+                <p>
+                    @if($pesanan->status === 'accepted')
+                        <x-badge :text="'Status Transaksi: ' . $pesanan->status" color="pink" />
+                    @elseif($pesanan->status === 'rejected' || $pesanan->status === 'cancelled')
+                        <x-badge :text="'Status Transaksi: ' . $pesanan->status" color="red" />
+                    @else
+                        <x-badge :text="'Status Transaksi: ' . $pesanan->status" color="amber" />
+                    @endif
+                </p>
 
                 {{-- Bukti pembayaran: upload hanya untuk pesanan pending,
                      sesuai validasi uploadPaymentProof(); kalau sudah ada
@@ -49,6 +55,8 @@
                             <label for="bukti_pembayaran" class="block text-sm font-medium text-gray-700 mb-1">
                                 {{ $pesanan->bukti_pembayaran ? 'Ganti Bukti Pembayaran' : 'Upload Bukti Pembayaran' }}
                             </label>
+                            {{-- <x-upload /> butuh Livewire, jadi input file
+                                 tetap native agar form POST biasa tetap jalan. --}}
                             <input type="file" name="bukti_pembayaran" id="bukti_pembayaran" accept="image/jpeg,image/png,image/jpg" class="border rounded w-full p-2 mb-2" required>
                             @error('bukti_pembayaran')
                                 <p class="text-red-500 text-sm mb-2">{{ $message }}</p>
@@ -56,47 +64,37 @@
                             @if($errors->has('error'))
                                 <p class="text-red-500 text-sm mb-2">{{ $errors->first('error') }}</p>
                             @endif
-                            <button type="submit" class="bg-zeus-500 text-white py-2 px-4 rounded-full hover:bg-zeus-600">Upload Bukti</button>
+                            <x-button type="submit" color="primary" class="rounded-full">
+                                Upload Bukti
+                            </x-button>
                             <p class="text-sm text-gray-500 mt-1">Format JPEG/PNG/JPG, maksimal 2 MB.</p>
                         </form>
                     @endif
                 </div>
 
                 <div class="flex justify-between mt-4">
-                    <button type="button" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600" onclick="openModal()">
+                    <x-button type="button" color="red" @click="cancelOpen = true">
                         Batalkan Booking
-                    </button>
+                    </x-button>
                 </div>
 
-                <!-- Modal -->
-                <div id="confirmationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center transition-opacity duration-300">
-                    <div class="bg-white rounded-lg p-6 max-w-sm mx-auto">
+                <!-- Modal konfirmasi batal (Alpine; form DELETE sama seperti sebelumnya) -->
+                <div x-show="cancelOpen" x-transition.opacity x-cloak @keydown.escape.window="cancelOpen = false" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="bg-white rounded-lg p-6 max-w-sm mx-auto" @click.away="cancelOpen = false">
                         <h2 class="text-xl font-bold mb-4">Konfirmasi</h2>
                         <p class="mb-4">Apakah Anda yakin ingin membatalkan pesanan ini?</p>
-                        <div class="flex justify-end">
-                            <button onclick="closeModal()" class="bg-gray-500 text-white px-4 py-2 rounded mr-2">Batal</button>
+                        <div class="flex justify-end gap-2">
+                            <x-button type="button" color="secondary" @click="cancelOpen = false">Batal</x-button>
                             <form action="{{ route('customer.bookinglap.cancel', $pesanan->id) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Ya, Batalkan</button>
+                                <x-button type="submit" color="red">Ya, Batalkan</x-button>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </x-card>
 </div>
-
-<script>
-    function openModal() {
-        document.getElementById('confirmationModal').classList.remove('hidden');
-        document.getElementById('confirmationModal').classList.add('flex');
-    }
-
-    function closeModal() {
-        document .getElementById('confirmationModal').classList.add('hidden');
-        document.getElementById('confirmationModal').classList.remove('flex');
-    }
-</script>
 @endsection

@@ -8,6 +8,9 @@
 
     <!-- Tailwind CSS with custom config (token Zeus — sama seperti tailwind.config.js) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
+    <tallstackui:script />
+    @livewireStyles
     <script>
         tailwind.config = {
             theme: {
@@ -133,8 +136,12 @@
     </style>
 </head>
 <body class="min-h-screen bg-cream font-body text-ink">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar" x-data="{ mobileMenuOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
@@ -162,25 +169,26 @@
 
                 <!-- CTA Buttons -->
                 <div class="flex items-center space-x-4">
-                    <a href="/login" class="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-ink hover:bg-black rounded-full shadow-lg transition-all duration-200 hover-lift">
+                    <x-button href="/login" color="dark" class="hidden sm:inline-flex px-5 py-2.5 text-sm font-semibold rounded-full shadow-lg">
                         <i class="fas fa-sign-in-alt mr-2"></i>
                         Masuk
-                    </a>
-                    <a href="/register" class="inline-flex items-center px-6 py-2.5 text-sm font-semibold text-white bg-zeus-500 hover:bg-zeus-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover-lift">
+                    </x-button>
+                    <x-button href="/register" color="primary" class="inline-flex px-6 py-2.5 text-sm font-semibold rounded-full shadow-lg">
                         <i class="fas fa-user-plus mr-2"></i>
                         Booking Sekarang
-                    </a>
+                    </x-button>
 
                     <!-- Mobile menu button -->
-                    <button class="md:hidden p-2 rounded-lg text-ink hover:text-zeus-600 hover:bg-zeus-50 transition-colors duration-200" id="mobile-menu-btn">
-                        <i class="fas fa-bars text-lg"></i>
+                    <button class="md:hidden p-2 rounded-lg text-ink hover:text-zeus-600 hover:bg-zeus-50 transition-colors duration-200" @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Buka menu">
+                        <i class="fas fa-bars text-lg" x-show="!mobileMenuOpen"></i>
+                        <i class="fas fa-times text-lg" x-show="mobileMenuOpen" x-cloak></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Navigation -->
-        <div class="md:hidden hidden bg-cream/95 backdrop-blur-lg border-t border-zeus-100" id="mobile-menu">
+        <div class="md:hidden bg-cream/95 backdrop-blur-lg border-t border-zeus-100" id="mobile-menu" x-show="mobileMenuOpen" x-transition x-cloak @click="mobileMenuOpen = false">
             <div class="px-4 py-6 space-y-4">
                 <a href="#home" class="block text-ink hover:text-zeus-600 font-medium py-2">Beranda</a>
                 <a href="#features" class="block text-ink hover:text-zeus-600 font-medium py-2">Fitur</a>
@@ -229,14 +237,14 @@
 
                 <!-- CTA Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style="animation-delay: 0.6s">
-                    <a href="/register" class="group inline-flex items-center px-8 py-4 bg-zeus-500 text-white font-semibold rounded-full shadow-xl hover:bg-zeus-600 hover:shadow-2xl transition-all duration-300 hover-lift">
+                    <x-button href="/register" color="primary" class="group inline-flex px-8 py-4 font-semibold rounded-full shadow-xl">
                         <i class="fas fa-calendar-plus mr-3 group-hover:scale-110 transition-transform duration-200"></i>
                         Booking Sekarang
-                    </a>
-                    <a href="#features" class="group inline-flex items-center px-8 py-4 bg-ink text-white font-semibold rounded-full shadow-xl hover:bg-black transition-all duration-300 hover-lift">
+                    </x-button>
+                    <x-button href="#features" color="dark" class="group inline-flex px-8 py-4 font-semibold rounded-full shadow-xl">
                         <i class="fas fa-play mr-3 group-hover:translate-x-1 transition-transform duration-200"></i>
                         Jelajahi Fitur
-                    </a>
+                    </x-button>
                 </div>
 
                 <!-- Stats -->
@@ -542,9 +550,9 @@
                             <span class="text-slate-600">Free parking</span>
                         </li>
                     </ul>
-                    <a href="/register" class="w-full bg-zeus-500 text-white py-3 rounded-full font-semibold hover:bg-zeus-600 transition-colors duration-200 block text-center">
+                    <x-button href="/register" color="primary" class="w-full py-3 rounded-full font-semibold text-center">
                         Book Now
-                    </a>
+                    </x-button>
                 </div>
 
                 <!-- Peak Hours -->
@@ -611,9 +619,9 @@
                             <span class="text-slate-600">Night atmosphere</span>
                         </li>
                     </ul>
-                    <a href="/register" class="w-full bg-zeus-500 text-white py-3 rounded-full font-semibold hover:bg-zeus-600 transition-colors duration-200 block text-center">
+                    <x-button href="/register" color="primary" class="w-full py-3 rounded-full font-semibold text-center">
                         Book Now
-                    </a>
+                    </x-button>
                 </div>
             </div>
 
@@ -643,10 +651,10 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                <a href="/register" class="group inline-flex items-center px-8 py-4 bg-zeus-500 text-white font-bold rounded-full shadow-2xl hover:bg-zeus-600 transition-all duration-300 hover-lift">
+                <x-button href="/register" color="primary" class="group inline-flex px-8 py-4 font-bold rounded-full shadow-2xl">
                     <i class="fas fa-rocket mr-3 group-hover:translate-x-1 transition-transform duration-200"></i>
                     Start Playing Today
-                </a>
+                </x-button>
                 <a href="tel:+6282289402962" class="group inline-flex items-center px-8 py-4 bg-white/10 text-white font-semibold rounded-full border-2 border-white/30 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 hover-lift">
                     <i class="fas fa-phone mr-3 group-hover:scale-110 transition-transform duration-200"></i>
                     Call Now
@@ -751,8 +759,7 @@
         // Navigation functionality
         function initializeNavigation() {
             const navbar = document.getElementById('navbar');
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
+            // (Menu mobile kini dikendalikan Alpine via x-data di <nav>.)
 
             // Navbar scroll effect with smooth transition
             let ticking = false;
@@ -774,16 +781,6 @@
                 }
             });
 
-            // Mobile menu toggle with animation
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', function() {
-                    mobileMenu.classList.toggle('hidden');
-                    const icon = this.querySelector('i');
-                    icon.classList.toggle('fa-bars');
-                    icon.classList.toggle('fa-times');
-                });
-            }
-
             // Smooth scrolling for navigation links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
@@ -796,13 +793,7 @@
                             behavior: 'smooth'
                         });
 
-                        // Close mobile menu if open
-                        if (mobileMenu) {
-                            mobileMenu.classList.add('hidden');
-                            const icon = mobileMenuBtn.querySelector('i');
-                            icon.classList.add('fa-bars');
-                            icon.classList.remove('fa-times');
-                        }
+                        // Menu mobile ditutup oleh Alpine (@click pada #mobile-menu).
                     }
                 });
             });
@@ -986,5 +977,7 @@
         `;
         document.head.appendChild(style);
     </script>
+
+    @livewireScripts
 </body>
 </html>

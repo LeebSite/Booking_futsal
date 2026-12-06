@@ -17,38 +17,38 @@
                 <option>April 2023</option>
                 <option>May 2023</option>
             </select>
-            <button class="bg-primary-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-600 transition-colors">
+            <x-button color="primary">
                 Download
-            </button>
+            </x-button>
         </div>
     </div>
 </div>
 
 <!-- Stat Cards (data asli dari $stats, bukan hardcode) -->
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="bg-white rounded-lg card-shadow p-4">
+    <x-card class="p-4">
         <p class="text-sm text-gray-500">Booking Hari Ini</p>
         <p class="text-2xl font-bold text-gray-900">{{ $stats['bookings_today'] }}</p>
-    </div>
-    <div class="bg-white rounded-lg card-shadow p-4">
+    </x-card>
+    <x-card class="p-4">
         <p class="text-sm text-gray-500">Menunggu Konfirmasi</p>
         <p class="text-2xl font-bold text-yellow-600">{{ $stats['pending_bookings'] }}</p>
-    </div>
-    <div class="bg-white rounded-lg card-shadow p-4">
+    </x-card>
+    <x-card class="p-4">
         <p class="text-sm text-gray-500">Lapangan Tersedia</p>
         <p class="text-2xl font-bold text-gray-900">{{ $stats['active_courts'] }} / {{ $stats['total_courts'] }}</p>
-    </div>
-    <div class="bg-white rounded-lg card-shadow p-4">
+    </x-card>
+    <x-card class="p-4">
         <p class="text-sm text-gray-500">Pendapatan Hari Ini</p>
         <p class="text-2xl font-bold text-gray-900">Rp {{ number_format($stats['revenue_today'], 0, ',', '.') }}</p>
-    </div>
+    </x-card>
 </div>
 
 <!-- Main Content Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <!-- Left Column - Chart -->
     <div class="lg:col-span-2">
-        <div class="bg-white rounded-lg card-shadow p-6">
+        <x-card class="p-6">
             <div class="flex items-center justify-between mb-6">
                 <h3 class="text-lg font-semibold text-gray-900">Sales Overview</h3>
                 <div class="flex items-center space-x-2">
@@ -66,13 +66,13 @@
                     <p class="text-sm text-gray-400 mt-1">Data penjualan dalam bentuk grafik</p>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Right Column - Stats -->
     <div class="space-y-6">
         <!-- Yearly Breakup -->
-        <div class="bg-white rounded-lg card-shadow p-6">
+        <x-card class="p-6">
             <h3 class="text-lg font-semibold text-gray-900 mb-4">Yearly Breakup</h3>
             <div class="text-center">
                 <div class="text-3xl font-bold text-gray-900 mb-2">Rp {{ number_format($stats['total_revenue_month'], 0, ',', '.') }}</div>
@@ -102,10 +102,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Monthly Earnings -->
-        <div class="bg-white rounded-lg card-shadow p-6">
+        <x-card class="p-6">
             <h3 class="text-lg font-semibold text-gray-900 mb-4">Monthly Earnings</h3>
             <div class="text-center">
                 <div class="text-3xl font-bold text-gray-900 mb-2">Rp {{ number_format($stats['revenue_today'], 0, ',', '.') }}</div>
@@ -118,14 +118,14 @@
                     <span class="text-gray-400 text-sm">Mini chart</span>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 </div>
 
 <!-- Bottom Section -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
     <!-- Recent Transactions -->
-    <div class="bg-white rounded-lg card-shadow p-6">
+    <x-card class="p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-6">Recent Transactions</h3>
         <div class="space-y-4">
             @forelse($recentBookings as $booking)
@@ -150,10 +150,10 @@
             </div>
             @endforelse
         </div>
-    </div>
+    </x-card>
 
     <!-- Ringkasan Status Booking -->
-    <div class="bg-white rounded-lg card-shadow p-6">
+    <x-card class="p-6">
         <h3 class="text-lg font-semibold text-gray-900 mb-6">Ringkasan Status Booking</h3>
         <div class="space-y-4 text-sm">
             <div class="flex items-center justify-between">
@@ -173,7 +173,7 @@
                 <span class="font-semibold">Rp {{ number_format($stats['total_revenue_month'], 0, ',', '.') }}</span>
             </div>
         </div>
-    </div>
+    </x-card>
 </div>
 
 @endsection
