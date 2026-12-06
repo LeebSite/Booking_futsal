@@ -4,15 +4,15 @@
 
 @section('content')
 <div class="container mx-auto p-5">
-    <a href="{{ route('customer.bookinglap') }}" class="items-center text-indigo-600 mb-5 border border-indigo-600 rounded px-2 py-2 hover:bg-indigo-600 hover:text-white transition duration-200">
+    <a href="{{ route('customer.bookinglap') }}" class="items-center text-zeus-600 mb-5 border border-zeus-300 rounded-full px-3 py-2 hover:bg-zeus-500 hover:text-white transition duration-200">
         <i class="fa-solid fa-angle-left h-6 w-6 mr-2"></i>
         <span class="font-bold">Kembali</span>
     </a>
 
-    <h1 class="text-2xl font-bold mt-3 mb-6 text-center">Riwayat Booking</h1>
+    <h1 class="font-display text-2xl font-black tracking-tight text-ink mt-3 mb-6 text-center">Riwayat Booking</h1>
 
     @if(session('success'))
-        <div class="bg-green-500 text-white p-4 rounded mb-6 text-center">
+        <div class="bg-zeus-500 text-white p-4 rounded-full mb-6 text-center">
             {{ session('success') }}
         </div>
     @endif
@@ -36,13 +36,13 @@
                     <p class="text-gray-700 mb-1"><strong>Tanggal:</strong> {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d M Y') : '-' }}</p>
                     <p class="text-gray-700 mb-1"><strong>Jam:</strong> {{ $item->jam }} WIB ({{ $item->jumlah_jam }} Jam)</p>
                     <p class="text-gray-700 mb-1"><strong>Total Bayar:</strong> Rp{{ number_format($item->total_biaya, 0, ',', '.') }},00</p>
-                    <p class="text-yellow-500 font-bold">Status: {{ $item->status_label }}</p>
+                    <p><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $item->status === 'accepted' ? 'bg-zeus-50 text-zeus-700' : (($item->status === 'rejected' || $item->status === 'cancelled') ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700') }}">Status: {{ $item->status_label }}</span></p>
                     @if($item->status === 'rejected' && $item->alasan_penolakan)
                         <p class="text-red-600 mt-2"><strong>Alasan Penolakan:</strong> {{ $item->alasan_penolakan }}</p>
                     @endif
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('customer.detailbooking', $item->id) }}" class="bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 text-center">Detail</a>
+                    <a href="{{ route('customer.detailbooking', $item->id) }}" class="bg-zeus-500 text-white py-2 px-4 rounded-full hover:bg-zeus-600 text-center">Detail</a>
                     @if($item->isCancellable())
                         <form action="{{ route('customer.bookinglap.cancel', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')">
                             @csrf
@@ -57,7 +57,7 @@
         <div class="bg-white shadow-lg rounded-lg p-12 text-center">
             <h3 class="text-xl font-semibold text-gray-800 mb-4">Belum Ada Riwayat Booking</h3>
             <p class="text-gray-600 mb-6">Anda belum pernah melakukan booking lapangan. Mulai booking sekarang!</p>
-            <a href="{{ route('customer.bookinglap') }}" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">Booking Sekarang</a>
+            <a href="{{ route('customer.bookinglap') }}" class="bg-zeus-500 text-white px-6 py-2 rounded-full hover:bg-zeus-600">Booking Sekarang</a>
         </div>
     @endforelse
 
