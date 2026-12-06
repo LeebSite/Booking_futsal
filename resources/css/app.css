@@ -3,46 +3,86 @@
 @tailwind utilities;
 
 /*
- * Token desain Andi's Futsal.
+ * Token desain Zeus (Andi's Futsal).
  *
- * Dipakai oleh halaman yang dibangun lewat Vite (mis. landing).
- * Halaman login, register, dan ketiga layout memakai Tailwind lewat CDN,
- * jadi mereka membawa token yang sama di blok `tailwind.config` inline
- * masing-masing — skala hijaunya identik dengan di bawah ini.
+ * Dipakai oleh halaman yang dibangun lewat Vite. Halaman login, register,
+ * dan ketiga layout memakai Tailwind lewat CDN, jadi mereka membawa token
+ * yang sama di blok `tailwind.config` inline masing-masing.
+ *
+ * cream  #FAF6EF — latar halaman
+ * ink    #111111 — headline & teks utama
+ * zeus   #EC2E7B — aksen pink (CTA, highlight, coretan)
+ * tint   #FDE7F1 — latar pink muda
  */
 :root {
-    --brand-50: #f0fdf4;
-    --brand-100: #dcfce7;
-    --brand-200: #bbf7d0;
-    --brand-300: #86efac;
-    --brand-400: #4ade80;
-    --brand-500: #22c55e;
-    --brand-600: #16a34a;
-    --brand-700: #15803d;
-    --brand-800: #166534;
-    --brand-900: #14532d;
+    --cream: #FAF6EF;
+    --ink: #111111;
+    --zeus-50: #FDE7F1;
+    --zeus-100: #FBD3E6;
+    --zeus-200: #F7A8CC;
+    --zeus-300: #F27AAE;
+    --zeus-400: #EF4E94;
+    --zeus-500: #EC2E7B;
+    --zeus-600: #D11F68;
+    --zeus-700: #A81650;
+    --zeus-800: #7E113D;
+    --zeus-900: #5C0D2E;
 }
 
 @layer base {
     body {
-        @apply bg-slate-50 font-sans text-slate-900 antialiased;
+        @apply bg-cream font-sans text-ink antialiased;
     }
 }
 
 @layer components {
+    /* Judul besar gaya Zeus: hitam, tebal, rapat */
+    .headline {
+        @apply font-display font-black tracking-tight text-ink;
+    }
+
+    /* Coretan pink di bawah satu kata headline */
+    .scribble {
+        position: relative;
+        display: inline-block;
+        color: var(--zeus-500);
+        white-space: nowrap;
+    }
+
+    .scribble::after {
+        content: '';
+        position: absolute;
+        left: -2%;
+        right: -2%;
+        bottom: -0.08em;
+        height: 0.18em;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 2, 80 11, 120 6 S 180 3, 198 8' fill='none' stroke='%23EC2E7B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+    }
+
     /* Kartu permukaan utama (panel, daftar, form) */
     .card {
         @apply rounded-2xl border border-slate-200 bg-white shadow-xl;
     }
 
-    /* Tombol utama hijau brand (gaya Flowbite) */
+    /* Tombol utama pink Zeus (gaya Flowbite) */
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300;
+        @apply inline-flex items-center justify-center rounded-full bg-zeus-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-zeus-600 focus:outline-none focus:ring-4 focus:ring-zeus-200;
+    }
+
+    .btn-pink {
+        @apply inline-flex items-center justify-center rounded-full bg-zeus-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-zeus-600 focus:outline-none focus:ring-4 focus:ring-zeus-200;
+    }
+
+    /* Tombol sekunder gelap */
+    .btn-dark {
+        @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-black focus:outline-none focus:ring-4 focus:ring-stone-300;
     }
 
     /* Input teks standar (gaya Flowbite) */
     .input-primary {
-        @apply block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-green-500 focus:ring-green-500;
+        @apply block w-full rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-zeus-500 focus:ring-zeus-500;
     }
 
     /* Alert error / sukses (gaya Flowbite) */
@@ -51,6 +91,6 @@
     }
 
     .alert-success {
-        @apply flex items-center rounded-lg bg-green-50 p-4 text-sm text-green-800;
+        @apply flex items-center rounded-lg bg-zeus-50 p-4 text-sm text-zeus-700;
     }
 }

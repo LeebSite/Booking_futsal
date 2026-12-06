@@ -14,20 +14,37 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Skala hijau brand Andi's Futsal — sama dengan blok
-                // tailwind.config pada halaman login, register, dan ketiga
-                // layout (yang memakai Tailwind lewat CDN).
+                // Palet Zeus — menggantikan skala hijau brand Andi's Futsal.
+                // `primary` kini menunjuk ke pink Zeus, jadi kelas
+                // `primary-*` yang sudah ada di halaman Vite ikut berubah.
+                // Halaman yang memakai Tailwind lewat CDN (landing, login,
+                // register, ketiga layout) membawa token yang sama di blok
+                // `tailwind.config` inline masing-masing.
+                cream: '#FAF6EF',
+                ink: '#111111',
+                zeus: {
+                    50: '#FDE7F1',
+                    100: '#FBD3E6',
+                    200: '#F7A8CC',
+                    300: '#F27AAE',
+                    400: '#EF4E94',
+                    500: '#EC2E7B',
+                    600: '#D11F68',
+                    700: '#A81650',
+                    800: '#7E113D',
+                    900: '#5C0D2E',
+                },
                 primary: {
-                    50: '#f0fdf4',
-                    100: '#dcfce7',
-                    200: '#bbf7d0',
-                    300: '#86efac',
-                    400: '#4ade80',
-                    500: '#22c55e',
-                    600: '#16a34a',
-                    700: '#15803d',
-                    800: '#166534',
-                    900: '#14532d',
+                    50: '#FDE7F1',
+                    100: '#FBD3E6',
+                    200: '#F7A8CC',
+                    300: '#F27AAE',
+                    400: '#EF4E94',
+                    500: '#EC2E7B',
+                    600: '#D11F68',
+                    700: '#A81650',
+                    800: '#7E113D',
+                    900: '#5C0D2E',
                 },
             },
             fontFamily: {
