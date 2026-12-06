@@ -4,7 +4,10 @@
 @section('header', 'Tambah Lapangan')
 
 @section('content')
-<x-card class="p-6">
+{{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+     JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+     gagal, seluruh form ikut hilang. --}}
+<div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
     <h1 class="text-2xl font-bold mb-6 text-vault-text">Tambah Lapangan</h1>
 
     @if($errors->any())
@@ -70,5 +73,5 @@
             <a href="{{ route('lapangan.index') }}" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">Batal</a>
         </div>
     </form>
-</x-card>
+</div>
 @endsection

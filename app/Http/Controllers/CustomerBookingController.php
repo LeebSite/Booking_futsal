@@ -13,6 +13,35 @@ use Illuminate\Support\Str;
 
 class CustomerBookingController extends Controller
 {
+    // Beranda pelanggan (etalase booking): daftar lapangan + jadwal
+    // terisi pada tanggal yang dipilih, dengan filter kategori.
+    // Logika ketersediaan sama seperti index(): hanya pesanan
+    // pending/accepted yang menandai slot terisi.
+    public function beranda(Request $request)
+    {
+        $tanggal = $request->query('tanggal', now()->toDateString());
+        $kategori = $request->query('kategori', 'semua');
+
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $tanggal)) {
+            $tanggal = now()->toDateString();
+        }
+
+        $query = Lapangan::with(['pesanan' => function ($query) use ($tanggal) {
+            $query->whereDate('tanggal', $tanggal)
+                ->whereNotIn('status', [Pesanan::STATUS_REJECTED, Pesanan::STATUS_CANCELLED]);
+        }]);
+
+        if (in_array($kategori, [Lapangan::KATEGORI_FUTSAL, Lapangan::KATEGORI_BADMINTON], true)) {
+            $query->where('kategori', $kategori);
+        } else {
+            $kategori = 'semua';
+        }
+
+        $lapangan = $query->get();
+
+        return view('customer.beranda', compact('lapangan', 'tanggal', 'kategori'));
+    }
+
     // Menampilkan daftar lapangan berdasarkan tanggal dan cabang
     // olahraga yang dipilih (filter hero landing memakai query string).
     public function index(Request $request)

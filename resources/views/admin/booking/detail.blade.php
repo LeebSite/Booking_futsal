@@ -32,7 +32,9 @@
     @endphp
 
     @forelse($pesananDiterima as $tanggal => $pesananByDate)
-        <x-card class="p-6 mb-6">
+        {{-- Div biasa, bukan <x-card> (penjelasan sama: <x-card>
+             memakai x-cloak dan butuh JS TallStackUI/Alpine). --}}
+        <div class="mb-6 rounded-2xl border border-vault-border bg-vault-surface p-6">
             <h2 class="text-lg font-semibold text-vault-text mb-4">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}</h2>
 
             @if($pesananByDate->isNotEmpty())
@@ -56,11 +58,11 @@
             @else
                 <p class="text-vault-muted text-sm">Tidak ada pesanan untuk tanggal ini.</p>
             @endif
-        </x-card>
+        </div>
     @empty
-        <x-card class="p-8 text-center">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-8 text-center">
             <p class="text-vault-muted">Tidak ada pesanan diterima untuk ditampilkan.</p>
-        </x-card>
+        </div>
     @endforelse
 </div>
 @endsection

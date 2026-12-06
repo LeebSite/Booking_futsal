@@ -1,11 +1,14 @@
 @extends('admin.admin_layout')
 
-@section('title', 'Edit Lapangan - Malay Sport Centre')
-@section('header', 'Edit Lapangan')
+@section('title', 'Ubah Lapangan - Malay Sport Centre')
+@section('header', 'Ubah Lapangan')
 
 @section('content')
-<x-card class="p-6">
-    <h1 class="text-2xl font-bold mb-6 text-vault-text">Edit Lapangan</h1>
+{{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+     JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+     gagal, seluruh form ikut hilang. --}}
+<div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+    <h1 class="text-2xl font-bold mb-6 text-vault-text">Ubah Lapangan</h1>
 
     @if($errors->any())
         <x-errors class="mb-4" />
@@ -60,7 +63,7 @@
         <div class="mb-6">
             <label for="foto" class="block text-sm font-medium text-vault-text mb-1">Foto Lapangan</label>
             @if($lapangan->foto)
-                <img src="{{ Storage::url($lapangan->foto) }}" alt="Foto {{ $lapangan->nama_lapangan }}" class="w-48 h-48 object-cover rounded-lg mb-4">
+                <img src="{{ image_url($lapangan->foto) }}" alt="Foto {{ $lapangan->nama_lapangan }}" loading="lazy" referrerpolicy="no-referrer" class="w-48 h-48 object-cover rounded-lg mb-4">
             @endif
             {{-- Input file tetap native (<x-upload /> butuh Livewire). --}}
             <input type="file" name="foto" id="foto" class="w-full px-3 py-2 border border-vault-border bg-vault-surface text-vault-text min-h-11 rounded-lg">
@@ -70,9 +73,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-            <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded-lg bg-zeus-500 px-4 font-semibold text-black hover:bg-zeus-600">Update Lapangan</button>
+            <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded-lg bg-zeus-500 px-4 font-semibold text-black hover:bg-zeus-600">Simpan Perubahan</button>
             <a href="{{ route('lapangan.index') }}" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">Batal</a>
         </div>
     </form>
-</x-card>
+</div>
 @endsection

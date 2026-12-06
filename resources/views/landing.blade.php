@@ -827,8 +827,11 @@
                     © 2026 Malay Sport Centre. Hak cipta dilindungi.
                 </p>
                 <div class="flex space-x-6 mt-4 md:mt-0">
-                    <a href="#" class="inline-flex min-h-11 items-center text-vault-muted hover:text-zeus-400 text-sm transition-colors duration-200">Kebijakan Privasi</a>
-                    <a href="#" class="inline-flex min-h-11 items-center text-vault-muted hover:text-zeus-400 text-sm transition-colors duration-200">Syarat Layanan</a>
+                    {{-- Halaman Kebijakan Privasi / Syarat Layanan belum
+                         ada — ditampilkan sebagai teks biasa, bukan
+                         tautan mati (href="#" dihapus). --}}
+                    <span class="inline-flex min-h-11 items-center text-vault-muted text-sm">Kebijakan Privasi</span>
+                    <span class="inline-flex min-h-11 items-center text-vault-muted text-sm">Syarat Layanan</span>
                 </div>
             </div>
         </div>

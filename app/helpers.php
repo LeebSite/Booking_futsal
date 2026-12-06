@@ -83,6 +83,13 @@ if (!function_exists('image_url')) {
     {
         if (!$path) return null;
 
+        // URL absolut (mis. foto lapangan dari internet) diteruskan
+        // apa adanya — jangan ditempeli asset()/storage, kalau tidak
+        // URL-nya rusak (mis. "storage/https://...").
+        if (preg_match('#^https?://#i', $path) || str_starts_with($path, '//')) {
+            return $path;
+        }
+
         // Coba Storage::url() terlebih dahulu
         $storageUrl = \Storage::url($path);
 

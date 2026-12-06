@@ -37,6 +37,11 @@ Route::middleware(['auth', CheckRole::class.':superadmin'])->prefix('superadmin'
     // Dashboard
     Route::get('/dashboard', [SuperadminController::class, 'dashboard'])->name('superadmin.dashboard');
 
+    // Laporan keuangan / booking (view Superadmin sendiri, datanya
+    // sama seperti laporan admin; superadmin tidak boleh memakai
+    // route admin karena middleware CheckRole-nya berbeda).
+    Route::get('/laporan', [SuperadminController::class, 'laporan'])->name('superadmin.laporan');
+
     // User management
     Route::get('/users', [SuperadminController::class, 'index'])->name('superadmin.users');
     Route::get('/users/create', [SuperadminController::class, 'create'])->name('superadmin.users.create');
@@ -75,9 +80,10 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
 
 //------- Customer Routes
 Route::middleware(['auth', CheckRole::class.':customer'])->prefix('customer')->group(function () {
-    Route::get('/beranda', function () {
-        return view('customer.beranda');
-    })->name('customer.beranda');
+    // Beranda pelanggan = etalase booking: daftar lapangan + jadwal
+    // terisi pada tanggal yang dipilih (logika sama seperti index
+    // booking; CustomerBookingController@beranda).
+    Route::get('/beranda', [CustomerBookingController::class, 'beranda'])->name('customer.beranda');
 
     // Booking routes
     Route::get('/bookinglap', [CustomerBookingController::class, 'index'])->name('customer.bookinglap');

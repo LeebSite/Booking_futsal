@@ -1,19 +1,22 @@
 @extends('Superadmin.superadmin_layout')
 
-@section('title', 'Manage Users - Superadmin')
+@section('title', 'Kelola Pengguna - Superadmin')
 
-@section('header', 'User Management')
+@section('header', 'Manajemen Pengguna')
 
 @section('content')
-<div x-data="{ deleteOpen: false, deleteAction: '', deleteName: '' }">
-    <x-card class="p-6">
+<div>
+    {{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+         JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+         gagal, seluruh daftar pengguna ikut hilang. --}}
+    <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
             <div>
-                <h2 class="text-xl font-semibold text-gray-900">Daftar Pengguna</h2>
-                <p class="text-sm text-gray-600 mt-1">Kelola semua pengguna sistem</p>
+                <h2 class="text-xl font-semibold text-vault-text">Daftar Pengguna</h2>
+                <p class="text-sm text-vault-muted mt-1">Kelola semua pengguna sistem</p>
             </div>
             <x-button href="{{ route('superadmin.users.create') }}" color="primary">
-                <i class="fas fa-plus mr-2"></i>Add New User
+                <i class="fas fa-plus mr-2"></i>Tambah Pengguna
             </x-button>
         </div>
 
@@ -34,8 +37,8 @@
                 <x-input label="Cari" name="search" :value="request('search')" placeholder="Nama, username, atau email" />
             </div>
             <div>
-                <label for="filter-role" class="block text-sm font-medium text-gray-700 mb-1">Role</label>
-                <select id="filter-role" name="role" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <label for="filter-role" class="block text-sm font-medium text-vault-text mb-1">Role</label>
+                <select id="filter-role" name="role" class="border border-vault-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <option value="">Semua Role</option>
                     @foreach($roles as $role)
                         <option value="{{ $role }}" {{ request('role') === $role ? 'selected' : '' }}>{{ ucfirst($role) }}</option>
@@ -49,12 +52,12 @@
         @php
             $headers = [
                 ['index' => 'id', 'label' => '#'],
-                ['index' => 'user', 'label' => 'User'],
+                ['index' => 'user', 'label' => 'Pengguna'],
                 ['index' => 'username', 'label' => 'Username'],
                 ['index' => 'email', 'label' => 'Email'],
                 ['index' => 'role', 'label' => 'Role'],
-                ['index' => 'joined', 'label' => 'Joined'],
-                ['index' => 'aksi', 'label' => 'Actions'],
+                ['index' => 'joined', 'label' => 'Bergabung'],
+                ['index' => 'aksi', 'label' => 'Aksi'],
             ];
         @endphp
 
@@ -66,8 +69,8 @@
                             <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name={{ urlencode($row->nama) }}&background=EC2E7B&color=fff" alt="{{ $row->nama }}">
                         </div>
                         <div class="ml-4">
-                            <div class="text-sm font-medium text-gray-900">{{ $row->nama }}</div>
-                            <div class="text-sm text-gray-500">ID: {{ $row->id }}</div>
+                            <div class="text-sm font-medium text-vault-text">{{ $row->nama }}</div>
+                            <div class="text-sm text-vault-muted">ID: {{ $row->id }}</div>
                         </div>
                     </div>
                 @endinteract
@@ -83,19 +86,20 @@
                 @endinteract
 
                 @interact('column_joined', $row)
-                    <div class="text-sm text-gray-900">{{ $row->created_at->format('d M Y') }}</div>
-                    <div class="text-sm text-gray-500">{{ $row->created_at->diffForHumans() }}</div>
+                    <div class="text-sm text-vault-text">{{ $row->created_at->format('d M Y') }}</div>
+                    <div class="text-sm text-vault-muted">{{ $row->created_at->diffForHumans() }}</div>
                 @endinteract
 
                 @interact('column_aksi', $row)
                     <div class="flex items-center space-x-2">
                         <x-button href="{{ route('superadmin.users.edit', $row->id) }}" color="secondary" sm>
-                            <i class="fas fa-edit"></i> Edit
+                            <i class="fas fa-edit"></i> Ubah
                         </x-button>
                         @if($row->role !== 'superadmin')
                             <x-button type="button" color="red" sm
-                                @click="deleteAction = '{{ route('superadmin.users.destroy', $row->id) }}'; deleteName = '{{ $row->nama }}'; deleteOpen = true">
-                                <i class="fas fa-trash"></i> Delete
+                                data-delete-action="{{ route('superadmin.users.destroy', $row->id) }}" data-delete-name="{{ $row->nama }}"
+                                onclick="openDeleteModal(this)">
+                                <i class="fas fa-trash"></i> Hapus
                             </x-button>
                         @endif
                     </div>
@@ -106,20 +110,21 @@
                 {{ $users->links() }}
             </div>
         @else
-            <x-card class="p-8 text-center">
-                <p class="text-gray-500">Belum ada pengguna yang sesuai.</p>
-            </x-card>
+            <div class="rounded-2xl border border-vault-border bg-vault-surface p-8 text-center">
+                <p class="text-vault-muted">Belum ada pengguna yang sesuai.</p>
+            </div>
         @endif
-    </x-card>
+    </div>
 
-    <!-- Modal konfirmasi hapus (Alpine) -->
-    <div x-show="deleteOpen" x-transition.opacity x-cloak @keydown.escape.window="deleteOpen = false" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
-        <div class="bg-white rounded-lg p-6 max-w-sm mx-auto" @click.away="deleteOpen = false">
-            <h2 class="text-xl font-bold mb-4">Hapus Pengguna</h2>
-            <p class="mb-4">Apakah Anda yakin ingin menghapus pengguna <strong x-text="deleteName"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
+    {{-- Modal konfirmasi hapus (vanilla JS, bukan Alpine — supaya
+         tombol hapus tetap jalan walau Alpine tidak dimuat). --}}
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
+        <div class="mx-auto max-w-sm rounded-lg border border-vault-border bg-vault-surface p-6">
+            <h2 class="mb-4 text-xl font-bold text-vault-text">Hapus Pengguna</h2>
+            <p class="mb-4 text-vault-text">Apakah Anda yakin ingin menghapus pengguna <strong id="delete-name"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
             <div class="flex justify-end gap-2">
-                <x-button type="button" color="secondary" @click="deleteOpen = false">Batal</x-button>
-                <form :action="deleteAction" method="POST" class="inline">
+                <x-button type="button" color="secondary" onclick="closeDeleteModal()">Batal</x-button>
+                <form id="delete-form" action="" method="POST" class="inline">
                     @csrf
                     @method('DELETE')
                     <x-button type="submit" color="red">Hapus</x-button>
@@ -127,5 +132,26 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function openDeleteModal(btn) {
+            document.getElementById('delete-name').textContent = btn.dataset.deleteName || '';
+            document.getElementById('delete-form').action = btn.dataset.deleteAction || '';
+            var modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeDeleteModal() {
+            var modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('delete-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeDeleteModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDeleteModal();
+        });
+    </script>
 </div>
 @endsection

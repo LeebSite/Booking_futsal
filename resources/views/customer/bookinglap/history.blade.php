@@ -20,7 +20,10 @@
     @endif
 
     @forelse($pesanan as $item)
-        <x-card class="mb-4">
+        {{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan
+             butuh JS TallStackUI/Alpine untuk membuka dirinya — kalau
+             JS itu gagal, seluruh riwayat booking ikut hilang. --}}
+        <div class="mb-4 rounded-2xl border border-vault-border bg-vault-surface">
             <div class="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <h2 class="text-xl font-semibold mb-2 text-vault-text">{{ optional($item->lapangan)->nama_lapangan ?? 'Lapangan tidak tersedia' }}</h2>
@@ -57,15 +60,15 @@
                     @endif
                 </div>
             </div>
-        </x-card>
+        </div>
     @empty
-        <x-card class="p-12 text-center">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-12 text-center">
             <h3 class="text-xl font-semibold text-vault-text mb-4">Belum Ada Riwayat Booking</h3>
             <p class="text-vault-muted mb-6">Anda belum pernah melakukan booking lapangan. Mulai booking sekarang!</p>
             <a href="{{ route('customer.bookinglap') }}" class="inline-flex items-center justify-center min-h-11 rounded-full bg-zeus-500 px-5 font-semibold text-black hover:bg-zeus-600">
                 Booking Sekarang
             </a>
-        </x-card>
+        </div>
     @endforelse
 
     <div class="mt-6">

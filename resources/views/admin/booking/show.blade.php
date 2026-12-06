@@ -4,7 +4,10 @@
 @section('header', 'Detail Pesanan')
 
 @section('content')
-<x-card class="p-6">
+{{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+     JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+     gagal, seluruh detail pesanan ikut hilang. --}}
+<div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
     <div class="flex items-center justify-between mb-4">
         <h1 class="text-2xl font-bold text-vault-text">Detail Pesanan #{{ $pesanan->id }}</h1>
         <a href="{{ route('admin.booking.index') }}" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">
@@ -87,5 +90,5 @@
             </form>
         </div>
     @endif
-</x-card>
+</div>
 @endsection

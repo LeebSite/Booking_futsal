@@ -24,12 +24,6 @@
             color: #D8E3DD;
         }
 
-        .glass-effect {
-            background: rgba(25, 28, 26, 0.94);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #00B058;
-        }
-
         .card-hover {
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -41,95 +35,95 @@
     </style>
 </head>
 
-<body class="min-h-screen bg-vault-background text-vault-text" x-data="{ sidebarOpen: false }">
+<body class="min-h-screen bg-vault-background text-vault-text">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}
     <x-toast />
     @include('components.loading-screen')
 
-    <div class="min-h-screen md:flex">
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 min-h-screen w-64 border-r border-vault-border bg-vault-section transition-transform duration-200 md:relative md:translate-x-0"
-               :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'">
-            <div class="border-b border-vault-border p-6">
-                <a href="/" class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-zeus-500 text-black">
+    {{-- Layout pelanggan: top-navbar, tanpa sidebar. Area pelanggan
+         adalah toko (storefront) untuk memesan lapangan, bukan panel
+         admin — jadi navigasi di atas, bukan di samping. Sengaja
+         tanpa komponen yang butuh Alpine untuk tampil (tanpa x-card
+         dan tanpa x-dropdown): menu dan tombol keluar adalah HTML
+         biasa supaya tetap terlihat walau JS gagal dimuat. --}}
+    <div class="flex min-h-screen flex-col">
+        <header class="sticky top-0 z-40 border-b border-vault-border bg-vault-background/95 backdrop-blur">
+            <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+                <a href="{{ route('customer.beranda') }}" class="flex min-w-0 items-center gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zeus-500 text-black">
                         <i class="fas fa-futbol"></i>
                     </span>
-                    <span class="text-base font-semibold tracking-tight text-ink">Malay Sport Centre</span>
+                    <span class="truncate text-base font-semibold tracking-tight text-ink">Malay Sport Centre</span>
+                    <span class="hidden rounded-full border border-vault-border px-2 py-0.5 text-[11px] font-semibold text-vault-muted sm:inline">Buka 24 Jam</span>
                 </a>
+
+                <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+                    <a href="{{ route('customer.beranda') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
+                        Beranda
+                    </a>
+                    <a href="{{ route('customer.bookinglap') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
+                        Booking
+                    </a>
+                    <a href="{{ route('customer.booking.history') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
+                        Riwayat
+                    </a>
+                    <a href="{{ route('profil') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
+                        Profil
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama ?? 'Customer') }}&background=10C76B&color=fff" alt="" class="h-9 w-9 rounded-xl">
+                    <span class="hidden max-w-32 truncate text-sm font-medium text-vault-text lg:inline">{{ Auth::user()->nama ?? 'Customer' }}</span>
+                    <button type="submit" form="logout-form" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-vault-border px-3 py-2 text-sm font-medium text-vault-muted transition-colors hover:border-vault-volt hover:text-vault-text">
+                        <i class="fas fa-sign-out-alt text-xs"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
             </div>
 
-            <nav class="px-4 py-6">
-                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-vault-faint">MENU UTAMA</p>
-                <div class="space-y-1">
-                    <a href="/customer/beranda" class="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-11 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
-                        <i class="fas fa-home w-5 text-center"></i><span>Beranda</span>
-                    </a>
-                    <a href="/customer/bookinglap" class="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-11 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
-                        <i class="fas fa-calendar-plus w-5 text-center"></i><span>Booking</span>
-                    </a>
-                    <a href="{{ route('customer.booking.history') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-11 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
-                        <i class="fas fa-history w-5 text-center"></i><span>Riwayat</span>
-                    </a>
-                </div>
-
-                <p class="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-wider text-vault-faint">AKUN</p>
-                <a href="{{ route('profil') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 min-h-11 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
-                    <i class="fas fa-user w-5 text-center"></i><span>Profil</span>
+            {{-- Navigasi mobile: baris kedua yang bisa di-scroll, tanpa JS. --}}
+            <nav class="flex gap-1 overflow-x-auto px-4 pb-3 md:hidden" aria-label="Navigasi utama">
+                <a href="{{ route('customer.beranda') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
+                    Beranda
+                </a>
+                <a href="{{ route('customer.bookinglap') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
+                    Booking
+                </a>
+                <a href="{{ route('customer.booking.history') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
+                    Riwayat
+                </a>
+                <a href="{{ route('profil') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
+                    Profil
                 </a>
             </nav>
+        </header>
 
-            <div class="absolute bottom-0 w-64 border-t border-vault-border bg-vault-section p-4">
-                <div class="flex items-center gap-3">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama ?? 'Customer') }}&background=10C76B&color=fff" alt="" class="h-10 w-10 rounded-xl">
-                    <div class="min-w-0">
-                        <p class="truncate text-sm font-medium text-vault-text">{{ Auth::user()->nama ?? 'Customer' }}</p>
-                        <p class="text-xs text-vault-muted">Pelanggan</p>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <main class="min-w-0 flex-1">
-            <header class="sticky top-0 z-40 border-b border-vault-border bg-vault-background/95 backdrop-blur">
-                <div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
-                    <div class="flex min-w-0 items-center gap-3">
-                        <button class="flex min-h-11 min-w-11 items-center justify-center rounded-xl p-2 text-vault-muted hover:bg-vault-surface md:hidden" @click="sidebarOpen = !sidebarOpen" aria-label="Buka menu">
-                            <i class="fas fa-bars"></i>
-                        </button>
-                        <h1 class="truncate text-lg font-semibold tracking-tight text-vault-text">@yield('header', 'Area Pelanggan')</h1>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <label class="hidden min-h-11 items-center gap-2 rounded-xl border border-vault-border bg-vault-surface px-3 py-2 lg:flex">
-                            <i class="fas fa-search text-sm text-vault-faint"></i>
-                            <input type="search" placeholder="Cari..." aria-label="Cari" class="w-40 border-0 bg-transparent p-0 text-sm text-vault-text placeholder:text-vault-faint focus:outline-none focus:ring-0">
-                        </label>
-                        <x-dropdown text="{{ Auth::user()->nama ?? 'Customer' }}" position="bottom-end">
-                            <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />
-                            <x-dropdown.items separator />
-                            <x-dropdown.items>
-                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block text-sm text-rose-400">Keluar</a>
-                            </x-dropdown.items>
-                        </x-dropdown>
-                    </div>
-                </div>
-            </header>
-            <div class="px-4 py-6 sm:px-6 lg:px-8">
-                <div class="mx-auto max-w-7xl">
-                    @yield('content')
-                </div>
-            </div>
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+            @yield('content')
         </main>
+
+        <footer class="border-t border-vault-border bg-vault-section">
+            <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-vault-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+                <p>
+                    <span class="font-semibold text-vault-text">Malay Sport Centre</span>
+                    &middot; Jl. Melur Ujung No. 45, Panam, Pekanbaru &middot; Buka 24 jam
+                </p>
+                <p class="flex flex-wrap items-center gap-4">
+                    <a href="{{ route('tiket-saya') }}" class="inline-flex min-h-11 items-center text-vault-text hover:text-zeus-500">Cek Tiket Saya</a>
+                    <a href="https://wa.me/6281263333602" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 text-vault-text hover:text-zeus-500">
+                        <i class="fab fa-whatsapp"></i>
+                        0812-6333-3602
+                    </a>
+                </p>
+            </div>
+        </footer>
     </div>
 
-    <div class="fixed inset-0 z-40 bg-slate-900/40 md:hidden" x-show="sidebarOpen" x-transition.opacity x-cloak @click="sidebarOpen = false"></div>
-
-    <!-- Logout Forms -->
+    <!-- Logout Form -->
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
-        @csrf
-    </form>
-    <form id="logout-form-mobile" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
 

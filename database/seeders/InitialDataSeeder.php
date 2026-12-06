@@ -80,7 +80,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 130000,
                 'harga_dinihari' => 85000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://77sportconstruction.com/wp-content/uploads/2025/10/futsal-1-scaled.jpg',
             ],
             [
                 'nama_lapangan' => 'Lapangan Futsal 2',
@@ -90,7 +90,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 130000,
                 'harga_dinihari' => 85000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://nmifa.com/wp-content/themes/nmifa-2025/library/images/NMIFA%20Website%20Photos/02.%20About%20Us/Facilities/SSS%20Futsal%20Court/SSS_Futsal_6549.JPG',
             ],
             [
                 'nama_lapangan' => 'Lapangan Futsal 3',
@@ -100,7 +100,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 140000,
                 'harga_dinihari' => 90000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://indoor5.com/wp-content/uploads/2025/08/futsal_court_rentals_1480x895_02-1024x619.jpg',
             ],
             [
                 'nama_lapangan' => 'Court Badminton A',
@@ -110,7 +110,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 55000,
                 'harga_dinihari' => 35000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://badminton.tel/wp-content/uploads/2025/06/empty-gymnasium-with-courts.jpg',
             ],
             [
                 'nama_lapangan' => 'Court Badminton B',
@@ -120,7 +120,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 55000,
                 'harga_dinihari' => 35000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://www.gaudiumsportopia.com/images/our-infrastructure/badminton/badminton-03.jpg',
             ],
             [
                 'nama_lapangan' => 'Court Badminton C',
@@ -130,7 +130,7 @@ class InitialDataSeeder extends Seeder
                 'harga_malam' => 55000,
                 'harga_dinihari' => 35000,
                 'status' => 'tersedia',
-                'foto' => null,
+                'foto' => 'https://engagesports.ae/uploads/blogs/174124707628.png',
             ],
         ];
 

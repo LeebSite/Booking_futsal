@@ -13,11 +13,15 @@
         <x-alert title="Berhasil" :text="session('success')" color="green" class="mb-6 text-center" />
     @endif
 
-    <x-card>
+    {{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+         JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+         gagal, seluruh detail booking ikut hilang. Foto memakai
+         image_url() supaya URL absolut (foto internet) tidak rusak. --}}
+    <div class="rounded-2xl border border-vault-border bg-vault-surface">
         <div class="flex flex-col md:flex-row">
             <div class="md:w-1/2">
                 @if($pesanan->lapangan && $pesanan->lapangan->foto)
-                    <img src="{{ asset('storage/'.$pesanan->lapangan->foto) }}" alt="{{ $pesanan->lapangan->nama_lapangan }}" class="w-full h-auto object-cover">
+                    <img src="{{ image_url($pesanan->lapangan->foto) }}" alt="{{ $pesanan->lapangan->nama_lapangan }}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-auto object-cover">
                 @else
                     <div class="w-full h-64 bg-vault-background flex flex-col items-center justify-center gap-2">
                         <i class="fa-solid fa-futbol text-3xl text-vault-volt"></i>
@@ -149,6 +153,6 @@
                 </div>
             </div>
         </div>
-    </x-card>
+    </div>
 </div>
 @endsection

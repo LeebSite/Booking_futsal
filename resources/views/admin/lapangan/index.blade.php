@@ -4,7 +4,7 @@
 @section('header', 'Lapangan')
 
 @section('content')
-<div class="bg-vault-surface rounded-lg shadow-sm p-6" x-data="{ deleteOpen: false, deleteAction: '', deleteName: '' }">
+<div class="bg-vault-surface rounded-lg shadow-sm p-6">
     <div class="flex items-center justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-vault-text">Kelola Lapangan</h1>
@@ -83,7 +83,7 @@
 
             @interact('column_foto', $row)
                 @if($row->foto)
-                    <img src="{{ asset('storage/' . $row->foto) }}" alt="{{ $row->nama_lapangan }}" class="w-16 h-16 object-cover rounded-md">
+                    <img src="{{ image_url($row->foto) }}" alt="{{ $row->nama_lapangan }}" loading="lazy" referrerpolicy="no-referrer" class="w-16 h-16 object-cover rounded-md">
                 @else
                     <span class="text-xs text-vault-muted">Tidak ada foto</span>
                 @endif
@@ -95,29 +95,31 @@
                         <i class="fas fa-edit"></i>
                     </a>
                     <button type="button" title="Hapus" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-red-500 text-black hover:opacity-90"
-                        @click="deleteAction = '{{ route('lapangan.destroy', $row->id) }}'; deleteName = '{{ $row->nama_lapangan }}'; deleteOpen = true">
+                        data-delete-action="{{ route('lapangan.destroy', $row->id) }}" data-delete-name="{{ $row->nama_lapangan }}"
+                        onclick="openDeleteModal(this)">
                         <i class="fas fa-trash"></i>
                     </button>
                 </div>
             @endinteract
         </x-table>
     @else
-        <x-card class="p-8 text-center">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-8 text-center">
             <div class="w-12 h-12 bg-vault-surface rounded-lg flex items-center justify-center mx-auto mb-3">
                 <i class="fas fa-futbol text-vault-faint text-lg"></i>
             </div>
             <p class="text-xs text-vault-muted">Belum ada lapangan</p>
-        </x-card>
+        </div>
     @endif
 
-    <!-- Modal konfirmasi hapus (Alpine; menggantikan confirm() bawaan) -->
-    <div x-show="deleteOpen" x-transition.opacity x-cloak @keydown.escape.window="deleteOpen = false" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
-        <div class="bg-vault-surface rounded-lg p-6 max-w-sm mx-auto" @click.away="deleteOpen = false">
+    {{-- Modal konfirmasi hapus (vanilla JS, bukan Alpine — supaya
+         tombol hapus tetap jalan walau Alpine tidak dimuat). --}}
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
+        <div class="mx-auto max-w-sm rounded-lg border border-vault-border bg-vault-surface p-6">
             <h2 class="text-xl font-bold mb-4 text-vault-text">Hapus Lapangan</h2>
-            <p class="mb-4 text-vault-text">Apakah Anda yakin ingin menghapus lapangan <strong x-text="deleteName"></strong>? Lapangan tidak dapat dihapus jika masih memiliki booking aktif.</p>
+            <p class="mb-4 text-vault-text">Apakah Anda yakin ingin menghapus lapangan <strong id="delete-name"></strong>? Lapangan tidak dapat dihapus jika masih memiliki booking aktif.</p>
             <div class="flex justify-end gap-2">
-                <button type="button" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt" @click="deleteOpen = false">Batal</button>
-                <form :action="deleteAction" method="POST" class="inline">
+                <button type="button" class="inline-flex items-center justify-center min-h-11 rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt" onclick="closeDeleteModal()">Batal</button>
+                <form id="delete-form" action="" method="POST" class="inline">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded-lg bg-red-500 px-4 font-semibold text-black hover:opacity-90">Hapus</button>
@@ -125,5 +127,26 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function openDeleteModal(btn) {
+            document.getElementById('delete-name').textContent = btn.dataset.deleteName || '';
+            document.getElementById('delete-form').action = btn.dataset.deleteAction || '';
+            var modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeDeleteModal() {
+            var modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('delete-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeDeleteModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDeleteModal();
+        });
+    </script>
 </div>
 @endsection

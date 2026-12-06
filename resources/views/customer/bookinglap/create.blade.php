@@ -8,7 +8,10 @@
         <x-errors class="mb-4" />
     @endif
 
-    <x-card class="p-6">
+    {{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+         JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+         gagal, seluruh form booking ikut hilang. --}}
+    <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
         <form method="POST" action="{{ route('customer.booking.store') }}">
             @csrf
             <input type="hidden" name="id_lapangan" value="{{ $lapangan->id }}">
@@ -129,7 +132,7 @@
                 Booking Lapangan
             </button>
         </form>
-    </x-card>
+    </div>
 </div>
 
 <script>

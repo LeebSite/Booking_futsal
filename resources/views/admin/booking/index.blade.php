@@ -4,7 +4,10 @@
 @section('header', 'Pesanan')
 
 @section('content')
-<x-card class="p-6">
+{{-- Div biasa, bukan <x-card>: <x-card> memakai x-cloak dan butuh
+     JS TallStackUI/Alpine untuk membuka dirinya — kalau JS itu
+     gagal, seluruh daftar pesanan ikut hilang. --}}
+<div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
     <h1 class="text-2xl font-bold mb-4 text-vault-text">Daftar Pesanan Booking</h1>
 
     @if(session('success'))
@@ -167,12 +170,12 @@
             {{ $pesanan->links() }}
         </div>
     @else
-        <x-card class="p-8 text-center">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-8 text-center">
             <div class="w-12 h-12 bg-vault-surface rounded-lg flex items-center justify-center mx-auto mb-3">
                 <i class="fas fa-calendar-times text-vault-faint text-lg"></i>
             </div>
             <p class="text-xs text-vault-muted">Tidak ada pesanan yang ditemukan</p>
-        </x-card>
+        </div>
     @endif
-</x-card>
+</div>
 @endsection

@@ -116,7 +116,6 @@
                        {{ request()->is('admin/booking*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-calendar-check w-5"></i>
                         <span>Pesanan</span>
-                        <span class="ml-auto bg-red-500 text-black text-xs px-2 py-1 rounded-full">3</span>
                     </a>
 
                     <a href="/admin/laporan"
@@ -171,10 +170,9 @@
                             <i class="fas fa-search text-vault-faint text-sm"></i>
                             <input type="search" placeholder="Cari..." aria-label="Cari" class="w-40 border-0 bg-transparent p-0 text-sm text-vault-text placeholder:text-vault-faint focus:outline-none focus:ring-0">
                         </label>
-                        <button class="relative flex min-h-11 min-w-11 items-center justify-center p-2 rounded-xl hover:bg-vault-surface transition-colors duration-200">
-                            <i class="fas fa-bell text-vault-faint"></i>
-                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-black text-xs rounded-full flex items-center justify-center">3</span>
-                        </button>
+                        {{-- Tombol bel dihapus: tidak ada sistem notifikasi
+                             di aplikasi ini, jadi badge angka palsu "3"
+                             hanya menipu. --}}
                         <!-- User Dropdown (TallStackUI) -->
                         <x-dropdown text="{{ Auth::user()->nama ?? 'Admin' }}" position="bottom-end">
                             <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />

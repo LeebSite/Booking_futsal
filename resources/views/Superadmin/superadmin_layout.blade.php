@@ -101,26 +101,19 @@
                         <span class="font-medium">Kelola Pengguna</span>
                     </a>
 
-                    <a href="#"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm text-vault-muted transition-colors group">
+                    <a href="{{ route('superadmin.laporan') }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm text-vault-muted transition-colors group {{ request()->routeIs('superadmin.laporan') ? 'active' : '' }}"
+                       {{ request()->routeIs('superadmin.laporan') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-chart-bar text-lg group-hover:scale-110 transition-transform"></i>
                         <span class="font-medium">Laporan</span>
                     </a>
 
-                    <a href="#"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm text-vault-muted transition-colors group">
+                    <a href="{{ route('profil') }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm text-vault-muted transition-colors group {{ request()->routeIs('profil') ? 'active' : '' }}"
+                       {{ request()->routeIs('profil') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-cog text-lg group-hover:scale-110 transition-transform"></i>
                         <span class="font-medium">Pengaturan</span>
                     </a>
-
-                    <div class="pt-4 border-t border-vault-border mt-6">
-                        <a href="#"
-                           class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm text-vault-muted transition-colors group">
-                            <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform"></i>
-                            <span class="font-medium">Notifikasi</span>
-                            <span class="ml-auto bg-red-500 text-black text-xs px-2 py-1 rounded-full">2</span>
-                        </a>
-                    </div>
                 </div>
             </nav>
 
@@ -159,13 +152,9 @@
                             <i class="fas fa-search text-vault-faint text-sm"></i>
                             <input type="search" placeholder="Cari..." aria-label="Cari" class="w-40 border-0 bg-transparent p-0 text-sm text-vault-text placeholder:text-vault-faint focus:outline-none focus:ring-0">
                         </label>
-                        <button class="relative flex min-h-11 min-w-11 items-center justify-center p-2 rounded-lg hover:bg-primary-500/15 transition-colors duration-200">
-                            <i class="fas fa-bell text-vault-muted"></i>
-                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-black text-xs rounded-full flex items-center justify-center">2</span>
-                        </button>
-                        <button class="flex min-h-11 min-w-11 items-center justify-center p-2 rounded-lg hover:bg-primary-500/15 transition-colors duration-200">
-                            <i class="fas fa-envelope text-vault-muted"></i>
-                        </button>
+                        {{-- Menu Notifikasi dihapus: tidak ada sistem
+                             notifikasi di aplikasi ini, jadi tombol bel
+                             dan badge angka palsu "2" hanya menipu. --}}
                         <!-- User Dropdown (TallStackUI) -->
                         <x-dropdown text="{{ Auth::user()->nama ?? 'Super Admin' }}" position="bottom-end">
                             <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />

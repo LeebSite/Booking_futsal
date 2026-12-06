@@ -39,7 +39,7 @@
         @foreach($lapangan as $item)
         <div class="bg-vault-surface border border-vault-border shadow-sm rounded-lg overflow-hidden hover:shadow-md transition duration-200">
             @if($item->foto)
-                <img src="{{ asset('storage/'.$item->foto) }}" alt="{{ $item->nama_lapangan }}" class="w-full h-48 object-cover">
+                <img src="{{ image_url($item->foto) }}" alt="{{ $item->nama_lapangan }}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-48 object-cover">
             @else
                 <div class="w-full h-48 bg-vault-background flex flex-col items-center justify-center gap-2 border-b border-vault-border">
                     <i class="fa-solid fa-futbol text-3xl text-vault-volt"></i>
