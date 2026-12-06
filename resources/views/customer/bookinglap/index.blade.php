@@ -3,12 +3,12 @@
 @section('content')
 <div class="container mx-auto px-4 py-6">
     <h1 class="font-display text-2xl md:text-3xl font-black tracking-tight mb-8 text-start text-ink">Pilih Tanggal</h1>
-    <form method="GET" action="{{ route('customer.bookinglap') }}" class="flex items-start justify-left gap-3 mb-10">
-        <input type="date" name="tanggal" value="{{ request('tanggal', now()->toDateString()) }}" 
-               class="border border-gray-300 rounded-full px-4 p-2 w-full md:w-1/3 focus:ring focus:ring-zeus-500 focus:border-zeus-500 transition">
-        <button type="submit" class="bg-zeus-500 text-white p-4 rounded-full hover:bg-zeus-600 transition duration-200 flex items-start justify-center">
+    <form method="GET" action="{{ route('customer.bookinglap') }}" class="flex items-end justify-start gap-3 mb-10">
+        <x-input type="date" name="tanggal" :value="request('tanggal', now()->toDateString())" class="w-full md:w-1/3" />
+        <x-button type="submit" color="primary" class="rounded-full p-3">
             <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
+            <span class="sr-only">Cari</span>
+        </x-button>
     </form>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -25,8 +25,9 @@
                     <li>{{ $pesanan->jam }}</li>
                     @endforeach
                 </ul>
-                <a href="{{ route('customer.booking.create', [$item->id, 'tanggal' => $tanggal]) }}" 
-                   class="block mt-4 bg-zeus-500 text-white text-center px-4 py-2 rounded-full hover:bg-zeus-600 transition duration-200">Pilih Lapangan</a>
+                <x-button href="{{ route('customer.booking.create', [$item->id, 'tanggal' => $tanggal]) }}" color="primary" class="w-full mt-4 rounded-full">
+                    Pilih Lapangan
+                </x-button>
             </div>
         </div>
         @endforeach
