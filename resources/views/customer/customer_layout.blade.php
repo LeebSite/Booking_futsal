@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Customer Dashboard - Andi\'s Futsal')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
     {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
@@ -16,31 +19,31 @@
             theme: {
                 extend: {
                     colors: {
-                        cream: '#FAF6EF',
-                        ink: '#111111',
+                        cream: '#F5F7FB',
+                        ink: '#0F172A',
                         zeus: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            200: '#C7D2FE',
+                            300: '#A5B4FC',
+                            400: '#818CF8',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
                         },
                         primary: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            200: '#C7D2FE',
+                            300: '#A5B4FC',
+                            400: '#818CF8',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
                         }
                     }
                 }
@@ -50,79 +53,92 @@
     <style>
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #FAF6EF;
+            background: #F5F7FB;
             min-height: 100vh;
+            color: #0f172a;
         }
 
         .glass-effect {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .nav-link:hover {
-            transform: translateY(-1px);
-        }
-
-        .nav-link.active {
-            background: #FDE7F1;
-            border-radius: 8px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .card-hover {
-            transition: all 0.3s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
         }
     </style>
 </head>
 
-<body class="min-h-screen" x-data="{ mobileMenuOpen: false }">
+<body class="min-h-screen" x-data="{ sidebarOpen: false }">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}
     <x-toast />
     @include('components.loading-screen')
 
-    <!-- Navbar -->
-    <nav class="glass-effect shadow-lg fixed w-full top-0 z-50 border-b border-zeus-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex-shrink-0 flex items-center">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-futbol text-white text-sm"></i>
-                        </div>
-                        <a href="/" class="text-xl font-black tracking-tight text-ink">
-                            Andi's Futsal
-                        </a>
-                    </div>
+    <div class="min-h-screen md:flex">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 min-h-screen w-64 border-r border-slate-200 bg-white transition-transform duration-200 md:relative md:translate-x-0"
+               :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'">
+            <div class="border-b border-slate-100 p-6">
+                <a href="/" class="flex items-center gap-3">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                        <i class="fas fa-futbol"></i>
+                    </span>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Andi's Futsal</span>
+                </a>
+            </div>
+
+            <nav class="px-4 py-6">
+                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">MENU UTAMA</p>
+                <div class="space-y-1">
+                    <a href="/customer/beranda" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
+                        <i class="fas fa-home w-5 text-center"></i><span>Beranda</span>
+                    </a>
+                    <a href="/customer/bookinglap" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
+                        <i class="fas fa-calendar-plus w-5 text-center"></i><span>Booking</span>
+                    </a>
+                    <a href="{{ route('customer.booking.history') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
+                        <i class="fas fa-history w-5 text-center"></i><span>Riwayat</span>
+                    </a>
                 </div>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="/customer/beranda" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/beranda') ? 'active' : '' }}">
-                        <i class="fas fa-home mr-2"></i>Beranda
-                    </a>
-                    <a href="/customer/bookinglap" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/bookinglap*') ? 'active' : '' }}">
-                        <i class="fas fa-calendar-plus mr-2"></i>Booking
-                    </a>
-                    <a href="{{ route('customer.booking.history') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/riwayat*') ? 'active' : '' }}">
-                        <i class="fas fa-history mr-2"></i>Riwayat
-                    </a>
-                    <a href="{{ route('profil') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
-                        <i class="fas fa-user mr-2"></i>Profil
-                    </a>
-                    <!-- User Dropdown (TallStackUI) -->
-                    <div class="ml-4">
+                <p class="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">AKUN</p>
+                <a href="{{ route('profil') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
+                    <i class="fas fa-user w-5 text-center"></i><span>Profil</span>
+                </a>
+            </nav>
+
+            <div class="absolute bottom-0 w-64 border-t border-slate-100 bg-white p-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama ?? 'Customer') }}&background=4F46E5&color=fff" alt="" class="h-10 w-10 rounded-xl">
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-medium text-slate-900">{{ Auth::user()->nama ?? 'Customer' }}</p>
+                        <p class="text-xs text-slate-500">Pelanggan</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="min-w-0 flex-1">
+            <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+                <div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <button class="rounded-xl p-2 text-slate-600 hover:bg-slate-100 md:hidden" @click="sidebarOpen = !sidebarOpen" aria-label="Buka menu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h1 class="truncate text-lg font-semibold tracking-tight text-slate-900">@yield('header', 'Area Pelanggan')</h1>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 lg:flex">
+                            <i class="fas fa-search text-sm text-slate-400"></i>
+                            <input type="search" placeholder="Cari..." aria-label="Cari" class="w-40 border-0 bg-transparent p-0 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-0">
+                        </label>
                         <x-dropdown text="{{ Auth::user()->nama ?? 'Customer' }}" position="bottom-end">
                             <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />
                             <x-dropdown.items separator />
@@ -132,54 +148,16 @@
                         </x-dropdown>
                     </div>
                 </div>
-
-                <!-- Mobile Hamburger Menu -->
-                <div class="flex md:hidden items-center">
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-primary-700 focus:outline-none p-2 rounded-lg hover:bg-primary-100 transition-colors duration-200" aria-label="Buka menu">
-                        <i class="fas fa-bars text-xl" x-show="!mobileMenuOpen"></i>
-                        <i class="fas fa-times text-xl" x-show="mobileMenuOpen" x-cloak></i>
-                    </button>
+            </header>
+            <div class="px-4 py-6 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl">
+                    @yield('content')
                 </div>
             </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div x-show="mobileMenuOpen" x-transition x-cloak @click.away="mobileMenuOpen = false" class="md:hidden glass-effect border-t border-zeus-100">
-            <div class="px-4 py-3 space-y-1">
-                <a href="/customer/beranda" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/beranda') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-home mr-3 w-4"></i>Beranda
-                </a>
-                <a href="/customer/bookinglap" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/bookinglap*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-calendar-plus mr-3 w-4"></i>Booking
-                </a>
-                <a href="{{ route('customer.booking.history') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/riwayat*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-history mr-3 w-4"></i>Riwayat
-                </a>
-                <a href="{{ route('profil') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('profil*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-user mr-3 w-4"></i>Profil
-                </a>
-                <div class="border-t border-zeus-100 pt-3 mt-3">
-                    <div class="flex items-center px-3 py-2 text-primary-700">
-                        <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-user text-primary-600 text-xs"></i>
-                        </div>
-                        <span class="text-sm font-medium">{{ Auth::user()->nama ?? 'Customer' }}</span>
-                    </div>
-                    <button onclick="document.getElementById('logout-form-mobile').submit()"
-                            class="w-full flex items-center text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">
-                        <i class="fas fa-sign-out-alt mr-3 w-4"></i>Logout
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <div class="pt-20 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            @yield('content')
-        </div>
+        </main>
     </div>
+
+    <div class="fixed inset-0 z-40 bg-slate-900/40 md:hidden" x-show="sidebarOpen" x-transition.opacity x-cloak @click="sidebarOpen = false"></div>
 
     <!-- Logout Forms -->
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
