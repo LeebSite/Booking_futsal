@@ -4,42 +4,28 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Tema TallStackUI v2 (Andi's Futsal).
- *
- * Sumber kebenaran tema sekarang adalah config/tallstackui.php +
- * tailwind.config.js: warna utama `primary` adalah pink Zeus #EC2E7B,
- * font Inter. Token cream/ink/zeus di bawah dipertahankan hanya untuk
- * kelas-kelas lama yang masih memakainya; komponen baru memakai
- * `primary-*` / slate.
- *
- * Catatan: saat ini belum ada Blade yang memuat build Vite
- * (@vite tidak dipakai di layout manapun — layout memakai Tailwind
- * lewat CDN). File ini tetap dijaga agar build Vite tetap valid dan
- * siap dipakai kalau suatu halaman beralih ke @vite.
- *
- * cream  #FAF6EF — latar halaman
- * ink    #111111 — headline & teks utama
- * zeus   #EC2E7B — aksen pink (CTA, highlight, coretan)
- * tint   #FDE7F1 — latar pink muda
- */
+/* Shared Nexus-style theme tokens for Vite-backed pages and components. */
 :root {
-    --cream: #FAF6EF;
-    --ink: #111111;
-    --zeus-50: #FDE7F1;
-    --zeus-100: #FBD3E6;
-    --zeus-200: #F7A8CC;
-    --zeus-300: #F27AAE;
-    --zeus-400: #EF4E94;
-    --zeus-500: #EC2E7B;
-    --zeus-600: #D11F68;
-    --zeus-700: #A81650;
-    --zeus-800: #7E113D;
-    --zeus-900: #5C0D2E;
+    --page-background: #F5F7FB;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --primary-50: #EEF2FF;
+    --primary-100: #E0E7FF;
+    --primary-200: #C7D2FE;
+    --primary-300: #A5B4FC;
+    --primary-400: #818CF8;
+    --primary-500: #6366F1;
+    --primary-600: #4F46E5;
+    --primary-700: #4338CA;
+    --primary-800: #3730A3;
+    --primary-900: #312E81;
 }
 
 @layer base {
     body {
-        @apply bg-cream font-sans text-ink antialiased;
+        @apply font-sans text-ink antialiased;
+        background-color: var(--page-background);
     }
 }

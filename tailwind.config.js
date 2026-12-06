@@ -20,38 +20,31 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Palet Zeus dipertahankan sebagai skala `primary`, jadi
-                // `color="primary"` pada komponen TallStackUI merender
-                // pink #EC2E7B. `zeus`/`cream`/`ink` dipertahankan untuk
-                // kelas-kelas lama yang masih memakainya. Halaman yang
-                // memakai Tailwind lewat CDN (landing, login, register,
-                // ketiga layout) membawa token yang sama di blok
-                // `tailwind.config` inline masing-masing.
-                cream: '#FAF6EF',
-                ink: '#111111',
+                cream: '#F5F7FB',
+                ink: '#0F172A',
                 zeus: {
-                    50: '#FDE7F1',
-                    100: '#FBD3E6',
-                    200: '#F7A8CC',
-                    300: '#F27AAE',
-                    400: '#EF4E94',
-                    500: '#EC2E7B',
-                    600: '#D11F68',
-                    700: '#A81650',
-                    800: '#7E113D',
-                    900: '#5C0D2E',
+                    50: '#EEF2FF',
+                    100: '#E0E7FF',
+                    200: '#C7D2FE',
+                    300: '#A5B4FC',
+                    400: '#818CF8',
+                    500: '#6366F1',
+                    600: '#4F46E5',
+                    700: '#4338CA',
+                    800: '#3730A3',
+                    900: '#312E81',
                 },
                 primary: {
-                    50: '#FDE7F1',
-                    100: '#FBD3E6',
-                    200: '#F7A8CC',
-                    300: '#F27AAE',
-                    400: '#EF4E94',
-                    500: '#EC2E7B',
-                    600: '#D11F68',
-                    700: '#A81650',
-                    800: '#7E113D',
-                    900: '#5C0D2E',
+                    50: '#EEF2FF',
+                    100: '#E0E7FF',
+                    200: '#C7D2FE',
+                    300: '#A5B4FC',
+                    400: '#818CF8',
+                    500: '#6366F1',
+                    600: '#4F46E5',
+                    700: '#4338CA',
+                    800: '#3730A3',
+                    900: '#312E81',
                 },
             },
             fontFamily: {
@@ -60,8 +53,8 @@ export default {
                 body: ['Inter', ...defaultTheme.fontFamily.sans],
             },
             boxShadow: {
-                card: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-                'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                card: '0 2px 8px rgba(15, 23, 42, 0.04)',
+                'card-hover': '0 8px 20px rgba(15, 23, 42, 0.08)',
             },
             animation: {
                 'fade-in': 'fadeIn 0.6s ease-out',

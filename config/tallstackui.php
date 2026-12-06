@@ -13,10 +13,10 @@
 | sekali lagi dan bandingkan — kalau paket membawa kunci baru, gabungkan
 | ke file ini tanpa mengubah pilihan tema di bawah.
 |
-| Tema: warna utama ("primary") adalah pink Zeus #EC2E7B. Skala warna
+| Tema: warna utama ("primary") adalah indigo #4F46E5. Skala warna
 | `primary` didefinisikan di tailwind.config.js (dan di blok
 | `tailwind.config` inline pada halaman yang memakai Tailwind lewat CDN),
-| jadi `color="primary"` pada komponen TallStackUI merender pink tersebut.
+| jadi `color="primary"` pada komponen TallStackUI merender indigo tersebut.
 | Font: Inter (fontFamily.sans di tailwind.config.js).
 |
 | Tidak ada prefix komponen: komponen dipakai apa adanya (`<x-button />`,
@@ -54,7 +54,7 @@ return [
     | Default komponen
     |--------------------------------------------------------------------------
     |
-    | Warna default tiap komponen. 'primary' menunjuk ke skala pink Zeus
+    | Warna default tiap komponen. 'primary' menunjuk ke skala indigo
     | di tailwind.config.js. Atribut inline pada komponen selalu menang
     | atas nilai di sini.
     |
