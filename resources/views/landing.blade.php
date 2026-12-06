@@ -27,7 +27,7 @@
         .scribble {
             position: relative;
             display: inline-block;
-            color: #C6FF00;
+            color: #10C76B;
             white-space: nowrap;
         }
 
@@ -38,7 +38,7 @@
             right: -2%;
             bottom: -0.08em;
             height: 0.18em;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 2, 80 11, 120 6 S 180 3, 198 8' fill='none' stroke='%23C6FF00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 2, 80 11, 120 6 S 180 3, 198 8' fill='none' stroke='%2310C76B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-size: 100% 100%;
         }

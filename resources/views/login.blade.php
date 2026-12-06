@@ -20,13 +20,13 @@
 
     <style>
         body { font-family: 'Aspekta', 'Inter', system-ui, sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #14181D 0%, #0B0E11 55%, #0A0C0E 100%); }
+        .gradient-bg { background: linear-gradient(135deg, #0A2622 0%, #060A0A 72%, #191C1A 100%); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
     </style>
 </head>
-<body class="min-h-screen bg-vault-background font-body text-vault-text overflow-hidden">
+<body class="min-h-screen bg-vault-background font-body text-vault-text">
     {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
          flash 'toast' atau pemanggilan window.$toast. Flash biasa
          tetap memakai <x-alert /> di masing-masing view. --}}
@@ -49,7 +49,7 @@
             <div class="relative z-10 flex flex-col justify-center items-center h-full p-8 text-white text-center">
                 <!-- Logo -->
                 <div class="mb-8">
-                    <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mx-auto mb-3 shadow-2xl">
+                    <div class="w-16 h-16 bg-primary-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center mx-auto mb-3 border border-primary-500/30">
                         <i class="fas fa-futbol text-white text-2xl"></i>
                     </div>
                     <h1 class="text-3xl font-black mb-2 text-shadow">
@@ -123,7 +123,7 @@
 
             <!-- Login Card -->
             <div class="w-full max-w-md relative z-10">
-                <x-card class="p-8 animate-fade-in bg-vault-surface border border-vault-border">
+                <div class="w-full rounded-lg border border-vault-border bg-vault-surface p-8 animate-fade-in shadow-md">
                     <!-- Header -->
                     <div class="text-center mb-5">
                         <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg lg:hidden">
@@ -173,7 +173,7 @@
                     <!-- Google Login Button -->
                     <button
                         type="button"
-                        class="w-full bg-white border border-slate-300 text-slate-700 font-medium py-2 px-4 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
+                        class="w-full bg-vault-surface border border-vault-border text-vault-text font-medium py-2 px-4 rounded-lg hover:bg-primary-900/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-vault-background transform hover:scale-[1.02] transition-all duration-200 shadow-sm text-xs flex items-center justify-center mb-4"
                     >
                         <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -191,7 +191,7 @@
                             Buat Akun Baru
                         </a>
                     </div>
-                </x-card>
+                </div>
             </div>
         </div>
     </div>

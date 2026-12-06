@@ -13,10 +13,10 @@
 | sekali lagi dan bandingkan — kalau paket membawa kunci baru, gabungkan
 | ke file ini tanpa mengubah pilihan tema di bawah.
 |
-| Tema: warna utama ("primary") adalah volt #C6FF00. Skala warna
+| Tema: warna utama ("primary") adalah hijau #10C76B. Skala warna
 | `primary` didefinisikan di tailwind.config.js (dan di blok
 | `tailwind.config` inline pada halaman yang memakai Tailwind lewat CDN),
-| jadi `color="primary"` pada komponen TallStackUI merender volt tersebut.
+| jadi `color="primary"` pada komponen TallStackUI merender hijau tersebut.
 | Font: Aspekta (fontFamily.sans di tailwind.config.js).
 |
 | Tidak ada prefix komponen: komponen dipakai apa adanya (`<x-button />`,
@@ -54,7 +54,7 @@ return [
     | Default komponen
     |--------------------------------------------------------------------------
     |
-    | Warna default tiap komponen. 'primary' menunjuk ke skala volt
+    | Warna default tiap komponen. 'primary' menunjuk ke skala hijau
     | di tailwind.config.js. Atribut inline pada komponen selalu menang
     | atas nilai di sini.
     |
