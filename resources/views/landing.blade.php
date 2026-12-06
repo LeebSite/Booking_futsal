@@ -136,6 +136,10 @@
     </style>
 </head>
 <body class="min-h-screen bg-cream font-body text-ink">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar" x-data="{ mobileMenuOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -88,6 +88,10 @@
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-cream via-white to-cream font-body overflow-hidden">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     <!-- Main Container -->
     <div class="min-h-screen flex">
         <!-- Left Side - Brand & Info (Hidden on mobile) -->

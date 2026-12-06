@@ -101,6 +101,10 @@
     </style>
 </head>
 <body class="bg-gray-50" x-data="{ sidebarOpen: false }">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     @include('components.loading-screen')
 
     <div class="min-h-screen flex">
