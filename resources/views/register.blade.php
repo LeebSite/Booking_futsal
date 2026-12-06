@@ -13,17 +13,31 @@
             theme: {
                 extend: {
                     colors: {
+                        cream: '#FAF6EF',
+                        ink: '#111111',
+                        zeus: {
+                            50: '#FDE7F1',
+                            100: '#FBD3E6',
+                            200: '#F7A8CC',
+                            300: '#F27AAE',
+                            400: '#EF4E94',
+                            500: '#EC2E7B',
+                            600: '#D11F68',
+                            700: '#A81650',
+                            800: '#7E113D',
+                            900: '#5C0D2E',
+                        },
                         primary: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                            50: '#FDE7F1',
+                            100: '#FBD3E6',
+                            200: '#F7A8CC',
+                            300: '#F27AAE',
+                            400: '#EF4E94',
+                            500: '#EC2E7B',
+                            600: '#D11F68',
+                            700: '#A81650',
+                            800: '#7E113D',
+                            900: '#5C0D2E',
                         }
                     },
                     fontFamily: {
@@ -64,7 +78,7 @@
 
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%); }
+        .gradient-bg { background: linear-gradient(135deg, #EC2E7B 0%, #A81650 55%, #111111 100%); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
@@ -74,7 +88,7 @@
             width: 6px;
         }
         .scrollbar-thumb-primary-300::-webkit-scrollbar-thumb {
-            background-color: #86efac;
+            background-color: #F27AAE;
             border-radius: 3px;
         }
         .scrollbar-track-slate-100::-webkit-scrollbar-track {
@@ -82,7 +96,7 @@
             border-radius: 3px;
         }
         .scrollbar-thumb-primary-300::-webkit-scrollbar-thumb:hover {
-            background-color: #4ade80;
+            background-color: #EF4E94;
         }
 
         /* Mobile optimizations */
@@ -94,7 +108,7 @@
     </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 font-body overflow-hidden">
+<body class="min-h-screen bg-gradient-to-br from-cream via-white to-cream font-body overflow-hidden">
     <!-- Main Container -->
     <div class="min-h-screen flex">
         <!-- Left Side - Brand & Info (Hidden on mobile) -->
@@ -211,7 +225,7 @@
                                 <i class="fas fa-user text-gray-400 text-sm"></i>
                             </div>
                             <input type="text" id="nama" name="nama" value="{{ old('nama') }}"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('nama') border-red-500 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5 @error('nama') border-red-500 bg-red-50 @enderror"
                                 placeholder="Masukkan nama lengkap Anda">
                         </div>
                         @error('nama')
@@ -229,7 +243,7 @@
                                 <i class="fas fa-at text-gray-400 text-sm"></i>
                             </div>
                             <input type="text" id="username" name="username" value="{{ old('username') }}"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('username') border-red-500 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5 @error('username') border-red-500 bg-red-50 @enderror"
                                 placeholder="Pilih username">
                         </div>
                         @error('username')
@@ -247,7 +261,7 @@
                                 <i class="fas fa-envelope text-gray-400 text-sm"></i>
                             </div>
                             <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('email') border-red-500 bg-red-50 @enderror"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5 @error('email') border-red-500 bg-red-50 @enderror"
                                 placeholder="Masukkan email Anda">
                         </div>
                         @error('email')
@@ -267,7 +281,7 @@
                                     <i class="fas fa-phone text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp') }}"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('no_hp') border-red-500 bg-red-50 @enderror"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5 @error('no_hp') border-red-500 bg-red-50 @enderror"
                                     placeholder="Nomor telepon">
                             </div>
                             @error('no_hp')
@@ -285,7 +299,7 @@
                                     <i class="fas fa-calendar text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5 @error('tanggal_lahir') border-red-500 bg-red-50 @enderror">
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5 @error('tanggal_lahir') border-red-500 bg-red-50 @enderror">
                             </div>
                             @error('tanggal_lahir')
                                 <p class="mt-2 text-xs text-red-600 flex items-center">
@@ -305,7 +319,7 @@
                                     <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="password" id="password" name="password"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 pe-10 p-2.5 @error('password') border-red-500 bg-red-50 @enderror"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 pe-10 p-2.5 @error('password') border-red-500 bg-red-50 @enderror"
                                     placeholder="Kata sandi">
                                 <button type="button" id="togglePassword" class="absolute inset-y-0 end-0 flex items-center pe-3" aria-label="Tampilkan kata sandi">
                                     <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200 text-sm"></i>
@@ -326,7 +340,7 @@
                                     <i class="fas fa-lock text-gray-400 text-sm"></i>
                                 </div>
                                 <input type="password" id="password_confirmation" name="password_confirmation"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5"
                                     placeholder="Konfirmasi">
                             </div>
                         </div>
@@ -334,7 +348,7 @@
 
                     <!-- Submit Button -->
                     <button type="submit"
-                        class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                        class="w-full text-white bg-zeus-500 hover:bg-zeus-600 focus:ring-4 focus:outline-none focus:ring-zeus-200 font-semibold rounded-full text-sm px-5 py-2.5 text-center">
                         <i class="fas fa-user-plus mr-1.5 text-xs"></i>
                         Buat Akun
                     </button>
@@ -492,11 +506,11 @@
         function updatePasswordMatchUI(match) {
             const confirmField = document.querySelector('#password_confirmation');
             if (match && confirmField.value.length > 0) {
-                confirmField.classList.add('border-green-300', 'bg-green-50');
+                confirmField.classList.add('border-zeus-300', 'bg-zeus-50');
                 confirmField.classList.remove('border-red-300', 'bg-red-50');
             } else if (confirmField.value.length > 0) {
                 confirmField.classList.add('border-red-300', 'bg-red-50');
-                confirmField.classList.remove('border-green-300', 'bg-green-50');
+                confirmField.classList.remove('border-zeus-300', 'bg-zeus-50');
             }
         }
 
@@ -548,7 +562,7 @@
             }
 
             .has-value {
-                background: rgba(34, 197, 94, 0.05);
+                background: rgba(236, 46, 123, 0.05);
             }
 
             .floating-delayed-2 {

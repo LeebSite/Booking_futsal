@@ -13,17 +13,31 @@
             theme: {
                 extend: {
                     colors: {
+                        cream: '#FAF6EF',
+                        ink: '#111111',
+                        zeus: {
+                            50: '#FDE7F1',
+                            100: '#FBD3E6',
+                            200: '#F7A8CC',
+                            300: '#F27AAE',
+                            400: '#EF4E94',
+                            500: '#EC2E7B',
+                            600: '#D11F68',
+                            700: '#A81650',
+                            800: '#7E113D',
+                            900: '#5C0D2E',
+                        },
                         primary: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                            50: '#FDE7F1',
+                            100: '#FBD3E6',
+                            200: '#F7A8CC',
+                            300: '#F27AAE',
+                            400: '#EF4E94',
+                            500: '#EC2E7B',
+                            600: '#D11F68',
+                            700: '#A81650',
+                            800: '#7E113D',
+                            900: '#5C0D2E',
                         }
                     },
                     fontFamily: {
@@ -64,13 +78,13 @@
 
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%); }
+        .gradient-bg { background: linear-gradient(135deg, #EC2E7B 0%, #A81650 55%, #111111 100%); }
         .floating { animation: float 6s ease-in-out infinite; }
         .floating-delayed { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
         .floating-delayed-2 { animation: float 6s ease-in-out infinite; animation-delay: -1.5s; }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 font-body overflow-hidden">
+<body class="min-h-screen bg-gradient-to-br from-cream via-white to-cream font-body overflow-hidden">
     <!-- Main Container -->
     <div class="min-h-screen flex">
         <!-- Left Side - Brand & Info (Hidden on mobile) -->
@@ -175,7 +189,7 @@
 
                 <!-- Success Message -->
                 @if (session('success'))
-                <div id="alert-login-success" class="flex items-center p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50 animate-slide-up" role="alert">
+                <div id="alert-login-success" class="flex items-center p-4 mb-4 text-sm text-zeus-700 rounded-lg bg-zeus-50 animate-slide-up" role="alert">
                     <svg class="shrink-0 w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"/>
                     </svg>
@@ -183,7 +197,7 @@
                     <div>
                         <span class="font-medium">{{ session('success') }}</span>
                     </div>
-                    <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-green-50 text-green-500 rounded-lg focus:ring-2 focus:ring-green-400 p-1.5 hover:bg-green-200 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#alert-login-success" aria-label="Close">
+                    <button type="button" class="ms-auto -mx-1.5 -my-1.5 bg-zeus-50 text-zeus-600 rounded-lg focus:ring-2 focus:ring-zeus-300 p-1.5 hover:bg-zeus-100 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#alert-login-success" aria-label="Close">
                         <span class="sr-only">Tutup</span>
                         <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
@@ -204,7 +218,7 @@
                                 <i class="fas fa-user text-gray-400 text-sm"></i>
                             </div>
                             <input id="username" name="username" type="text" value="{{ old('username') }}" required
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 p-2.5"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 p-2.5"
                                 placeholder="Masukkan username Anda">
                         </div>
                     </div>
@@ -217,7 +231,7 @@
                                 <i class="fas fa-lock text-gray-400 text-sm"></i>
                             </div>
                             <input id="password" name="password" type="password" required
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full ps-10 pe-10 p-2.5"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-zeus-500 focus:border-zeus-500 block w-full ps-10 pe-10 p-2.5"
                                 placeholder="Masukkan kata sandi Anda">
                             <button type="button" id="togglePassword" class="absolute inset-y-0 end-0 flex items-center pe-3" aria-label="Tampilkan kata sandi">
                                 <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200 text-sm"></i>
@@ -246,7 +260,7 @@
 
                     <!-- Submit Button -->
                     <button type="submit"
-                        class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                        class="w-full text-white bg-zeus-500 hover:bg-zeus-600 focus:ring-4 focus:outline-none focus:ring-zeus-200 font-semibold rounded-full text-sm px-5 py-2.5 text-center">
                         <i class="fas fa-sign-in-alt mr-1.5 text-xs"></i>
                         Masuk
                     </button>
@@ -409,7 +423,7 @@
             }
 
             .has-value {
-                background: rgba(34, 197, 94, 0.05);
+                background: rgba(236, 46, 123, 0.05);
             }
 
             .floating-delayed-2 {
