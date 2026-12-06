@@ -18,11 +18,11 @@
                             200: '#bbf7d0',
                             300: '#86efac',
                             400: '#4ade80',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
                         }
                     }
                 }
@@ -43,11 +43,11 @@
             transition: all 0.2s ease;
         }
         .sidebar-item:hover {
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
+            background: rgba(22, 163, 74, 0.1);
+            color: #16a34a;
         }
         .sidebar-item.active {
-            background: #10b981;
+            background: #16a34a;
             color: white;
         }
         .card-shadow {
@@ -122,7 +122,8 @@
                 <div class="space-y-1">
                     <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">HOME</p>
                     <a href="/admin/beranda"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/beranda') ? 'active' : '' }}">
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/beranda') ? 'active' : '' }}"
+                       {{ request()->is('admin/beranda') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-home w-5"></i>
                         <span>Dashboard</span>
                     </a>
@@ -131,20 +132,23 @@
                 <div class="space-y-1 mt-8">
                     <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">UTILITIES</p>
                     <a href="/admin/lapangan"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/lapangan*') ? 'active' : '' }}">
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/lapangan*') ? 'active' : '' }}"
+                       {{ request()->is('admin/lapangan*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-map-marked-alt w-5"></i>
                         <span>Lapangan</span>
                     </a>
 
                     <a href="/admin/booking"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/booking*') ? 'active' : '' }}">
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/booking*') ? 'active' : '' }}"
+                       {{ request()->is('admin/booking*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-calendar-check w-5"></i>
                         <span>Pesanan</span>
                         <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
                     </a>
 
                     <a href="/admin/laporan"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/laporan*') ? 'active' : '' }}">
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/laporan*') ? 'active' : '' }}"
+                       {{ request()->is('admin/laporan*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-chart-line w-5"></i>
                         <span>Laporan</span>
                     </a>
@@ -163,7 +167,7 @@
             <!-- Profile Section -->
             <div class="absolute bottom-0 w-64 border-t border-gray-100 bg-white">
                 <div class="flex items-center p-4 space-x-3">
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=22c55e&color=fff" class="w-10 h-10 rounded-lg">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=16a34a&color=fff" class="w-10 h-10 rounded-lg">
                     <div class="flex-1">
                         <p class="text-sm font-medium text-gray-900">{{ Auth::user()->nama ?? 'Admin' }}</p>
                         <p class="text-xs text-gray-500">Administrator</p>
@@ -197,8 +201,28 @@
                             <i class="fas fa-bell text-gray-400"></i>
                             <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
                         </button>
-                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-user text-white text-sm"></i>
+                        <!-- User Dropdown (Flowbite) -->
+                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-green-300">
+                            <span class="sr-only">Buka menu pengguna</span>
+                            <img class="w-8 h-8 rounded-full" src="https://ui-avatars.com/api/?name=Admin&background=16a34a&color=fff" alt="Avatar pengguna">
+                            <span class="hidden lg:block ms-2 text-sm font-medium text-gray-900">{{ Auth::user()->nama ?? 'Admin' }}</span>
+                            <svg class="w-2.5 h-2.5 ms-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                            </svg>
+                        </button>
+                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
+                            <div class="px-4 py-3 text-sm text-gray-900">
+                                <div>{{ Auth::user()->nama ?? 'Admin' }}</div>
+                                <div class="font-medium truncate">Administrator</div>
+                            </div>
+                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
+                                <li>
+                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
+                                </li>
+                            </ul>
+                            <div class="py-2">
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -220,6 +244,9 @@
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
+
+    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
 
     <!-- JavaScript -->
     <script>

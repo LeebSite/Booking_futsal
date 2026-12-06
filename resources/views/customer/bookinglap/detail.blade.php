@@ -2,15 +2,15 @@
 
 @section('content')
 <div class="container mx-auto p-5">
-    <a href="{{ route('customer.bookinglap') }}" class="items-center text-indigo-600 mb-5 border border-indigo-600 rounded px-2 py-2 hover:bg-indigo-600 hover:text-white transition duration-200">
+    <a href="{{ route('customer.bookinglap') }}" class="items-center text-zeus-600 mb-5 border border-zeus-300 rounded-full px-3 py-2 hover:bg-zeus-500 hover:text-white transition duration-200">
         <i class="fa-solid fa-angle-left h-6 w-6 mr-2 "></i>
         <span class="font-bold">Kembali</span>
     </a>
 
-    <h1 class="text-2xl font-bold mt-3 mb-6 text-center">Detail Booking</h1>
+    <h1 class="font-display text-2xl font-black tracking-tight text-ink mt-3 mb-6 text-center">Detail Booking</h1>
 
     @if(session('success'))
-        <div class="bg-green-500 text-white p-4 rounded mb-6 text-center">
+        <div class="bg-zeus-500 text-white p-4 rounded-full mb-6 text-center">
             {{ session('success') }}
         </div>
     @endif
@@ -30,7 +30,7 @@
                 <p class="text-gray-700 mb-2"><strong>Jumlah Jam:</strong> {{ $pesanan->jumlah_jam }} Jam</p>
                 <p class="text-gray-700 mb-2"><strong>Jam:</strong> {{ implode(', ', explode(',', $pesanan->jam)) }} WIB</p>
                 <p class="text-gray-700 mb-4"><strong>Total Bayar:</strong> Rp{{ number_format($pesanan->total_biaya, 0, ',', '.') }},00</p>
-                <p class="text-yellow-500 font-bold">Status Transaksi: {{ $pesanan->status }}</p>
+                <p><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $pesanan->status === 'accepted' ? 'bg-zeus-50 text-zeus-700' : (($pesanan->status === 'rejected' || $pesanan->status === 'cancelled') ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700') }}">Status Transaksi: {{ $pesanan->status }}</span></p>
 
                 {{-- Bukti pembayaran: upload hanya untuk pesanan pending,
                      sesuai validasi uploadPaymentProof(); kalau sudah ada
@@ -39,7 +39,7 @@
                     @if($pesanan->bukti_pembayaran)
                         <p class="text-gray-700 mb-2">
                             <strong>Bukti Pembayaran:</strong>
-                            <a href="{{ route('customer.booking.payment-proof', $pesanan->id) }}" class="text-indigo-600 hover:underline">Lihat Bukti Pembayaran</a>
+                            <a href="{{ route('customer.booking.payment-proof', $pesanan->id) }}" class="text-zeus-600 hover:underline">Lihat Bukti Pembayaran</a>
                         </p>
                     @endif
 
@@ -56,7 +56,7 @@
                             @if($errors->has('error'))
                                 <p class="text-red-500 text-sm mb-2">{{ $errors->first('error') }}</p>
                             @endif
-                            <button type="submit" class="bg-indigo-500 text-white py-2 px-4 rounded hover:bg-indigo-600">Upload Bukti</button>
+                            <button type="submit" class="bg-zeus-500 text-white py-2 px-4 rounded-full hover:bg-zeus-600">Upload Bukti</button>
                             <p class="text-sm text-gray-500 mt-1">Format JPEG/PNG/JPG, maksimal 2 MB.</p>
                         </form>
                     @endif

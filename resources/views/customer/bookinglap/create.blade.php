@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mx-auto p-5">
-    <h1 class="text-2xl font-bold mb-5">Booking Lapangan</h1>
+    <h1 class="font-display text-2xl font-black tracking-tight text-ink mb-5">Booking Lapangan</h1>
 
         @if ($errors->any())
             <div class="bg-red-500 text-white p-4 rounded mb-4">
@@ -19,42 +19,42 @@
         
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Nama Lapangan:</label>
-            <input type="text" value="{{ $lapangan->nama_lapangan }}" readonly class="border rounded w-full p-2 bg-gray-100">
+            <input type="text" value="{{ $lapangan->nama_lapangan }}" readonly class="border rounded-xl w-full p-2 bg-gray-100">
         </div>
         
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Harga/Jam:</label>
-            <input type="text" value="Rp{{ number_format($lapangan->harga_per_jam, 0, ',', '.') }}" readonly class="border rounded w-full p-2 bg-gray-100">
+            <input type="text" value="Rp{{ number_format($lapangan->harga_per_jam, 0, ',', '.') }}" readonly class="border rounded-xl w-full p-2 bg-gray-100">
         </div>
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Nama Lengkap:</label>
-            <input type="text" name="nama_lengkap" required class="border rounded w-full p-2" placeholder="Isi nama lengkap">
+            <input type="text" name="nama_lengkap" required class="border rounded-xl w-full p-2 focus:border-zeus-500 focus:ring-2 focus:ring-zeus-200 focus:outline-none" placeholder="Isi nama lengkap">
         </div>
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Alamat:</label>
-            <textarea name="alamat" required class="border rounded w-full p-2" placeholder=" Isi alamat rumah dengan lengkap"></textarea>
+            <textarea name="alamat" required class="border rounded-xl w-full p-2 focus:border-zeus-500 focus:ring-2 focus:ring-zeus-200 focus:outline-none" placeholder=" Isi alamat rumah dengan lengkap"></textarea>
         </div>
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">No. Telepon:</label>
-            <input type="text" name="no_telepon" required class="border rounded w-full p-2" placeholder="Isi nomor telepon yang bisa dihubungi">
+            <input type="text" name="no_telepon" required class="border rounded-xl w-full p-2 focus:border-zeus-500 focus:ring-2 focus:ring-zeus-200 focus:outline-none" placeholder="Isi nomor telepon yang bisa dihubungi">
         </div>
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Tanggal:</label>
-            <input type="date" name="tanggal" value="{{ $tanggalDipilih }}" class="border rounded w-full p-2" onchange="location.href='?tanggal=' + this.value">
+            <input type="date" name="tanggal" value="{{ $tanggalDipilih }}" class="border rounded-xl w-full p-2 focus:border-zeus-500 focus:ring-2 focus:ring-zeus-200 focus:outline-none" onchange="location.href='?tanggal=' + this.value">
         </div>        
 
         <div class="mb-4">
             <label class="block text-gray-700 mb-2">Jam:</label>
-            <input type="text" id="selected-jam" readonly class="border rounded w-full p-2 bg-gray-100 mb-3" placeholder="Jam yang dipilih" />
+            <input type="text" id="selected-jam" readonly class="border rounded-xl w-full p-2 bg-gray-100 mb-3" placeholder="Jam yang dipilih" />
             <div class="grid grid-cols-4 gap-2 mb-3">
                 @foreach ($jamTersedia as $jam)
                     <label class="cursor-pointer">
                         <input type="checkbox" name="jam[]" value="{{ $jam }}" class="jam-checkbox hidden" {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'checked' : '' }}>
-                        <span class="jam-label px-4 py-2 border rounded block text-center hover:bg-green-200 {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'bg-green-300' : 'bg-white' }}">
+                        <span class="jam-label px-4 py-2 border rounded block text-center hover:bg-zeus-100 {{ is_array(old('jam', [])) && in_array($jam, old('jam', [])) ? 'bg-zeus-500 text-white' : 'bg-white' }}">
                             {{ $jam }}
                         </span>
                     </label>
@@ -63,7 +63,7 @@
             <p class="text-sm text-gray-500">Pilih satu jam atau beberapa jam berurutan (maksimal 8 jam).</p>
         </div>
 
-        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition">Booking Lapangan</button>
+        <button type="submit" class="bg-zeus-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-zeus-600 transition">Booking Lapangan</button>
     </form>
 </div>
 
@@ -80,7 +80,8 @@
         document.querySelectorAll('.jam-checkbox').forEach(function (checkbox) {
             const label = checkbox.closest('label').querySelector('.jam-label');
             if (label) {
-                label.classList.toggle('bg-green-300', checkbox.checked);
+                label.classList.toggle('bg-zeus-500', checkbox.checked);
+                label.classList.toggle('text-white', checkbox.checked);
                 label.classList.toggle('bg-white', !checkbox.checked);
             }
         });
