@@ -66,7 +66,10 @@ class BookingTest extends TestCase
 
     private function createPesanan(Pengguna $user, Lapangan $lapangan, string $tanggal, string $jam, string $status = Pesanan::STATUS_PENDING): Pesanan
     {
-        $pesanan = Pesanan::create([
+        // `id_pengguna`, `total_biaya`, dan `status` tidak fillable:
+        // bangun model TANPA insert dulu, isi semua kolom server,
+        // baru save sekali — `total_biaya` NOT NULL tanpa default.
+        $pesanan = new Pesanan([
             'id_lapangan' => $lapangan->id,
             'nama_lengkap' => 'John Doe',
             'alamat' => 'Jl. Contoh No. 123 Pekanbaru',
@@ -75,7 +78,6 @@ class BookingTest extends TestCase
             'jam' => $jam,
             'jumlah_jam' => count(explode(', ', $jam)),
         ]);
-        // `id_pengguna`, `total_biaya`, dan `status` tidak fillable.
         $pesanan->id_pengguna = $user->id;
         $pesanan->total_biaya = $lapangan->totalUntukJam(explode(', ', $jam));
         $pesanan->status = $status;

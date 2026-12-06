@@ -52,8 +52,14 @@ class BookingService
             // menghitung baris pesanan pada tanggal itu.
             $kodeBooking = $this->generateKodeBooking($data['tanggal']);
 
-            // Buat pesanan
-            $pesanan = Pesanan::create([
+            // Buat pesanan. `id_pengguna`, `total_biaya`, `status`,
+            // `kode_booking`, `jumlah_dp`, `sisa_bayar`, dan
+            // `status_pembayaran` tidak lagi fillable: bangun model
+            // TANPA insert dulu, isi semua kolom server, baru save
+            // sekali — `total_biaya` NOT NULL tanpa default, jadi
+            // `Pesanan::create()` tanpa kolom itu gagal di INSERT
+            // pertama (SQLSTATE 1364) sebelum assignment tercapai.
+            $pesanan = new Pesanan([
                 'id_lapangan' => $lapangan->id,
                 'nama_lengkap' => $data['nama_lengkap'],
                 'alamat' => $data['alamat'],
@@ -65,10 +71,6 @@ class BookingService
                 'jenis_pembayaran' => $jenisPembayaran,
                 'metode_pembayaran' => $data['metode_pembayaran'] ?? null,
             ]);
-
-            // `id_pengguna`, `total_biaya`, `status`, `kode_booking`,
-            // `jumlah_dp`, `sisa_bayar`, dan `status_pembayaran` tidak
-            // lagi fillable: isi eksplisit setelah create.
             $pesanan->id_pengguna = $userId;
             $pesanan->total_biaya = $totalBiaya;
             $pesanan->status = Pesanan::STATUS_PENDING;

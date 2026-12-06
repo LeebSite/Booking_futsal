@@ -213,7 +213,12 @@ class InitialDataSeeder extends Seeder
                 // Kode booking dibuat SEBELUM insert (lihat BookingService).
                 $kodeBooking = app(\App\Services\BookingService::class)->generateKodeBooking($tanggal);
 
-                $pesanan = Pesanan::create([
+                // Kolom yang ditentukan server (tidak fillable):
+                // bangun model TANPA insert dulu, isi semua kolom
+                // server, baru save sekali — `total_biaya` NOT NULL
+                // tanpa default, jadi `Pesanan::create()` tanpa kolom
+                // itu gagal di INSERT pertama (SQLSTATE 1364).
+                $pesanan = new Pesanan([
                     'id_lapangan' => $lapangan->id,
                     'nama_lengkap' => 'Member Rutin MSC',
                     'alamat' => 'Jl. Melur Ujung No. 45, Pekanbaru',
@@ -225,8 +230,6 @@ class InitialDataSeeder extends Seeder
                     'metode_pembayaran' => 'transfer_bca',
                     'catatan' => 'Jadwal member rutin mingguan',
                 ]);
-
-                // Kolom yang ditentukan server (tidak fillable).
                 $pesanan->id_pengguna = $customer->id;
                 $pesanan->total_biaya = $total;
                 $pesanan->status = Pesanan::STATUS_ACCEPTED;
