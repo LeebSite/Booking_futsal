@@ -36,7 +36,7 @@ class Pesanan extends Model
     // mass assignment.
 
     protected $casts = [
-        'tanggal' => 'date',
+        'tanggal' => 'date:Y-m-d',
         'total_biaya' => 'integer',
         'jumlah_jam' => 'integer',
         'jumlah_dp' => 'integer',
