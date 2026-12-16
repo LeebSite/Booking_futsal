@@ -10,14 +10,22 @@ class AddSuperadminRole extends Migration
     public function up()
     {
         Schema::table('pengguna', function (Blueprint $table) {
-            DB::statement("ALTER TABLE pengguna MODIFY role ENUM('superadmin', 'admin', 'customer') NOT NULL DEFAULT 'customer'");
+            if (DB::getDriverName() === 'mysql') {
+                DB::statement("ALTER TABLE pengguna MODIFY role ENUM('superadmin', 'admin', 'customer') NOT NULL DEFAULT 'customer'");
+            } else {
+                $table->string('role')->default('customer')->change();
+            }
         });
     }
 
     public function down()
     {
         Schema::table('pengguna', function (Blueprint $table) {
-            DB::statement("ALTER TABLE pengguna MODIFY role ENUM('admin', 'customer') NOT NULL DEFAULT 'customer'");
+            if (DB::getDriverName() === 'mysql') {
+
+                DB::statement("ALTER TABLE pengguna MODIFY role ENUM('admin', 'customer') NOT NULL DEFAULT 'customer'");
+
+            }
         });
     }
 }

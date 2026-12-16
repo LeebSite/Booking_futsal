@@ -1,254 +1,133 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Customer Dashboard - Andi\'s Futsal')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>@yield('title', 'Dasbor Pelanggan - Malay Sport Centre')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF6EF',
-                        ink: '#111111',
-                        zeus: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        },
-                        primary: {
-                            50: '#FDE7F1',
-                            100: '#FBD3E6',
-                            200: '#F7A8CC',
-                            300: '#F27AAE',
-                            400: '#EF4E94',
-                            500: '#EC2E7B',
-                            600: '#D11F68',
-                            700: '#A81650',
-                            800: '#7E113D',
-                            900: '#5C0D2E',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
+    <tallstackui:script />
+    @livewireStyles
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #FAF6EF;
+            font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
+            background: #060A0A;
             min-height: 100vh;
-        }
-
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .nav-link:hover {
-            transform: translateY(-1px);
-        }
-
-        .nav-link.active {
-            background: #FDE7F1;
-            border-radius: 8px;
+            color: #D8E3DD;
         }
 
         .card-hover {
-            transition: all 0.3s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
     </style>
 </head>
 
-<body class="min-h-screen">
+<body class="min-h-screen bg-vault-background text-vault-text">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     @include('components.loading-screen')
 
-    <!-- Navbar -->
-    <nav class="glass-effect shadow-lg fixed w-full top-0 z-50 border-b border-zeus-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex-shrink-0 flex items-center">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-futbol text-white text-sm"></i>
-                        </div>
-                        <a href="/" class="text-xl font-black tracking-tight text-ink">
-                            Andi's Futsal
-                        </a>
-                    </div>
-                </div>
+    {{-- Layout pelanggan: top-navbar, tanpa sidebar. Area pelanggan
+         adalah toko (storefront) untuk memesan lapangan, bukan panel
+         admin — jadi navigasi di atas, bukan di samping. Sengaja
+         tanpa komponen yang butuh Alpine untuk tampil (tanpa x-card
+         dan tanpa x-dropdown): menu dan tombol keluar adalah HTML
+         biasa supaya tetap terlihat walau JS gagal dimuat. --}}
+    <div class="flex min-h-screen flex-col">
+        <header class="sticky top-0 z-40 border-b border-vault-border bg-vault-background/95 backdrop-blur">
+            <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+                <a href="{{ route('customer.beranda') }}" class="flex min-w-0 items-center gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zeus-500 text-black">
+                        <i class="fas fa-futbol"></i>
+                    </span>
+                    <span class="truncate text-base font-semibold tracking-tight text-ink">Malay Sport Centre</span>
+                    <span class="hidden rounded-full border border-vault-border px-2 py-0.5 text-[11px] font-semibold text-vault-muted sm:inline">Buka 24 Jam</span>
+                </a>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="/customer/beranda" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/beranda') ? 'active' : '' }}">
-                        <i class="fas fa-home mr-2"></i>Beranda
+                <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+                    <a href="{{ route('customer.beranda') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
+                        Beranda
                     </a>
-                    <a href="/customer/bookinglap" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/bookinglap*') ? 'active' : '' }}">
-                        <i class="fas fa-calendar-plus mr-2"></i>Booking
+                    <a href="{{ route('customer.bookinglap') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
+                        Booking
                     </a>
-                    <a href="{{ route('customer.booking.history') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('customer/riwayat*') ? 'active' : '' }}">
-                        <i class="fas fa-history mr-2"></i>Riwayat
+                    <a href="{{ route('customer.booking.history') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
+                        Riwayat
                     </a>
-                    <a href="{{ route('profil') }}" class="nav-link text-primary-700 hover:text-primary-800 px-4 py-2 rounded-lg text-sm font-medium {{ request()->is('profil*') ? 'active' : '' }}">
-                        <i class="fas fa-user mr-2"></i>Profil
+                    <a href="{{ route('profil') }}" class="inline-flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
+                        Profil
                     </a>
-                    <!-- User Dropdown (Flowbite) -->
-                    <div class="ml-4">
-                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-zeus-200">
-                            <span class="sr-only">Buka menu pengguna</span>
-                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-                                <i class="fas fa-user text-primary-600 text-xs"></i>
-                            </div>
-                            <span class="hidden lg:block ms-2 text-sm font-medium text-primary-700">{{ Auth::user()->nama ?? 'Customer' }}</span>
-                            <svg class="w-2.5 h-2.5 ms-2 text-primary-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg>
-                        </button>
-                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                            <div class="px-4 py-3 text-sm text-gray-900">
-                                <div>{{ Auth::user()->nama ?? 'Customer' }}</div>
-                                <div class="font-medium truncate">Customer</div>
-                            </div>
-                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
-                                <li>
-                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
-                                </li>
-                            </ul>
-                            <div class="py-2">
-                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </nav>
 
-                <!-- Mobile Hamburger Menu -->
-                <div class="flex md:hidden items-center">
-                    <button id="menu-toggle" class="text-primary-700 focus:outline-none p-2 rounded-lg hover:bg-primary-100 transition-colors duration-200">
-                        <i class="fas fa-bars text-xl"></i>
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama ?? 'Customer') }}&background=10C76B&color=fff" alt="" class="h-9 w-9 rounded-xl">
+                    <span class="hidden max-w-32 truncate text-sm font-medium text-vault-text lg:inline">{{ Auth::user()->nama ?? 'Customer' }}</span>
+                    <button type="submit" form="logout-form" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-vault-border px-3 py-2 text-sm font-medium text-vault-muted transition-colors hover:border-vault-volt hover:text-vault-text">
+                        <i class="fas fa-sign-out-alt text-xs"></i>
+                        <span class="hidden sm:inline">Keluar</span>
                     </button>
                 </div>
             </div>
-        </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-zeus-100">
-            <div class="px-4 py-3 space-y-1">
-                <a href="/customer/beranda" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/beranda') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-home mr-3 w-4"></i>Beranda
+            {{-- Navigasi mobile: baris kedua yang bisa di-scroll, tanpa JS. --}}
+            <nav class="flex gap-1 overflow-x-auto px-4 pb-3 md:hidden" aria-label="Navigasi utama">
+                <a href="{{ route('customer.beranda') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/beranda') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/beranda') ? 'aria-current="page"' : '' }}>
+                    Beranda
                 </a>
-                <a href="/customer/bookinglap" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/bookinglap*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-calendar-plus mr-3 w-4"></i>Booking
+                <a href="{{ route('customer.bookinglap') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/bookinglap*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/bookinglap*') ? 'aria-current="page"' : '' }}>
+                    Booking
                 </a>
-                <a href="{{ route('customer.booking.history') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('customer/riwayat*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-history mr-3 w-4"></i>Riwayat
+                <a href="{{ route('customer.booking.history') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('customer/riwayat*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('customer/riwayat*') ? 'aria-current="page"' : '' }}>
+                    Riwayat
                 </a>
-                <a href="{{ route('profil') }}" class="flex items-center text-primary-700 hover:text-primary-800 hover:bg-primary-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 {{ request()->is('profil*') ? 'bg-primary-100' : '' }}">
-                    <i class="fas fa-user mr-3 w-4"></i>Profil
+                <a href="{{ route('profil') }}" class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ request()->is('profil*') ? 'bg-primary-500/15 text-primary-400' : 'text-vault-muted hover:bg-vault-surface hover:text-vault-text' }}" {{ request()->is('profil*') ? 'aria-current="page"' : '' }}>
+                    Profil
                 </a>
-                <div class="border-t border-zeus-100 pt-3 mt-3">
-                    <div class="flex items-center px-3 py-2 text-primary-700">
-                        <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-user text-primary-600 text-xs"></i>
-                        </div>
-                        <span class="text-sm font-medium">{{ Auth::user()->nama ?? 'Customer' }}</span>
-                    </div>
-                    <button onclick="document.getElementById('logout-form-mobile').submit()"
-                            class="w-full flex items-center text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200">
-                        <i class="fas fa-sign-out-alt mr-3 w-4"></i>Logout
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+            </nav>
+        </header>
 
-    <!-- Main Content -->
-    <div class="pt-20 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
             @yield('content')
-        </div>
+        </main>
+
+        <footer class="border-t border-vault-border bg-vault-section">
+            <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-vault-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+                <p>
+                    <span class="font-semibold text-vault-text">Malay Sport Centre</span>
+                    &middot; Jl. Melur Ujung No. 45, Panam, Pekanbaru &middot; Buka 24 jam
+                </p>
+                <p class="flex flex-wrap items-center gap-4">
+                    <a href="{{ route('tiket-saya') }}" class="inline-flex min-h-11 items-center text-vault-text hover:text-zeus-500">Cek Tiket Saya</a>
+                    <a href="https://wa.me/6281263333602" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 text-vault-text hover:text-zeus-500">
+                        <i class="fab fa-whatsapp"></i>
+                        0812-6333-3602
+                    </a>
+                </p>
+            </div>
+        </footer>
     </div>
 
-    <!-- Logout Forms -->
+    <!-- Logout Form -->
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
-    <form id="logout-form-mobile" action="{{ route('logout') }}" method="POST" class="hidden">
-        @csrf
-    </form>
 
-    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-
-    <!-- JavaScript -->
-    <script>
-        // Show loading
-        showLoading();
-
-        // Hide loading when page is ready
-        document.addEventListener('DOMContentLoaded', function() {
-            hideLoading();
-        });
-
-        // Mobile menu toggle
-        const toggleButton = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        toggleButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-
-            // Animate hamburger icon
-            const icon = toggleButton.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            } else {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            }
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            if (!toggleButton.contains(event.target) && !mobileMenu.contains(event.target)) {
-                mobileMenu.classList.add('hidden');
-                const icon = toggleButton.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        // Close mobile menu on window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth >= 768) {
-                mobileMenu.classList.add('hidden');
-                const icon = toggleButton.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-    </script>
+    @livewireScripts
 </body>
 
 </html>

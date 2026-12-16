@@ -5,249 +5,216 @@
 @section('subtitle', 'Selamat datang kembali! Kelola seluruh sistem dari sini.')
 
 @section('content')
-<!-- Welcome Section -->
-<div class="mb-8">
-    <div class="bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl p-6 text-white">
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-2xl font-bold mb-2">Selamat Datang, {{ Auth::user()->nama ?? 'Super Admin' }}! 👑</h1>
-                <p class="text-primary-100">Kelola seluruh sistem Andi's Futsal dari dashboard superadmin ini.</p>
+{{-- Semua angka di halaman ini data asli dari controller
+     (SuperadminController@dashboard): $stats dan $recentUsers.
+     Kartu di sini div biasa — sengaja tanpa <x-card> karena
+     komponen itu tidak tampil di instalasi ini (akar masalahnya:
+     <x-card> memakai x-cloak dan butuh JS TallStackUI/Alpine untuk
+     membuka dirinya; kalau JS itu gagal, kartunya tetap
+     display:none dan seluruh isi halaman ikut hilang). --}}
+<div class="space-y-6">
+    <!-- Statistik -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Total Pengguna</p>
+                    <p class="text-3xl font-bold text-vault-text">{{ number_format($stats['total_users'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">{{ number_format($stats['users_this_month'], 0, ',', '.') }} pengguna baru bulan ini</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-zeus-500/15">
+                    <i class="fas fa-users text-xl text-zeus-500"></i>
+                </div>
             </div>
-            <div class="hidden md:block">
-                <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center">
-                    <i class="fas fa-crown text-3xl"></i>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Total Customer</p>
+                    <p class="text-3xl font-bold text-vault-text">{{ number_format($stats['total_customers'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">{{ number_format($stats['total_admins'], 0, ',', '.') }} admin &middot; {{ number_format($stats['total_superadmins'], 0, ',', '.') }} superadmin</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-zeus-500/15">
+                    <i class="fas fa-user text-xl text-zeus-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Booking Hari Ini</p>
+                    <p class="text-3xl font-bold text-vault-text">{{ number_format($stats['bookings_today'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">{{ number_format($stats['accepted_today'], 0, ',', '.') }} diterima hari ini</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-zeus-500/15">
+                    <i class="fas fa-calendar-check text-xl text-zeus-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Menunggu Konfirmasi</p>
+                    <p class="text-3xl font-bold text-amber-400">{{ number_format($stats['pending_bookings'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">Booking berstatus pending</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/15">
+                    <i class="fas fa-clock text-xl text-amber-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Pendapatan Bulan Ini</p>
+                    <p class="text-3xl font-bold text-vault-text">Rp {{ number_format($stats['total_revenue_month'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">Dari booking yang diterima</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-zeus-500/15">
+                    <i class="fas fa-money-bill-wave text-xl text-zeus-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-vault-muted">Akun Dihapus</p>
+                    <p class="text-3xl font-bold text-vault-text">{{ number_format($stats['deleted_users'], 0, ',', '.') }}</p>
+                    <p class="text-sm font-medium text-vault-muted">Akun yang di-soft delete</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-400/15">
+                    <i class="fas fa-user-slash text-xl text-rose-400"></i>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Stats Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <!-- Total Users -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow duration-200">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-sm font-medium text-slate-500 mb-1">Total Pengguna</p>
-                <h3 class="text-2xl font-bold text-slate-900">{{ $stats['total_users'] }}</h3>
-                <p class="text-xs text-green-600 font-medium">+{{ $stats['users_this_month'] }} bulan ini</p>
+    <!-- Kelola Pengguna & Info Venue -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-vault-text">Kelola Pengguna</h3>
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-zeus-500/15">
+                    <i class="fas fa-users text-zeus-500"></i>
+                </div>
             </div>
-            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <i class="fas fa-users text-blue-600 text-lg"></i>
+            <p class="mb-6 text-vault-muted">Kelola semua pengguna sistem, termasuk admin dan customer. Tambah, ubah, atau hapus pengguna.</p>
+            <div class="mb-6 grid grid-cols-3 gap-4">
+                <div class="rounded-lg border border-vault-border bg-vault-background p-4 text-center">
+                    <p class="text-2xl font-bold text-zeus-500">{{ number_format($stats['total_customers'], 0, ',', '.') }}</p>
+                    <p class="text-sm text-vault-muted">Customer</p>
+                </div>
+                <div class="rounded-lg border border-vault-border bg-vault-background p-4 text-center">
+                    <p class="text-2xl font-bold text-zeus-500">{{ number_format($stats['total_admins'], 0, ',', '.') }}</p>
+                    <p class="text-sm text-vault-muted">Admin</p>
+                </div>
+                <div class="rounded-lg border border-vault-border bg-vault-background p-4 text-center">
+                    <p class="text-2xl font-bold text-zeus-500">{{ number_format($stats['total_superadmins'], 0, ',', '.') }}</p>
+                    <p class="text-sm text-vault-muted">Superadmin</p>
+                </div>
             </div>
+            <a href="{{ route('superadmin.users') }}" class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-zeus-500 px-4 font-semibold text-black hover:bg-zeus-600">
+                Kelola Pengguna
+            </a>
+        </div>
+
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-vault-text">Info Venue</h3>
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-zeus-500/15">
+                    <i class="fas fa-futbol text-zeus-500"></i>
+                </div>
+            </div>
+            <p class="mb-6 text-vault-muted">Malay Sport Centre &mdash; pusat olahraga terpadu 24 jam di Panam, Pekanbaru.</p>
+            <div class="mb-6 space-y-3">
+                <div class="flex items-center justify-between rounded-lg border border-vault-border bg-vault-background p-3">
+                    <span class="text-sm font-medium text-vault-text">Lapangan</span>
+                    <span class="text-sm text-vault-muted">6 lapangan (3 futsal, 3 badminton)</span>
+                </div>
+                <div class="flex items-center justify-between rounded-lg border border-vault-border bg-vault-background p-3">
+                    <span class="text-sm font-medium text-vault-text">Jam Operasional</span>
+                    <span class="text-sm text-vault-muted">24 jam, Senin &ndash; Minggu</span>
+                </div>
+                <div class="flex items-center justify-between rounded-lg border border-vault-border bg-vault-background p-3">
+                    <span class="text-sm font-medium text-vault-text">Alamat</span>
+                    <span class="text-sm text-vault-muted">Jl. Melur Ujung No. 45, Panam</span>
+                </div>
+            </div>
+            <a href="{{ route('profil') }}" class="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-vault-border bg-vault-background px-4 font-semibold text-vault-text hover:border-vault-volt">
+                Lihat Profil Saya
+            </a>
         </div>
     </div>
 
-    <!-- Total Admins -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow duration-200">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-sm font-medium text-slate-500 mb-1">Total Admin</p>
-                <h3 class="text-2xl font-bold text-slate-900">{{ $stats['total_admins'] }}</h3>
-                <p class="text-xs text-blue-600 font-medium">Aktif semua</p>
+    <!-- Pengguna Terbaru & Aksi Cepat -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6 lg:col-span-2">
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-vault-text">Pengguna Terbaru</h3>
+                <a href="{{ route('superadmin.users') }}" class="inline-flex min-h-11 items-center rounded-lg border border-vault-border px-3 text-sm font-medium text-vault-text hover:border-vault-volt">
+                    Lihat Semua
+                </a>
             </div>
-            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                <i class="fas fa-user-shield text-purple-600 text-lg"></i>
+            <div class="space-y-4">
+                @forelse($recentUsers as $user)
+                    <div class="flex items-center justify-between rounded-lg border border-vault-border bg-vault-background p-4">
+                        <div class="flex min-w-0 items-center gap-3">
+                            <img class="h-10 w-10 shrink-0 rounded-full" src="https://ui-avatars.com/api/?name={{ urlencode($user->nama) }}&background=10C76B&color=fff" alt="{{ $user->nama }}">
+                            <div class="min-w-0">
+                                <p class="truncate font-medium text-vault-text">{{ $user->nama }}</p>
+                                <p class="truncate text-sm text-vault-muted">{{ $user->email }}</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <span class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium
+                                @if($user->role === 'superadmin') border-zeus-500/30 bg-zeus-500/15 text-zeus-500
+                                @elseif($user->role === 'admin') border-amber-400/30 bg-amber-400/15 text-amber-300
+                                @else border-vault-cyan/30 bg-vault-cyan/15 text-vault-cyan @endif">
+                                {{ ucfirst($user->role) }}
+                            </span>
+                            <p class="mt-1 text-xs text-vault-muted">{{ time_ago_indonesian($user->created_at->toDateTimeString()) }}</p>
+                        </div>
+                    </div>
+                @empty
+                    <p class="py-8 text-center text-vault-muted">Belum ada pengguna.</p>
+                @endforelse
             </div>
         </div>
-    </div>
 
-    <!-- Total Customers -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow duration-200">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-sm font-medium text-slate-500 mb-1">Total Customer</p>
-                <h3 class="text-2xl font-bold text-slate-900">{{ $stats['total_customers'] }}</h3>
-                <p class="text-xs text-green-600 font-medium">Pengguna aktif</p>
-            </div>
-            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                <i class="fas fa-user-friends text-green-600 text-lg"></i>
-            </div>
-        </div>
-    </div>
-
-    <!-- System Health -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow duration-200">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-sm font-medium text-slate-500 mb-1">Status Sistem</p>
-                <h3 class="text-2xl font-bold text-green-600">Sehat</h3>
-                <p class="text-xs text-green-600 font-medium">Semua layanan normal</p>
-            </div>
-            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                <i class="fas fa-heartbeat text-green-600 text-lg"></i>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Management Cards -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-    <!-- User Management -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-slate-900">Manajemen Pengguna</h3>
-            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <i class="fas fa-users text-blue-600"></i>
-            </div>
-        </div>
-        <div class="space-y-3">
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Customer</span>
-                <span class="font-semibold text-slate-900">1,180</span>
-            </div>
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Admin</span>
-                <span class="font-semibold text-slate-900">8</span>
-            </div>
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Superadmin</span>
-                <span class="font-semibold text-slate-900">2</span>
-            </div>
-        </div>
-        <a href="{{ route('superadmin.users') }}" class="mt-4 block w-full text-center bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 rounded-lg transition-colors duration-200">
-            Kelola Pengguna
-        </a>
-    </div>
-
-    <!-- System Overview -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-slate-900">Ringkasan Sistem</h3>
-            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                <i class="fas fa-server text-green-600"></i>
-            </div>
-        </div>
-        <div class="space-y-3">
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Server Status</span>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    Online
-                </span>
-            </div>
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Database</span>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    Optimal
-                </span>
-            </div>
-            <div class="flex justify-between items-center">
-                <span class="text-slate-600">Storage</span>
-                <span class="font-semibold text-slate-900">78% Used</span>
-            </div>
-        </div>
-        <button class="mt-4 block w-full text-center bg-green-50 hover:bg-green-100 text-green-600 font-medium py-2 rounded-lg transition-colors duration-200">
-            Lihat Detail
-        </button>
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-slate-900">Aksi Cepat</h3>
-            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <i class="fas fa-bolt text-purple-600"></i>
-            </div>
-        </div>
-        <div class="space-y-3">
-            <button class="w-full flex items-center p-3 rounded-lg hover:bg-slate-50 transition-colors duration-200 group text-left">
-                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-200 transition-colors">
-                    <i class="fas fa-user-plus text-blue-600 text-sm"></i>
-                </div>
-                <span class="font-medium text-slate-900">Tambah Admin</span>
-            </button>
-            <button class="w-full flex items-center p-3 rounded-lg hover:bg-slate-50 transition-colors duration-200 group text-left">
-                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-green-200 transition-colors">
-                    <i class="fas fa-download text-green-600 text-sm"></i>
-                </div>
-                <span class="font-medium text-slate-900">Backup Data</span>
-            </button>
-            <button class="w-full flex items-center p-3 rounded-lg hover:bg-slate-50 transition-colors duration-200 group text-left">
-                <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-orange-200 transition-colors">
-                    <i class="fas fa-chart-bar text-orange-600 text-sm"></i>
-                </div>
-                <span class="font-medium text-slate-900">Lihat Laporan</span>
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- Recent Activity -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- Recent Users -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-slate-900">Pengguna Terbaru</h3>
-            <a href="{{ route('superadmin.users') }}" class="text-primary-600 hover:text-primary-700 text-sm font-medium">Lihat Semua</a>
-        </div>
-        <div class="space-y-3">
-            <!-- Sample user items -->
-            <div class="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg">
-                <img src="https://ui-avatars.com/api/?name=Ahmad+Rizki" class="w-10 h-10 rounded-full">
-                <div class="flex-1">
-                    <p class="font-medium text-slate-900">Ahmad Rizki</p>
-                    <p class="text-sm text-slate-500">Customer • 2 jam lalu</p>
-                </div>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    Aktif
-                </span>
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+            <h3 class="mb-6 text-lg font-semibold text-vault-text">Aksi Cepat</h3>
+            <div class="space-y-3">
+                <a href="{{ route('superadmin.users.create') }}" class="inline-flex min-h-12 w-full items-center justify-start gap-2 rounded-full bg-zeus-500 px-5 font-semibold text-black hover:bg-zeus-600">
+                    <i class="fas fa-user-plus"></i>Tambah Admin
+                </a>
+                <a href="{{ route('superadmin.laporan') }}" class="inline-flex min-h-12 w-full items-center justify-start gap-2 rounded-full border border-vault-border bg-vault-background px-5 font-semibold text-vault-text hover:border-vault-volt">
+                    <i class="fas fa-chart-bar"></i>Lihat Laporan
+                </a>
+                <a href="{{ route('superadmin.users') }}" class="inline-flex min-h-12 w-full items-center justify-start gap-2 rounded-full border border-vault-border bg-vault-background px-5 font-semibold text-vault-text hover:border-vault-volt">
+                    <i class="fas fa-users"></i>Kelola Pengguna
+                </a>
             </div>
 
-            <div class="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg">
-                <img src="https://ui-avatars.com/api/?name=Sari+Dewi" class="w-10 h-10 rounded-full">
-                <div class="flex-1">
-                    <p class="font-medium text-slate-900">Sari Dewi</p>
-                    <p class="text-sm text-slate-500">Customer • 5 jam lalu</p>
-                </div>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                    Aktif
-                </span>
-            </div>
-
-            <div class="flex items-center space-x-3 p-3 bg-slate-50 rounded-lg">
-                <img src="https://ui-avatars.com/api/?name=Budi+Admin" class="w-10 h-10 rounded-full">
-                <div class="flex-1">
-                    <p class="font-medium text-slate-900">Budi Admin</p>
-                    <p class="text-sm text-slate-500">Admin • 1 hari lalu</p>
-                </div>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                    Admin
-                </span>
-            </div>
-        </div>
-    </div>
-
-    <!-- System Logs -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold text-slate-900">Log Sistem</h3>
-            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">Lihat Semua</button>
-        </div>
-        <div class="space-y-3">
-            <div class="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
-                <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
-                <div class="flex-1">
-                    <p class="text-sm font-medium text-slate-900">Backup berhasil</p>
-                    <p class="text-xs text-slate-500">Database backup completed successfully</p>
-                    <p class="text-xs text-slate-400 mt-1">2 jam lalu</p>
-                </div>
-            </div>
-
-            <div class="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
-                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-                <div class="flex-1">
-                    <p class="text-sm font-medium text-slate-900">User login</p>
-                    <p class="text-xs text-slate-500">Admin Budi logged in from 192.168.1.100</p>
-                    <p class="text-xs text-slate-400 mt-1">3 jam lalu</p>
-                </div>
-            </div>
-
-            <div class="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
-                <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2"></div>
-                <div class="flex-1">
-                    <p class="text-sm font-medium text-slate-900">Storage warning</p>
-                    <p class="text-xs text-slate-500">Storage usage reached 75%</p>
-                    <p class="text-xs text-slate-400 mt-1">5 jam lalu</p>
+            <div class="mt-6 border-t border-vault-border pt-6">
+                <h4 class="mb-3 text-sm font-semibold text-vault-text">Ringkasan Akun</h4>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-vault-muted">Pengguna baru bulan ini</span>
+                        <span class="font-semibold text-vault-text">{{ number_format($stats['users_this_month'], 0, ',', '.') }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-vault-muted">Total superadmin</span>
+                        <span class="font-semibold text-vault-text">{{ number_format($stats['total_superadmins'], 0, ',', '.') }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-vault-muted">Akun dihapus</span>
+                        <span class="font-semibold text-vault-text">{{ number_format($stats['deleted_users'], 0, ',', '.') }}</span>
+                    </div>
                 </div>
             </div>
         </div>

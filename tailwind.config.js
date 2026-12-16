@@ -1,64 +1,97 @@
-import defaultTheme from 'tailwindcss/defaultTheme';
-import flowbite from 'flowbite/plugin';
-
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: 'class',
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
         './resources/**/*.blade.php',
         './resources/**/*.js',
         './resources/**/*.vue',
-        './node_modules/flowbite/**/*.js',
+        // TallStackUI v2: kelas-kelas Tailwind yang dipakai komponen paket
+        // tinggal di file PHP vendor, jadi path ini wajib dipindai.
+        // (Preset vendor tidak dipakai: preset itu menarik plugin
+        // @tailwindcss/forms yang bukan dependensi proyek ini.)
+        './vendor/tallstackui/tallstackui/src/**/*.php',
+        // Kelas di dalam config/tallstackui.php (soft customization)
+        // juga harus ikut dipindai.
+        './config/tallstackui.php',
     ],
     theme: {
         extend: {
             colors: {
-                // Palet Zeus — menggantikan skala hijau brand Andi's Futsal.
-                // `primary` kini menunjuk ke pink Zeus, jadi kelas
-                // `primary-*` yang sudah ada di halaman Vite ikut berubah.
-                // Halaman yang memakai Tailwind lewat CDN (landing, login,
-                // register, ketiga layout) membawa token yang sama di blok
-                // `tailwind.config` inline masing-masing.
-                cream: '#FAF6EF',
-                ink: '#111111',
-                zeus: {
-                    50: '#FDE7F1',
-                    100: '#FBD3E6',
-                    200: '#F7A8CC',
-                    300: '#F27AAE',
-                    400: '#EF4E94',
-                    500: '#EC2E7B',
-                    600: '#D11F68',
-                    700: '#A81650',
-                    800: '#7E113D',
-                    900: '#5C0D2E',
+                vault: {
+                    background: '#060A0A',
+                    section: '#0A2622',
+                    surface: '#191C1A',
+                    border: '#00B058',
+                    text: '#D8E3DD',
+                    muted: '#AAB9B1',
+                    faint: '#7F9187',
+                    volt: '#10C76B',
+                    cyan: '#6EE7B7',
                 },
+                cream: '#060A0A',
+                ink: '#D8E3DD',
                 primary: {
-                    50: '#FDE7F1',
-                    100: '#FBD3E6',
-                    200: '#F7A8CC',
-                    300: '#F27AAE',
-                    400: '#EF4E94',
-                    500: '#EC2E7B',
-                    600: '#D11F68',
-                    700: '#A81650',
-                    800: '#7E113D',
-                    900: '#5C0D2E',
+                    50: '#ECFDF3',
+                    100: '#D1FAE5',
+                    200: '#A7F3D0',
+                    300: '#6EE7B7',
+                    400: '#34D399',
+                    500: '#10C76B',
+                    600: '#00B058',
+                    700: '#087F49',
+                    800: '#07633A',
+                    900: '#064D32',
+                },
+                zeus: {
+                    50: '#ECFDF3',
+                    100: '#D1FAE5',
+                    200: '#A7F3D0',
+                    300: '#6EE7B7',
+                    400: '#34D399',
+                    500: '#10C76B',
+                    600: '#00B058',
+                    700: '#087F49',
+                    800: '#07633A',
+                    900: '#064D32',
+                },
+                status: {
+                    pending: '#FBBF24',
+                    accepted: '#10C76B',
+                    rejected: '#FB7185',
+                    info: '#38BDF8',
                 },
             },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-                display: ['Inter', ...defaultTheme.fontFamily.sans],
-                body: ['Inter', ...defaultTheme.fontFamily.sans],
+                sans: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                display: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+                body: ['Aspekta', 'Inter', 'system-ui', 'sans-serif'],
+            },
+            fontWeight: {
+                thin: '400',
+                extralight: '400',
+                light: '400',
+                normal: '400',
+                medium: '400',
+                semibold: '600',
+                bold: '600',
+                extrabold: '600',
+                black: '600',
             },
             boxShadow: {
-                card: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-                'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                card: '0 0 0 transparent',
+                'card-hover': '0 0 0 transparent',
             },
             animation: {
                 'fade-in': 'fadeIn 0.6s ease-out',
                 'slide-up': 'slideUp 0.6s ease-out',
+                // Dipindah dari inline tailwind.config Play CDN di
+                // landing/login/register (dipakai animate-bounce-slow
+                // dan animate-pulse-slow). Keyframes bounce/pulse
+                // adalah keyframes default Tailwind.
+                'bounce-slow': 'bounce 2s infinite',
+                'pulse-slow': 'pulse 3s infinite',
             },
             keyframes: {
                 fadeIn: {
@@ -72,5 +105,5 @@ export default {
             },
         },
     },
-    plugins: [flowbite],
+    plugins: [],
 };

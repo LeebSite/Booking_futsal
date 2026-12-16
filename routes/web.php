@@ -9,8 +9,14 @@ use App\Http\Controllers\CustomerBookingController;
 use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\SuperadminController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TiketSayaController;
 
 Route::get('/', [LandingController::class, 'index']);
+
+// Cek status booking / tiket saya (publik, tanpa login).
+Route::get('/tiket-saya', [TiketSayaController::class, 'index'])
+    ->middleware('throttle:30,1')
+    ->name('tiket-saya');
 
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'autentic'])->middleware('throttle:5,1')->name('autentic');
@@ -30,6 +36,11 @@ Route::middleware(['auth', CheckRole::class.':superadmin'])->prefix('superadmin'
 
     // Dashboard
     Route::get('/dashboard', [SuperadminController::class, 'dashboard'])->name('superadmin.dashboard');
+
+    // Laporan keuangan / booking (view Superadmin sendiri, datanya
+    // sama seperti laporan admin; superadmin tidak boleh memakai
+    // route admin karena middleware CheckRole-nya berbeda).
+    Route::get('/laporan', [SuperadminController::class, 'laporan'])->name('superadmin.laporan');
 
     // User management
     Route::get('/users', [SuperadminController::class, 'index'])->name('superadmin.users');
@@ -69,9 +80,10 @@ Route::middleware(['auth', CheckRole::class.':admin'])->prefix('admin')->group(f
 
 //------- Customer Routes
 Route::middleware(['auth', CheckRole::class.':customer'])->prefix('customer')->group(function () {
-    Route::get('/beranda', function () {
-        return view('customer.beranda');
-    })->name('customer.beranda');
+    // Beranda pelanggan = etalase booking: daftar lapangan + jadwal
+    // terisi pada tanggal yang dipilih (logika sama seperti index
+    // booking; CustomerBookingController@beranda).
+    Route::get('/beranda', [CustomerBookingController::class, 'beranda'])->name('customer.beranda');
 
     // Booking routes
     Route::get('/bookinglap', [CustomerBookingController::class, 'index'])->name('customer.bookinglap');

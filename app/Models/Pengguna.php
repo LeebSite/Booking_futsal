@@ -13,6 +13,10 @@ class Pengguna extends Authenticatable
 
     protected $table = 'pengguna';
 
+    protected $attributes = [
+        'role' => 'customer',
+    ];
+
     protected $fillable = [
         'nama',
         'username',

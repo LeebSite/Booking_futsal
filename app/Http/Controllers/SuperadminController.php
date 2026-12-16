@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pengguna;
+use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -284,10 +285,48 @@ class SuperadminController extends Controller
             'users_this_month' => Pengguna::whereMonth('created_at', now()->month)
                 ->whereYear('created_at', now()->year)->count(),
             'deleted_users' => Pengguna::onlyTrashed()->count(),
+            // Statistik booking (data asli, bukan hardcode) untuk
+            // kartu-kartu di beranda superadmin.
+            'bookings_today' => Pesanan::whereDate('created_at', now()->toDateString())->count(),
+            'pending_bookings' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
+            'accepted_today' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)
+                ->whereDate('tanggal', now()->toDateString())->count(),
+            'total_revenue_month' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)
+                ->whereYear('tanggal', now()->year)
+                ->whereMonth('tanggal', now()->month)
+                ->sum('total_biaya'),
         ];
 
         $recentUsers = Pengguna::orderBy('created_at', 'desc')->limit(10)->get();
 
         return view('Superadmin.beranda', compact('stats', 'recentUsers'));
+    }
+
+    // Laporan keuangan / booking (ringkasan + daftar pesanan).
+    // Logikanya sama seperti AdminBookingController@laporan, tapi
+    // mengembalikan view Superadmin (route ini di dalam grup
+    // superadmin; route admin tidak bisa dipakai superadmin karena
+    // middleware CheckRole-nya berbeda).
+    public function laporan(Request $request)
+    {
+        $query = Pesanan::with(['lapangan', 'pengguna']);
+
+        if ($request->filled('bulan')) {
+            $query->whereYear('tanggal', substr($request->bulan, 0, 4))
+                ->whereMonth('tanggal', substr($request->bulan, 5, 2));
+        }
+
+        $pesanan = $query->orderBy('tanggal', 'desc')->paginate(15);
+
+        $ringkasan = [
+            'total' => Pesanan::count(),
+            'pending' => Pesanan::where('status', Pesanan::STATUS_PENDING)->count(),
+            'accepted' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->count(),
+            'rejected' => Pesanan::where('status', Pesanan::STATUS_REJECTED)->count(),
+            'cancelled' => Pesanan::where('status', Pesanan::STATUS_CANCELLED)->count(),
+            'total_revenue' => Pesanan::where('status', Pesanan::STATUS_ACCEPTED)->sum('total_biaya'),
+        ];
+
+        return view('Superadmin.laporan', compact('pesanan', 'ringkasan'));
     }
 }

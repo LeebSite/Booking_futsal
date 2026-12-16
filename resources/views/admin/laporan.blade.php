@@ -1,66 +1,98 @@
 @extends('admin.admin_layout')
 
-@section('title', 'Laporan Keuangan - Andi\'s Futsal')
+@section('title', 'Laporan Keuangan - Malay Sport Centre')
 @section('header', 'Laporan')
 
 @section('content')
-<div class="container mx-auto p-5">
-    <h1 class="text-2xl font-bold mb-6">Laporan Keuangan</h1>
+{{-- Kartu dan tabel di sini HTML biasa — sengaja tanpa <x-card> /
+     <x-table> karena <x-card> tidak tampil di instalasi ini
+     (memakai x-cloak dan butuh JS TallStackUI/Alpine untuk membuka
+     dirinya; kalau JS itu gagal, kartunya tetap display:none dan
+     seluruh isi laporan ikut hilang). --}}
+<div class="space-y-6">
+    <div>
+        <h2 class="text-2xl font-bold text-vault-text">Laporan Keuangan</h2>
+        <p class="text-vault-muted">Pendapatan dan ringkasan pesanan{{ request('bulan') ? ' bulan ' . \Carbon\Carbon::parse(request('bulan') . '-01')->translatedFormat('F Y') : '' }}</p>
+    </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white rounded-lg shadow p-4">
-            <p class="text-sm text-gray-500">Total Booking</p>
-            <p class="text-2xl font-bold">{{ $ringkasan['total'] }}</p>
+    <!-- Ringkasan Statistik (kunci $ringkasan sesuai controller:
+         total, accepted, pending, total_revenue) -->
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-4">
+            <p class="text-sm text-vault-muted">Total Booking</p>
+            <p class="text-2xl font-bold text-vault-text">{{ $ringkasan['total'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow p-4">
-            <p class="text-sm text-gray-500">Diterima</p>
-            <p class="text-2xl font-bold text-green-600">{{ $ringkasan['accepted'] }}</p>
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-4">
+            <p class="text-sm text-vault-muted">Diterima</p>
+            <p class="text-2xl font-bold text-zeus-500">{{ $ringkasan['accepted'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow p-4">
-            <p class="text-sm text-gray-500">Menunggu</p>
-            <p class="text-2xl font-bold text-yellow-600">{{ $ringkasan['pending'] }}</p>
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-4">
+            <p class="text-sm text-vault-muted">Menunggu</p>
+            <p class="text-2xl font-bold text-amber-400">{{ $ringkasan['pending'] }}</p>
         </div>
-        <div class="bg-white rounded-lg shadow p-4">
-            <p class="text-sm text-gray-500">Total Pendapatan</p>
-            <p class="text-2xl font-bold">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
+        <div class="rounded-2xl border border-vault-border bg-vault-surface p-4">
+            <p class="text-sm text-vault-muted">Total Pendapatan</p>
+            <p class="text-2xl font-bold text-vault-text">Rp {{ number_format($ringkasan['total_revenue'], 0, ',', '.') }}</p>
         </div>
     </div>
 
-    <form method="GET" action="{{ route('admin.laporan') }}" class="flex gap-3 mb-6">
-        <input type="month" name="bulan" value="{{ request('bulan') }}" class="border border-gray-300 rounded-md p-2">
-        <button type="submit" class="bg-indigo-500 text-white px-4 py-2 rounded-md hover:bg-indigo-600">Filter</button>
-        <a href="{{ route('admin.laporan') }}" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300">Reset</a>
-    </form>
+    <div class="rounded-2xl border border-vault-border bg-vault-surface p-6">
+        <!-- Filter Bulan -->
+        <form method="GET" action="{{ route('admin.laporan') }}" class="mb-6 flex flex-wrap items-end gap-3">
+            <div>
+                <x-input label="Bulan" type="month" name="bulan" :value="request('bulan')" class="min-h-11" />
+            </div>
+            <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-zeus-500 px-4 font-semibold text-black hover:bg-zeus-600">Filter</button>
+            <a href="{{ route('admin.laporan') }}" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-vault-border bg-vault-surface px-4 font-medium text-vault-text hover:border-vault-volt">Reset</a>
+        </form>
 
-    <div class="bg-white rounded-lg shadow overflow-x-auto">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="text-left text-gray-500 border-b">
-                    <th class="p-4">Tanggal</th>
-                    <th class="p-4">Pemesan</th>
-                    <th class="p-4">Lapangan</th>
-                    <th class="p-4">Jam</th>
-                    <th class="p-4">Total</th>
-                    <th class="p-4">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($pesanan as $item)
-                    <tr class="border-b">
-                        <td class="p-4">{{ $item->tanggal->format('d M Y') }}</td>
-                        <td class="p-4">{{ $item->pengguna->nama ?? $item->nama_lengkap }}</td>
-                        <td class="p-4">{{ $item->lapangan->nama_lapangan ?? '-' }}</td>
-                        <td class="p-4">{{ $item->jam }}</td>
-                        <td class="p-4">Rp {{ number_format($item->total_biaya, 0, ',', '.') }}</td>
-                        <td class="p-4">{{ $item->status_label }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6" class="p-4 text-center text-gray-500">Belum ada data booking.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+        @if($pesanan->count())
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-vault-border text-vault-muted">
+                            <th class="px-3 py-3 font-semibold">Tanggal</th>
+                            <th class="px-3 py-3 font-semibold">Pemesan</th>
+                            <th class="px-3 py-3 font-semibold">Lapangan</th>
+                            <th class="px-3 py-3 font-semibold">Jam</th>
+                            <th class="px-3 py-3 font-semibold">Total</th>
+                            <th class="px-3 py-3 font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($pesanan as $row)
+                        <tr class="border-b border-vault-border last:border-b-0">
+                            <td class="px-3 py-3 text-vault-text">{{ $row->tanggal->format('d M Y') }}</td>
+                            <td class="px-3 py-3 text-vault-text">{{ optional($row->pengguna)->nama ?? $row->nama_lengkap }}</td>
+                            <td class="px-3 py-3 text-vault-text">{{ optional($row->lapangan)->nama_lapangan ?? '-' }}</td>
+                            <td class="px-3 py-3 text-vault-text">{{ $row->jam }} WIB</td>
+                            <td class="px-3 py-3 font-semibold text-vault-text">Rp {{ number_format($row->total_biaya, 0, ',', '.') }}</td>
+                            <td class="px-3 py-3">
+                                @if($row->status === 'accepted')
+                                    <span class="inline-flex items-center rounded-full border border-zeus-500/30 bg-zeus-500/15 px-3 py-1 text-xs font-medium text-zeus-500">{{ $row->status_label }}</span>
+                                @elseif($row->status === 'pending')
+                                    <span class="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300">{{ $row->status_label }}</span>
+                                @else
+                                    <span class="inline-flex items-center rounded-full border border-rose-400/30 bg-rose-400/15 px-3 py-1 text-xs font-medium text-rose-400">{{ $row->status_label }}</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4">
+                {{ $pesanan->links() }}
+            </div>
+        @else
+            <div class="rounded-xl border border-vault-border bg-vault-background p-8 text-center">
+                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-vault-surface">
+                    <i class="fas fa-chart-bar text-lg text-vault-faint"></i>
+                </div>
+                <p class="text-sm text-vault-muted">Belum ada pesanan pada periode ini</p>
+            </div>
+        @endif
     </div>
-
-    <div class="mt-4">{{ $pesanan->links() }}</div>
 </div>
 @endsection

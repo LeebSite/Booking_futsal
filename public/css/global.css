@@ -1,54 +1,62 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@font-face {
+    font-family: 'Aspekta';
+    src: url('/fonts/aspekta-400.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aspekta';
+    src: url('/fonts/aspekta-600.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --page-background: #060A0A;
+    --page-section: #0A2622;
+    --surface: #191C1A;
+    --ink: #D8E3DD;
+    --muted: #AAB9B1;
+    --faint: #7F9187;
+    --border: #00B058;
+    --volt: #10C76B;
+    --cyan: #6EE7B7;
+    --primary-50: #ECFDF3;
+    --primary-100: #D1FAE5;
+    --primary-200: #A7F3D0;
+    --primary-300: #6EE7B7;
+    --primary-400: #34D399;
+    --primary-500: #10C76B;
+    --primary-600: #00B058;
+    --primary-700: #087F49;
+    --primary-800: #07633A;
+    --primary-900: #064D32;
+    --status-pending: #FBBF24;
+    --status-accepted: #10C76B;
+    --status-rejected: #FB7185;
+    --status-info: #38BDF8;
+}
 
 body {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    background-color: var(--page-background);
+    color: var(--ink);
 }
 
-h1, h2, h3, h4 {
-    font-family: Arial, sans-serif;
-}
-
-.container {
-    max-width: 100%;
-    padding: 1rem;
+h1, h2, h3, h4, h5, h6 {
+    color: #D8E3DD;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
 }
 
 .table-responsive {
     overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: auto;
-    font-size: 1rem;
-}
-
-th, td {
-    /* padding: 0.75rem; */
-    border: 1px solid #ccc;
-    text-align: left;
-}
-
-thead th {
-    background-color: #f8f9fa;
-    font-weight: bold;
-}
-
-tbody tr:hover {
-    background-color: #f1f1f1;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding-top: 5px;
-    padding-left: 10px;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-bottom: 1rem;
 }
 
 .button-tambah, .button-ubah, .button-hapus, .button-simpan, .button-batal{
@@ -56,85 +64,7 @@ input, select, textarea {
     padding-right: 10px;
     padding-top: 10px;
     padding-bottom: 10px;
-    border-radius: 8px;
-}
-
-button {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 2px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Media Queries */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 1.2rem;
-    }
-
-    table {
-        font-size: 0.6rem;
-    }
-
-    input, select, textarea {
-        font-size: 0.775rem;
-    }
-
-    button {
-        font-size: 0.775rem;
-        padding: 0.2rem 0.4rem;
-    }
-
-    .container {
-        padding: 0.5rem;
-    }
-    .button-tambah, .button-ubah, .button-hapus, .button-simpan, .button-batal{
-        padding-left: 5px;
-        padding-right: 5px;
-        padding-top: 6px;
-        padding-bottom: 6px;
-        border-radius: 5px;
-        font-size: 0.7rem;
-        
-    }
-}
-
-@media (max-width: 480px) {
-    h1 {
-        font-size: 1.25rem;
-    }
-
-    table {
-        font-size: 0.4rem;
-    }
-
-    th, td {
-        padding: 0.5rem;
-    }
-
-    input, select, textarea {
-        font-size: 0.75rem;
-        padding: 0.4rem;
-    }
-
-    button {
-        font-size: 0.75rem;
-        padding: 0.375rem 0.75rem;
-    }
-
-    .table-responsive {
-        overflow-x: auto;
-    }
+    border-radius: 0.75rem;
 }
 
 /* Compact Table Styles - Clean and Minimal */
@@ -189,7 +119,7 @@ button:hover {
 /* Enhanced number styling - smaller */
 .table-number {
     font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 11px;
     color: #374151;
 }
@@ -215,7 +145,7 @@ button:hover {
 /* Table row numbering - smaller */
 .table-row-number {
     color: #9ca3af;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 11px;
     min-width: 30px;
 }
@@ -232,8 +162,8 @@ button:hover {
 
 .compact-search:focus {
     background: white;
-    border-color: #10b981;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
 }
 
 /* Compact status badges */
@@ -241,7 +171,7 @@ button:hover {
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 4px;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 /* Compact action buttons */
@@ -249,7 +179,7 @@ button:hover {
     padding: 4px 8px;
     font-size: 10px;
     border-radius: 4px;
-    font-weight: 500;
+    font-weight: 400;
     min-height: 24px;
     min-width: 24px;
 }
@@ -305,7 +235,7 @@ button:hover {
     align-items: center;
     justify-content: center;
     border-radius: 6px;
-    font-weight: 500;
+    font-weight: 400;
     transition: all 0.15s ease;
     outline: none;
     border: none;
@@ -342,14 +272,14 @@ button:hover {
 
 /* Compact Button Colors */
 .compact-btn-primary {
-    background-color: #10b981;
+    background-color: var(--primary-600);
     color: white;
 }
 
 .compact-btn-primary:hover {
-    background-color: #059669;
+    background-color: var(--primary-700);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
 }
 
 .compact-btn-secondary {
@@ -411,7 +341,7 @@ button:hover {
 .compact-btn:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.35);
 }
 
 /* Mobile Table Container - Prevent page horizontal scroll */
@@ -504,4 +434,182 @@ button:hover {
         min-width: 1.75rem;
         min-height: 1.75rem;
     }
+}
+
+/* VAULT green dark-theme overrides */
+html,
+body {
+    background-color: #060A0A !important;
+    color: #D8E3DD !important;
+}
+
+.bg-white,
+.bg-white.bg-white,
+[class~="bg-white"],
+.bg-white\/95,
+.bg-white\/90,
+.bg-slate-50,
+.bg-slate-100,
+.bg-gray-50,
+.bg-gray-100,
+.bg-cream,
+.compact-table {
+    background-color: #191C1A !important;
+}
+
+.bg-slate-900,
+.bg-slate-900\/40,
+.bg-gray-900 {
+    background-color: #060A0A !important;
+}
+
+.bg-vault-background {
+    background-color: #060A0A !important;
+}
+
+.bg-vault-section {
+    background-color: #0A2622 !important;
+}
+
+.bg-vault-surface,
+.dark\:bg-dark-700,
+.dark\:bg-dark-800,
+.bg-white\/20,
+.bg-white\/95 {
+    background-color: #191C1A !important;
+}
+
+[class*="ring-gray-300"],
+[class*="dark:ring-dark-600"] {
+    border-color: rgba(0, 176, 88, 0.38) !important;
+    --tw-ring-color: rgba(16, 199, 107, 0.28) !important;
+}
+
+.flex.rounded-md.ring-1,
+.flex.rounded-md.ring-1[class*="bg-white"] {
+    background-color: #191C1A !important;
+}
+
+.text-slate-900,
+.text-gray-900,
+.text-slate-800,
+.text-gray-800,
+.text-slate-700,
+.text-gray-700,
+.text-ink,
+.text-vault-text {
+    color: #D8E3DD !important;
+}
+
+.text-slate-600,
+.text-gray-600,
+.text-slate-500,
+.text-gray-500,
+.text-vault-muted {
+    color: #AAB9B1 !important;
+}
+
+.text-slate-400,
+.text-gray-400,
+.text-vault-faint {
+    color: #7F9187 !important;
+}
+
+.border-slate-100,
+.border-slate-200,
+.border-slate-300,
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-vault-border,
+.compact-table th,
+.compact-table td,
+.compact-table thead {
+    border-color: rgba(0, 176, 88, 0.28) !important;
+}
+
+.bg-indigo-50,
+.bg-indigo-100,
+.hover\:bg-indigo-50:hover,
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-100:hover,
+.hover\:bg-gray-100:hover {
+    background-color: rgba(16, 199, 107, 0.10) !important;
+}
+
+.text-indigo-600,
+.text-indigo-700,
+.text-primary-600,
+.hover\:text-indigo-700:hover,
+.hover\:text-primary-700:hover,
+.hover\:text-zeus-400:hover {
+    color: #10C76B !important;
+}
+
+.bg-indigo-600,
+.bg-primary-500,
+.bg-primary-600,
+.bg-zeus-500,
+.bg-zeus-600,
+.compact-btn-primary {
+    background-color: #10C76B !important;
+    color: #060A0A !important;
+}
+
+.bg-primary-700,
+.bg-zeus-700,
+.hover\:bg-primary-700:hover,
+.hover\:bg-zeus-700:hover {
+    background-color: #087F49 !important;
+    color: #D8E3DD !important;
+}
+
+.border-primary-500,
+.border-zeus-300,
+.focus\:border-primary-500:focus {
+    border-color: #10C76B !important;
+}
+
+.ring-primary-500,
+.focus\:ring-primary-500:focus,
+.focus\:ring-slate-500:focus {
+    --tw-ring-color: #10C76B !important;
+}
+
+input,
+select,
+textarea {
+    background-color: #191C1A !important;
+    color: #D8E3DD !important;
+    border-color: rgba(0, 176, 88, 0.38) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #7F9187 !important;
+}
+
+table {
+    color: #D8E3DD;
+}
+
+.compact-table {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 176, 88, 0.28) !important;
+    box-shadow: none;
+}
+
+.compact-table thead {
+    background: #0A2622 !important;
+}
+
+.compact-table tbody tr:hover {
+    background: rgba(16, 199, 107, 0.06) !important;
+}
+
+.compact-table td,
+.table-number,
+.table-row-number,
+.table-percentage {
+    color: #D8E3DD;
 }

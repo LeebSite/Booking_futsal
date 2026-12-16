@@ -1,39 +1,26 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard - Andi\'s Futsal')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>@yield('title', 'Dasbor Admin - Malay Sport Centre')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="{{ asset('fonts/aspekta-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/aspekta-600.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/global.css') }}">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    {{-- TallStackUI v2 + Livewire 3 (Alpine berasal dari @livewireScripts). --}}
+    <tallstackui:script />
+    @livewireStyles
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #f8fafc;
+            font-family: 'Aspekta', 'Inter', system-ui, sans-serif;
+            background: #060A0A;
             overflow-x: hidden;
+            color: #D8E3DD;
         }
 
         html {
@@ -43,12 +30,12 @@
             transition: all 0.2s ease;
         }
         .sidebar-item:hover {
-            background: rgba(22, 163, 74, 0.1);
-            color: #16a34a;
+            background: rgba(16, 199, 107, 0.15);
+            color: #6EE7B7;
         }
         .sidebar-item.active {
-            background: #16a34a;
-            color: white;
+            background: rgba(16, 199, 107, 0.15);
+            color: #6EE7B7;
         }
         .card-shadow {
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -64,23 +51,8 @@
             z-index: 40;
             width: 100%;
             max-width: 100vw;
-            overflow: hidden;
-        }
-
-        /* Mobile responsive header */
-        @media (max-width: 768px) {
-            .top-navigation .flex {
-                flex-wrap: nowrap;
-                overflow: hidden;
-            }
-
-            .top-navigation .space-x-4 {
-                gap: 0.5rem;
-            }
-
-            .top-navigation button {
-                flex-shrink: 0;
-            }
+            background: rgba(6, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
         }
 
         /* Mobile Sidebar - Full height overlay */
@@ -92,27 +64,28 @@
                 position: fixed;
                 box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
             }
-
-            #sidebar.show {
-                transform: translateX(0);
-            }
         }
     </style>
 </head>
-<body class="bg-gray-50">
+<body class="bg-vault-background text-vault-text" x-data="{ sidebarOpen: false }">
+    {{-- TallStackUI toast: dirender sekali di layout; aktif saat ada
+         flash 'toast' atau pemanggilan window.$toast. Flash biasa
+         tetap memakai <x-alert /> di masing-masing view. --}}
+    <x-toast />
     @include('components.loading-screen')
 
     <div class="min-h-screen flex">
         <!-- Sidebar -->
-        <div id="sidebar" class="w-64 bg-white border-r border-gray-200 min-h-screen transition-transform transform -translate-x-full lg:translate-x-0 fixed lg:relative z-50">
+        <div id="sidebar" class="w-64 bg-vault-section border-r border-vault-border min-h-screen transition-transform transform fixed lg:relative z-50"
+             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
             <!-- Logo & Title -->
-            <div class="p-6 border-b border-gray-100">
+            <div class="p-6 border-b border-vault-border">
                 <div class="flex items-center space-x-3">
-                    <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-futbol text-white text-sm"></i>
+                    <div class="w-9 h-9 bg-zeus-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-futbol text-black text-sm"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg font-semibold text-gray-900">Andi's Futsal</h1>
+                        <h1 class="text-base font-semibold tracking-tight text-ink">Malay Sport Centre</h1>
                     </div>
                 </div>
             </div>
@@ -120,9 +93,9 @@
             <!-- Navigation -->
             <nav class="mt-8 px-4">
                 <div class="space-y-1">
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">HOME</p>
+                    <p class="text-[11px] font-semibold text-vault-faint uppercase tracking-wider px-3 mb-3">UTAMA</p>
                     <a href="/admin/beranda"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/beranda') ? 'active' : '' }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium text-vault-muted {{ request()->is('admin/beranda') ? 'active' : '' }}"
                        {{ request()->is('admin/beranda') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-home w-5"></i>
                         <span>Dashboard</span>
@@ -130,24 +103,23 @@
                 </div>
 
                 <div class="space-y-1 mt-8">
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">UTILITIES</p>
+                    <p class="text-[11px] font-semibold text-vault-faint uppercase tracking-wider px-3 mb-3">PENGELOLAAN</p>
                     <a href="/admin/lapangan"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/lapangan*') ? 'active' : '' }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium text-vault-muted {{ request()->is('admin/lapangan*') ? 'active' : '' }}"
                        {{ request()->is('admin/lapangan*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-map-marked-alt w-5"></i>
                         <span>Lapangan</span>
                     </a>
 
                     <a href="/admin/booking"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/booking*') ? 'active' : '' }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium text-vault-muted {{ request()->is('admin/booking*') ? 'active' : '' }}"
                        {{ request()->is('admin/booking*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-calendar-check w-5"></i>
                         <span>Pesanan</span>
-                        <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
                     </a>
 
                     <a href="/admin/laporan"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 {{ request()->is('admin/laporan*') ? 'active' : '' }}"
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium text-vault-muted {{ request()->is('admin/laporan*') ? 'active' : '' }}"
                        {{ request()->is('admin/laporan*') ? 'aria-current="page"' : '' }}>
                         <i class="fas fa-chart-line w-5"></i>
                         <span>Laporan</span>
@@ -155,9 +127,9 @@
                 </div>
 
                 <div class="space-y-1 mt-8">
-                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-3">AUTH</p>
+                    <p class="text-[11px] font-semibold text-vault-faint uppercase tracking-wider px-3 mb-3">AKUN</p>
                     <a href="{{ route('profil') }}"
-                       class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700">
+                       class="sidebar-item flex items-center space-x-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium text-vault-muted">
                         <i class="fas fa-user w-5"></i>
                         <span>Profil</span>
                     </a>
@@ -165,16 +137,16 @@
             </nav>
 
             <!-- Profile Section -->
-            <div class="absolute bottom-0 w-64 border-t border-gray-100 bg-white">
+            <div class="absolute bottom-0 w-64 border-t border-vault-border bg-vault-section">
                 <div class="flex items-center p-4 space-x-3">
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=16a34a&color=fff" class="w-10 h-10 rounded-lg">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=10C76B&color=fff" class="w-10 h-10 rounded-xl">
                     <div class="flex-1">
-                        <p class="text-sm font-medium text-gray-900">{{ Auth::user()->nama ?? 'Admin' }}</p>
-                        <p class="text-xs text-gray-500">Administrator</p>
+                        <p class="text-sm font-medium text-vault-text">{{ Auth::user()->nama ?? 'Admin' }}</p>
+                        <p class="text-xs text-vault-muted">Administrator</p>
                     </div>
                     <button onclick="document.getElementById('logout-form').submit()"
-                           class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
-                        <i class="fas fa-sign-out-alt text-gray-400 hover:text-gray-600"></i>
+                           class="flex min-h-11 min-w-11 items-center justify-center p-2 rounded-lg hover:bg-vault-surface transition-colors duration-200">
+                        <i class="fas fa-sign-out-alt text-vault-faint hover:text-vault-text"></i>
                     </button>
                 </div>
             </div>
@@ -183,47 +155,32 @@
         <!-- Main Content -->
         <div class="flex-1 lg:ml-0 overflow-x-hidden">
             <!-- Top Navigation -->
-            <div class="top-navigation bg-white border-b border-gray-200">
+            <div class="top-navigation border-b border-vault-border">
                 <div class="px-6 py-4 flex items-center justify-between">
                     <div class="flex items-center space-x-4">
-                        <button id="hamburger" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200" onclick="toggleSidebar()">
-                            <i class="fas fa-bars text-gray-600"></i>
+                        <button id="hamburger" class="flex min-h-11 min-w-11 items-center justify-center lg:hidden p-2 rounded-lg hover:bg-vault-surface transition-colors duration-200" @click="sidebarOpen = !sidebarOpen">
+                            <i class="fas fa-bars text-vault-muted"></i>
                         </button>
                         <div>
-                            <h1 class="text-2xl font-semibold text-gray-900">@yield('header', 'Dashboard')</h1>
+                            <h1 class="text-xl font-semibold tracking-tight text-vault-text">@yield('header', 'Dashboard')</h1>
                         </div>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
-                            <i class="fas fa-search text-gray-400"></i>
-                        </button>
-                        <button class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200">
-                            <i class="fas fa-bell text-gray-400"></i>
-                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
-                        </button>
-                        <!-- User Dropdown (Flowbite) -->
-                        <button id="dropdownUserButton" data-dropdown-toggle="dropdownUser" data-dropdown-placement="bottom-end" type="button" class="flex items-center text-sm rounded-full focus:ring-4 focus:ring-green-300">
-                            <span class="sr-only">Buka menu pengguna</span>
-                            <img class="w-8 h-8 rounded-full" src="https://ui-avatars.com/api/?name=Admin&background=16a34a&color=fff" alt="Avatar pengguna">
-                            <span class="hidden lg:block ms-2 text-sm font-medium text-gray-900">{{ Auth::user()->nama ?? 'Admin' }}</span>
-                            <svg class="w-2.5 h-2.5 ms-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg>
-                        </button>
-                        <div id="dropdownUser" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                            <div class="px-4 py-3 text-sm text-gray-900">
-                                <div>{{ Auth::user()->nama ?? 'Admin' }}</div>
-                                <div class="font-medium truncate">Administrator</div>
-                            </div>
-                            <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserButton">
-                                <li>
-                                    <a href="{{ route('profil') }}" class="block px-4 py-2 hover:bg-gray-100">Profil</a>
-                                </li>
-                            </ul>
-                            <div class="py-2">
-                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">Keluar</a>
-                            </div>
-                        </div>
+                        <label class="hidden min-h-11 lg:flex items-center gap-2 rounded-xl border border-vault-border bg-vault-surface px-3 py-2">
+                            <i class="fas fa-search text-vault-faint text-sm"></i>
+                            <input type="search" placeholder="Cari..." aria-label="Cari" class="w-40 border-0 bg-transparent p-0 text-sm text-vault-text placeholder:text-vault-faint focus:outline-none focus:ring-0">
+                        </label>
+                        {{-- Tombol bel dihapus: tidak ada sistem notifikasi
+                             di aplikasi ini, jadi badge angka palsu "3"
+                             hanya menipu. --}}
+                        <!-- User Dropdown (TallStackUI) -->
+                        <x-dropdown text="{{ Auth::user()->nama ?? 'Admin' }}" position="bottom-end">
+                            <x-dropdown.items text="Profil" href="{{ route('profil') }}" icon="user" />
+                            <x-dropdown.items separator />
+                            <x-dropdown.items>
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block text-sm text-rose-400">Keluar</a>
+                            </x-dropdown.items>
+                        </x-dropdown>
                     </div>
                 </div>
             </div>
@@ -238,57 +195,13 @@
     </div>
 
     <!-- Overlay for mobile -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden" x-show="sidebarOpen" x-transition.opacity x-cloak @click="sidebarOpen = false"></div>
 
     <!-- Logout Form -->
     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
         @csrf
     </form>
 
-    <!-- Flowbite 2.5.2 (sama dengan versi di package.json) -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-
-    <!-- JavaScript -->
-    <script>
-        // Show loading
-        showLoading();
-
-        // Hide loading
-        hideLoading();
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-
-            sidebar.classList.toggle('-translate-x-full');
-            sidebar.classList.toggle('show');
-            overlay.classList.toggle('hidden');
-        }
-
-        // Close sidebar when clicking outside on mobile
-        document.addEventListener('click', function(event) {
-            const sidebar = document.getElementById('sidebar');
-            const hamburger = document.getElementById('hamburger');
-
-            if (window.innerWidth < 1024 &&
-                !sidebar.contains(event.target) &&
-                !hamburger.contains(event.target) &&
-                !sidebar.classList.contains('-translate-x-full')) {
-                toggleSidebar();
-            }
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-
-            if (window.innerWidth >= 1024) {
-                sidebar.classList.remove('-translate-x-full');
-                sidebar.classList.remove('show');
-                overlay.classList.add('hidden');
-            }
-        });
-    </script>
+    @livewireScripts
 </body>
 </html>

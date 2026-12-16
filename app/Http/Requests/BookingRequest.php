@@ -33,7 +33,10 @@ class BookingRequest extends FormRequest
                 'before:' . Carbon::now()->addMonths(3)->toDateString(), // Maksimal 3 bulan ke depan
             ],
             'jam' => 'required|array|min:1|max:8',
-            'jam.*' => 'required|string|in:08:00,09:00,10:00,11:00,12:00,13:00,14:00,15:00,16:00,17:00,18:00,19:00,20:00,21:00,22:00',
+            // Malay Sport Centre buka 24 jam: semua slot 00:00–23:00.
+            'jam.*' => 'required|string|in:00:00,01:00,02:00,03:00,04:00,05:00,06:00,07:00,08:00,09:00,10:00,11:00,12:00,13:00,14:00,15:00,16:00,17:00,18:00,19:00,20:00,21:00,22:00,23:00',
+            'jenis_pembayaran' => 'required|in:dp,lunas',
+            'metode_pembayaran' => 'required|in:qris,transfer_bca,transfer_bri,transfer_brks',
             'catatan' => 'nullable|string|max:500',
         ];
     }
@@ -60,6 +63,10 @@ class BookingRequest extends FormRequest
             'jam.min' => 'Minimal pilih 1 jam.',
             'jam.max' => 'Maksimal booking 8 jam per hari.',
             'jam.*.in' => 'Jam yang dipilih tidak valid.',
+            'jenis_pembayaran.required' => 'Pilihan pembayaran wajib diisi.',
+            'jenis_pembayaran.in' => 'Pilihan pembayaran tidak valid.',
+            'metode_pembayaran.required' => 'Metode pembayaran wajib dipilih.',
+            'metode_pembayaran.in' => 'Metode pembayaran tidak valid.',
             'catatan.max' => 'Catatan maksimal 500 karakter.',
         ];
     }
@@ -105,14 +112,6 @@ class BookingRequest extends FormRequest
                 }
             }
 
-            // Validasi hari libur (contoh: tidak bisa booking di hari Senin)
-            if ($this->has('tanggal')) {
-                $dayOfWeek = Carbon::parse($this->tanggal)->dayOfWeek;
-                // 1 = Monday, 0 = Sunday
-                if ($dayOfWeek == 1) {
-                    $validator->errors()->add('tanggal', 'Booking tidak tersedia di hari Senin (hari libur).');
-                }
-            }
         });
     }
 }
