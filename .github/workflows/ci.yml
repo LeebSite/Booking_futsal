@@ -37,6 +37,9 @@ jobs:
       - name: Smoke halaman utama
         env:
           DB_DATABASE: database/database.sqlite
+          SEED_SUPERADMIN_PASSWORD: "DummyCI!2026"
+          SEED_ADMIN_PASSWORD: "DummyCI!2026"
+          SEED_CUSTOMER_PASSWORD: "DummyCI!2026"
         run: |
           touch database/database.sqlite
           php artisan migrate --force --seed
