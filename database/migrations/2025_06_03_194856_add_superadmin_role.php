@@ -11,9 +11,9 @@ class AddSuperadminRole extends Migration
     {
         Schema::table('pengguna', function (Blueprint $table) {
             if (DB::getDriverName() === 'mysql') {
-
                 DB::statement("ALTER TABLE pengguna MODIFY role ENUM('superadmin', 'admin', 'customer') NOT NULL DEFAULT 'customer'");
-
+            } else {
+                $table->string('role')->default('customer')->change();
             }
         });
     }
