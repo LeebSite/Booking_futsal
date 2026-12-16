@@ -27,6 +27,13 @@ jobs:
           php artisan key:generate
       - name: Test
         run: php artisan test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build aset frontend
+        run: |
+          npm ci
+          npm run build
       - name: Smoke halaman utama
         env:
           DB_DATABASE: database/database.sqlite
