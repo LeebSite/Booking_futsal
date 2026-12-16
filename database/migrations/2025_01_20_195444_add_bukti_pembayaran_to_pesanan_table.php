@@ -22,7 +22,11 @@ return new class extends Migration
         // MySQL langsung. Kolom status dibuat dengan default 'pending'
         // (lihat migrasi create pesanan), jadi ini menegaskan kembali
         // definisi yang sama.
-        DB::statement("ALTER TABLE `pesanan` MODIFY `status` VARCHAR(255) NOT NULL DEFAULT 'pending'");
+        if (DB::getDriverName() === 'mysql') {
+
+            DB::statement("ALTER TABLE `pesanan` MODIFY `status` VARCHAR(255) NOT NULL DEFAULT 'pending'");
+
+        }
     }
 
     /**
@@ -37,6 +41,10 @@ return new class extends Migration
 
         // Mengembalikan kolom status ke pengaturan sebelumnya
         // (default 'pending', sesuai migrasi create pesanan).
-        DB::statement("ALTER TABLE `pesanan` MODIFY `status` VARCHAR(255) NOT NULL DEFAULT 'pending'");
+        if (DB::getDriverName() === 'mysql') {
+
+            DB::statement("ALTER TABLE `pesanan` MODIFY `status` VARCHAR(255) NOT NULL DEFAULT 'pending'");
+
+        }
     }
 };
